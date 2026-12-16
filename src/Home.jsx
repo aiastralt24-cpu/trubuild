@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { featured } from "./data";
 import { segments, familyOf } from "./range.mjs";
 import { useHomeMotion } from "./useHomeMotion";
@@ -125,7 +125,6 @@ export default function Home() {
             aria-live={playing ? "off" : "polite"}
             aria-atomic="true"
           >
-            <p className="product-hero-eyebrow">ASTRAL ADHESIVES / TRUBUILD</p>
             <h1>
               Advanced
               <br />
@@ -139,17 +138,17 @@ export default function Home() {
             </p>
             <div className="product-hero-actions">
               <Link className="product-hero-cta" to="/advisor">
-                Find the right product <ArrowUpRight size={20} />
+                Find the right product
               </Link>
               <Link
                 className="product-hero-solution"
                 to={"/solutions/" + active.id}
               >
-                Explore {active.label} <ArrowUpRight size={20} />
+                Explore {active.label}
               </Link>
               {active.id === "tiling" && (
                 <Link className="product-hero-visualizer" to="/visualizer">
-                  Visualize your space <ArrowUpRight size={17} />
+                  Visualize your space
                 </Link>
               )}
             </div>
@@ -171,7 +170,6 @@ export default function Home() {
                 <span>
                   <strong>{item.label}</strong>
                 </span>
-                <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -196,7 +194,6 @@ export default function Home() {
       <section className="build-index" id="solutions">
         <div className="index-top" data-motion>
           <span className="mono-label">TRUBUILD SURFACE SOLUTIONS</span>
-          <ArrowDown size={28} />
         </div>
         <div className="index-intro" data-motion>
           <h2>
@@ -214,7 +211,7 @@ export default function Home() {
         <div className="index-foot" data-motion>
           <span>Not sure where to begin?</span>
           <Link to="/advisor">
-            Let’s find your product <ArrowUpRight size={20} />
+            Let’s find your product
           </Link>
         </div>
       </section>
@@ -230,7 +227,7 @@ export default function Home() {
             </h2>
           </div>
           <Link className="text-link" to="/products">
-            All products <ArrowUpRight size={18} />
+            All products
           </Link>
         </div>
         <div className="product-lineup">
@@ -257,9 +254,6 @@ export default function Home() {
                 <p>Featuring {p.name}</p>
                 <span className="specimen-cta">
                   Explore range
-                  <span className="specimen-arrow" aria-hidden="true">
-                    <ArrowUpRight size={20} />
-                  </span>
                 </span>
               </div>
             </Link>
@@ -294,7 +288,7 @@ export default function Home() {
             data-motion
             data-motion-order="2"
           >
-            Find my solution <ArrowUpRight size={28} />
+            Find my solution
           </Link>
           <span className="studio-note" data-motion data-motion-order="3">
             Guided selection. Clear reasons. Technical support when you need it.
@@ -311,7 +305,7 @@ export default function Home() {
           </p>
         </div>
         <Link to="/blogs">
-          Explore the guides <ArrowUpRight size={20} />
+          Explore the guides
         </Link>
       </section>
       <section
@@ -335,7 +329,7 @@ export default function Home() {
               you need them.
             </p>
             <span className="discovery-action">
-              Explore resources <ArrowUpRight size={20} />
+              Explore resources
             </span>
           </div>
           <div className="document-art" aria-hidden="true">
@@ -353,7 +347,7 @@ export default function Home() {
                 <i />
               </div>
               <span className="document-format">
-                DATA SHEETS & GUIDES <ArrowUpRight size={18} />
+                DATA SHEETS & GUIDES
               </span>
             </div>
           </div>
@@ -376,7 +370,7 @@ export default function Home() {
               the spaces we share.
             </p>
             <span className="discovery-action">
-              Our story <ArrowUpRight size={20} />
+              Our story
             </span>
           </div>
         </Link>

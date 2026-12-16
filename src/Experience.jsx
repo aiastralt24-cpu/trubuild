@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, ArrowRight, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import './experience.css';
 
 const chapters = [
@@ -60,7 +60,7 @@ export default function Experience() {
     <a href="#experience-details" className="exp-skip">Skip the animation</a>
     <section ref={story} className="exp-story" aria-label="Explore the roof system">
       <div className="exp-stage" data-chapter={active}>
-        <header className="exp-header"><Link to="/" className="exp-brand" aria-label="TruBuild home"><span>TRU</span>BUILD</Link><Link to="/">Back to website <ArrowUpRight size={20}/></Link></header>
+        <header className="exp-header"><Link to="/" className="exp-brand" aria-label="TruBuild home"><span>TRU</span>BUILD</Link><Link to="/">Back to website</Link></header>
         <div className="exp-scene" ref={viewport} role="img" aria-label="Illustrative three-dimensional concrete house. The roof separates into structural slab, waterproofing layer and protective finish.">
           {!ready && <img className="exp-poster" src={active === 1 ? "/images/experience/roof-layers.webp" : "/images/experience/roof-poster.webp"} alt=""/>}
         </div>
@@ -68,9 +68,9 @@ export default function Experience() {
           {chapters.map((c, i) => <div key={c.name} className={`exp-copy-panel ${active === i ? 'is-active' : ''}`} aria-hidden={active !== i}>
             {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
             <p>{c.description}</p>
-            {i === 0 && <button className="exp-explore" onClick={() => chapter(1)} tabIndex={active === i ? 0 : -1}><ArrowDown size={29}/><span>{still ? 'Explore the layers' : 'Scroll to explore'}</span></button>}
+            {i === 0 && <button className="exp-explore" onClick={() => chapter(1)} tabIndex={active === i ? 0 : -1}><span>{still ? 'Explore the layers' : 'Scroll to explore'}</span></button>}
             {i === 1 && <ol className="exp-layer-key"><li><span className="exp-dot finish"/>Protective finish</li><li><span className="exp-dot membrane"/>Waterproofing layer</li><li><span className="exp-dot slab"/>Structural slab</li></ol>}
-            {i === 2 && <Link className="exp-text-link" to="/solutions/roof" tabIndex={active === i ? 0 : -1}>Explore roof solutions <ArrowUpRight size={20}/></Link>}
+            {i === 2 && <Link className="exp-text-link" to="/solutions/roof" tabIndex={active === i ? 0 : -1}>Explore roof solutions</Link>}
           </div>)}
         </div>
         <div className="exp-scene-note">An illustrative roof system.<br/><span>Layers and colour are shown for clarity.</span></div>
@@ -80,8 +80,8 @@ export default function Experience() {
     </section>
     <section id="experience-details" className="exp-details">
       <div className="exp-details-heading"><span>BUILT AS A SYSTEM</span><h2>Good protection.<br/>{' '}<em>Considered together.</em></h2></div>
-      <div className="exp-details-copy"><p>The surface, the waterproofing and the finish work as a complete build-up. The right specification starts with understanding your roof.</p><p className="exp-disclaimer">This is a conceptual illustration of a protected roof, not an installation detail or a performance test. Actual layers, thicknesses, curing and protection depend on the selected system. Check its current technical data sheet.</p><div className="exp-actions"><Link to="/solutions/roof">Find your roof system <ArrowUpRight size={20}/></Link><Link to="/advisor">Try the Product Advisor <ArrowRight size={18}/></Link></div></div>
+      <div className="exp-details-copy"><p>The surface, the waterproofing and the finish work as a complete build-up. The right specification starts with understanding your roof.</p><p className="exp-disclaimer">This is a conceptual illustration of a protected roof, not an installation detail or a performance test. Actual layers, thicknesses, curing and protection depend on the selected system. Check its current technical data sheet.</p><div className="exp-actions"><Link to="/solutions/roof">Find your roof system</Link><Link to="/advisor">Try the Product Advisor</Link></div></div>
     </section>
-    <footer className="exp-footer"><span>TRUBUILD · BUILT FOR LIFE</span><Link to="/">Return to the website <ArrowUpRight size={16}/></Link><span>Experience / 01</span></footer>
+    <footer className="exp-footer"><span>TRUBUILD · BUILT FOR LIFE</span><Link to="/">Return to the website</Link><span>Experience / 01</span></footer>
   </div>;
 }

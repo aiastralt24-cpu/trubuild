@@ -146,10 +146,6 @@
 }
 .calc-layout select {
   padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2319271f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 20px;
   text-overflow: ellipsis;
 }
 .calc-layout label {
@@ -688,14 +684,9 @@
   min-width: 0;
 }
 .calc-breadcrumb li + li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-top: 1px solid #7c8875;
-  border-right: 1px solid #7c8875;
-  transform: rotate(45deg);
-  margin: 0 14px 0 11px;
-  flex-shrink: 0;
+  content: "/";
+  margin: 0 12px;
+  color: #7c8875;
 }
 .calc-breadcrumb a {
   color: #58684f;

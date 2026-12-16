@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useSearchParams, useParams } from "react-router-dom";
-import { ArrowRight, Grid2X2, PaintBucket, Droplets } from "lucide-react";
+import { Grid2X2, PaintBucket, Droplets } from "lucide-react";
 import { calculatorKind, surfaces } from "./range.mjs";
 import { products, enquiryUrl } from "./data";
 import {
@@ -100,7 +100,7 @@ export default function MaterialCalculators() {
                 <h2>{t.title}</h2>
                 <p>{t.intro}</p>
                 <span>
-                  Calculate quantity <ArrowRight size={20} />
+                  Calculate quantity
                 </span>
               </Link>
             ))}
@@ -113,13 +113,12 @@ export default function MaterialCalculators() {
               ["Walltect colour visualiser", "/walltect"],
             ].map(([n, u]) => (
               <Link key={u} to={u}>
-                {n} ↗
+                {n}
               </Link>
             ))}
           </nav>
           <Link className="calc-project" to="/calculator/project">
             Planning multiple applications? Open the project quotation workspace{" "}
-            <ArrowRight size={18} />
           </Link>
         </>
       ) : types[kind] ? (
@@ -428,7 +427,7 @@ function Calculator({ kind }) {
               </p>
             )}
             <Link to={`/products/${id}`}>
-              View product and technical information ↗
+              View product and technical information
             </Link>
           </div>
           {error && (
@@ -437,7 +436,7 @@ function Calculator({ kind }) {
             </p>
           )}
           <button className="calc-submit" type="submit">
-            Calculate quantity <ArrowRight size={20} />
+            Calculate quantity
           </button>
         </form>
         <aside aria-live="polite">
@@ -543,7 +542,7 @@ function Calculator({ kind }) {
                     construction,
                 )}
               >
-                Discuss your project <ArrowRight size={16} />
+                Discuss your project
               </Link>
             </>
           ) : (

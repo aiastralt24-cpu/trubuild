@@ -9,7 +9,7 @@ import {
   useNavigate,
   Link,
 } from "react-router-dom";
-import { X, ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
 import { Header, Footer } from "./components";
 import Home from "./Home";
 import Experience from "./Experience";
@@ -145,7 +145,7 @@ export default function App() {
               {notice && <span role="status">{notice}</span>}
             </div>
             <Link to="/compare">
-              Compare products <ArrowRight size={17} />
+              Compare products
             </Link>
             <button
               onClick={() => {

@@ -1,11 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
   Check,
-  RotateCcw,
   House,
   Grid2X2,
   Droplets,
@@ -93,7 +89,7 @@ export default function Advisor({ compare, toggle }) {
           <div className="advisor-help">
             <p>Prefer to speak to someone?</p>
             <a href="tel:18003099393">
-              1800 309 9393 <ArrowUpRight size={16} />
+              1800 309 9393
             </a>
           </div>
         </aside>
@@ -108,7 +104,7 @@ export default function Advisor({ compare, toggle }) {
                 </span>
                 {step > 0 && (
                   <button onClick={restart}>
-                    <RotateCcw size={14} /> Start over
+                    Start over
                   </button>
                 )}
               </div>
@@ -138,7 +134,6 @@ export default function Advisor({ compare, toggle }) {
                         <strong>{o[1]}</strong>
                         {o[2] && <span>{o[2]}</span>}
                       </div>
-                      <ArrowRight size={20} />
                     </button>
                   );
                 })}
@@ -148,7 +143,7 @@ export default function Advisor({ compare, toggle }) {
                   className="text-link advisor-back"
                   onClick={() => setStep(step - 1)}
                 >
-                  <ArrowLeft size={16} /> Back
+                  Back
                 </button>
               )}
             </>
@@ -157,7 +152,7 @@ export default function Advisor({ compare, toggle }) {
               <div className="step-meta">
                 <span>YOUR OPTIONS</span>
                 <button onClick={restart}>
-                  <RotateCcw size={15} /> Start over
+                    Start over
                 </button>
               </div>
               <h2>
@@ -193,14 +188,14 @@ export default function Advisor({ compare, toggle }) {
                 </Button>
                 {compare.length > 0 && (
                   <Link to="/compare" className="text-link">
-                    Compare selected products <ArrowUpRight size={17} />
+                    Compare selected products
                   </Link>
                 )}
                 <button
                   className="text-link"
                   onClick={() => setStep(Math.max(0, qs.findLastIndex(item => answers[item.key]) + 1))}
                 >
-                  <ArrowLeft size={17} /> Edit answers
+                  Edit answers
                 </button>
               </div>
               <p className="fineprint">

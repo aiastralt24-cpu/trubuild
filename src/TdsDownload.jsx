@@ -1,6 +1,6 @@
 import { submitEnquiry } from "./enquiries.mjs";
 import React, { useEffect, useRef, useState } from "react";
-import { FileDown, X, Check } from "lucide-react";
+import { FileText, X, Check } from "lucide-react";
 import "./tds-download.css";
 
 export function TdsDownload({ product, document: sheet, onClose }) {
@@ -110,7 +110,7 @@ export function TdsDownload({ product, document: sheet, onClose }) {
       >
         <X size={20} />
       </button>
-      <div className="tds-symbol">{done ? <Check /> : <FileDown />}</div>
+      <div className="tds-symbol">{done ? <Check /> : <FileText />}</div>
       <p className="tds-product">{product.name} · Technical data sheet</p>
       <h2 id="tds-heading">
         {done
@@ -193,7 +193,7 @@ export function TdsDownload({ product, document: sheet, onClose }) {
                 : sheet.pending
                   ? "Request TDS"
                   : "Download TDS"}
-              <FileDown size={18} />
+              <FileText size={18} />
             </button>
             <p className="tds-preview">
               We’ll use these details to respond to your product enquiry.{" "}

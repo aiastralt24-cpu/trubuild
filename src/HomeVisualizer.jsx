@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Columns2 } from 'lucide-react';
+import { Columns2 } from 'lucide-react';
 import './home-visualizer.css';
 
 export default function HomeVisualizer() {
@@ -39,7 +39,7 @@ export default function HomeVisualizer() {
         <span className="mono-label">SEE IT IN YOUR SPACE</span>
         <h2 id="home-visualizer-title">See the finish<br />before you <em>choose.</em></h2>
         <p>Explore tile finishes, grout colours and layouts in a sample room—or your own photo.</p>
-        <Link to="/visualizer" className="home-visualizer-cta">Try the visualizer <ArrowUpRight size={20} /></Link>
+        <Link to="/visualizer" className="home-visualizer-cta">Try the visualizer</Link>
         <span className="home-visualizer-note">Your space. Your finish. A clearer choice.</span>
       </div>
       <div className="home-visualizer-demo">

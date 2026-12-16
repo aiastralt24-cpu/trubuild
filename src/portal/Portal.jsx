@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  ArrowRight,
-  ArrowLeft,
   Plus,
-  Download,
+  Save,
   Check,
   Calculator as CalcIcon,
   FileText,
@@ -14,8 +12,7 @@ import {
   Settings,
   Search,
   X,
-  LogOut,
-} from "lucide-react";
+  } from "lucide-react";
 import {
   calculate,
   measure,
@@ -60,7 +57,7 @@ function Shell({ children, staff = false }) {
             <LayoutDashboard size={16} /> Workspace
           </Link>
           <Link to="/">
-            Website <ArrowRight size={15} />
+            Website
           </Link>
         </nav>
       </header>
@@ -606,7 +603,6 @@ export function CalculatorPortal() {
               </ul>
               <button className="pp-primary" disabled={busy} onClick={run}>
                 {busy ? "Calculating…" : "Calculate quantities"}
-                <ArrowRight size={18} />
               </button>
               <small>No contact details needed to calculate.</small>
             </aside>
@@ -622,13 +618,13 @@ export function CalculatorPortal() {
             </Notice>
             <div className="pp-actions">
               <button onClick={() => setStep(1)}>
-                <ArrowLeft size={16} /> Edit measurements
+                Edit measurements
               </button>
               <button onClick={usagePdf}>
-                <Download size={16} /> Download usage PDF
+                <Save size={16} /> Download usage PDF
               </button>
               <button className="pp-primary" onClick={() => setStep(3)}>
-                Request a quotation <ArrowRight size={16} />
+                Request a quotation
               </button>
             </div>
           </section>
@@ -655,7 +651,7 @@ export function CalculatorPortal() {
                     Return to estimate
                   </button>
                   <Link to="/workspace">
-                    Explore sales workspace <ArrowRight size={16} />
+                    Explore sales workspace
                   </Link>
                 </div>
               </Notice>
@@ -749,7 +745,6 @@ export function CalculatorPortal() {
                       : demo
                         ? "Validate demo request"
                         : "Submit quotation request"}
-                    <ArrowRight size={16} />
                   </button>
                 </div>
               </form>
@@ -1126,7 +1121,7 @@ export function SalesWorkspace() {
               />
             </Field>
             <button className="pp-primary" disabled={busy || !connected}>
-              Sign in securely <ArrowRight size={17} />
+              Sign in securely
             </button>
           </form>
           <button className="pp-secondary" onClick={openDemo}>
@@ -1170,7 +1165,7 @@ export function SalesWorkspace() {
                   })
                 }
               >
-                <LogOut size={16} /> Sign out
+                Sign out
               </button>
             </div>
           </aside>
@@ -1264,7 +1259,6 @@ export function SalesWorkspace() {
                             : !l.dueAt
                               ? "Set next-action deadline"
                               : "Follow-up overdue"}{" "}
-                          <ArrowRight size={16} />
                         </span>
                       </button>
                     ))}
@@ -1349,7 +1343,7 @@ export function SalesWorkspace() {
                               aria-label={`Open ${l.project}`}
                               onClick={() => setSelected(l.id)}
                             >
-                              <ArrowRight size={18} />
+                              Open
                             </button>
                           </td>
                         </tr>
@@ -1540,7 +1534,7 @@ export function SalesWorkspace() {
                   className="pp-text-button"
                   onClick={() => setSelected(null)}
                 >
-                  <ArrowLeft size={16} /> Back to {view.toLowerCase()}
+                  Back to {view.toLowerCase()}
                 </button>
                 <div className="pp-lead-grid">
                   <div>
@@ -1729,7 +1723,7 @@ export function SalesWorkspace() {
                               q.status,
                             ) && (
                               <button onClick={() => work(() => pdf(q))}>
-                                <Download size={15} /> PDF
+                                <Save size={15} /> PDF
                               </button>
                             )}
                             {q.status === "Issued" && (
@@ -2003,7 +1997,7 @@ export function QuotationPortal() {
                   }
                 }}
               >
-                <Download size={16} /> Download PDF ({quote.documentStatus})
+                <Save size={16} /> Download PDF ({quote.documentStatus})
               </button>
               <button onClick={() => load().catch((e) => setError(e.message))}>
                 Refresh document status

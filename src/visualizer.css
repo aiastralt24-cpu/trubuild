@@ -740,7 +740,7 @@
     font-size: 12px;
   }
   .tv-header > a:last-child span {
-    display: none;
+    font-size: 13px;
   }
   .tv-heading {
     align-items: start;

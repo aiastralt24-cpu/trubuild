@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+
 import { products, enquiryUrl } from "./data";
 import { segments, surfaces, families, matchSurface } from "./range.mjs";
 import { ProductGrid, Breadcrumb } from "./components";
@@ -13,14 +13,13 @@ export function SurfaceLinks() {
           <Link to={"/range/" + key}>
             <img src={img} alt="" />
             <h3>
-              {name} <ArrowUpRight />
+              {name}
             </h3>
           </Link>
           <div>
             {Object.entries(links).map(([label, path]) => (
               <Link key={label} to={"/surface/" + path}>
                 {label}
-                <ArrowUpRight size={16} />
               </Link>
             ))}
           </div>
@@ -164,7 +163,7 @@ export function Surface(props) {
                   name + " – " + [...params.values()].join(", "),
                 )}
               >
-                ask for technical advice ↗
+                ask for technical advice
               </Link>
             </p>
           )}
@@ -225,12 +224,11 @@ export function Advisor() {
       {options.map(([label, to]) => (
         <Link className="choice" key={label} to={to}>
           {label}
-          <ArrowUpRight />
         </Link>
       ))}
       {!surface && choices?.includes("bathroom") && (
         <Link className="choice" to="/solutions/tanks">
-          Water tanks & swimming pools <ArrowUpRight />
+          Water tanks & swimming pools
         </Link>
       )}
       <Link
@@ -244,14 +242,13 @@ export function Advisor() {
         {surface
           ? "Show all suitable products"
           : "Something else / I’m not sure"}
-        <ArrowUpRight />
       </Link>
       {choices && (
         <Link
           className="back-choice"
           to={surface && choices.length > 1 ? "/advisor?" + query : "/advisor"}
         >
-          <ArrowLeft /> Back
+          Back
         </Link>
       )}
     </div>

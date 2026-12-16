@@ -362,3 +362,32 @@
     gap: 10px;
   }
 }
+
+/* Text navigation and disclosure controls */
+.product-detail .pack-navigation button,
+.pack-navigation button,
+.guide-topic-controls button {
+  width: auto;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+select {
+  appearance: none;
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.discover summary::after {
+  content: "+";
+  float: right;
+}
+.discover details[open] > summary::after {
+  content: "−";
+}

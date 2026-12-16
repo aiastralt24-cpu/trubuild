@@ -77,15 +77,15 @@ export function Partner({ kind }) {
       <details>
         <summary>How do I choose a product?</summary>
         <p>
-          Use the <Link to="/advisor">Product Advisor ↗</Link> to match a
+          Use the <Link to="/advisor">Product Advisor</Link> to match a
           surface and problem, or call{" "}
           <a href="tel:18003099393">1800 309 9393</a>.
         </p>
       </details>
       <nav className="range-tabs">
-        <Link to="/blogs">Read the blog ↗</Link>
-        <Link to="/advisor">Find a product ↗</Link>
-        <Link to="/contact">Contact support ↗</Link>
+        <Link to="/blogs">Read the blog</Link>
+        <Link to="/advisor">Find a product</Link>
+        <Link to="/contact">Contact support</Link>
       </nav>
     </div>
   );

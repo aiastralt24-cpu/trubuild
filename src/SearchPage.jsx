@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search, ArrowUpRight, ArrowRight, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { searchIndex } from "./searchData";
 import { search, guidance } from "./searchEngine.mjs";
 import { TdsLink } from "./TdsDownload";
@@ -73,7 +73,7 @@ export default function SearchPage({ onCompare }) {
             </button>
           )}
           <button className="ss-submit" type="submit">
-            Search <ArrowRight size={18} />
+            Search
           </button>
         </div>
       </form>
@@ -104,7 +104,6 @@ export default function SearchPage({ onCompare }) {
             ].map((text) => (
               <button key={text} onClick={() => submit(text)}>
                 {text}
-                <ArrowUpRight size={16} />
               </button>
             ))}
           </div>
@@ -119,7 +118,7 @@ export default function SearchPage({ onCompare }) {
           {result.corrections.length > 0 && (
             <p className="ss-correction">
               Also matching:{" "}
-              {result.corrections.map((c) => c.from + " → " + c.to).join(", ")}
+              {result.corrections.map((c) => c.from + " to " + c.to).join(", ")}
             </p>
           )}
           <div className="ss-layout">
@@ -132,7 +131,6 @@ export default function SearchPage({ onCompare }) {
                   {answer.source && (
                     <Link to={answer.source.href}>
                       Source: {answer.source.title}
-                      <ArrowUpRight size={15} />
                     </Link>
                   )}
                   {answer.question && (
@@ -143,7 +141,6 @@ export default function SearchPage({ onCompare }) {
                       {answer.choices.map((c) => (
                         <button key={c} onClick={() => submit(c)}>
                           {c}
-                          <ArrowRight size={15} />
                         </button>
                       ))}
                     </div>
@@ -187,7 +184,7 @@ export default function SearchPage({ onCompare }) {
                     application.
                   </p>
                   <Link to="/advisor">
-                    Find your product <ArrowUpRight size={16} />
+                    Find your product
                   </Link>
                 </div>
               ) : (
@@ -204,7 +201,6 @@ export default function SearchPage({ onCompare }) {
                         ) : (
                           <Link to={r.href}>
                             {r.title}
-                            <ArrowUpRight size={17} />
                           </Link>
                         )}
                       </h2>
@@ -230,12 +226,10 @@ export default function SearchPage({ onCompare }) {
               <Link to="/advisor">
                 <strong>Find your product</strong>
                 <span>Answer a few questions about your application.</span>
-                <ArrowUpRight size={18} />
               </Link>
               <Link to="/calculator">
                 <strong>Plan your quantities</strong>
                 <span>Choose an application and enter your measurements.</span>
-                <ArrowUpRight size={18} />
               </Link>
               {compareProducts.length >= 2 && (
                 <button
@@ -245,13 +239,11 @@ export default function SearchPage({ onCompare }) {
                 >
                   <strong>Compare matching products</strong>
                   <span>{compareProducts.map((r) => r.title).join(" · ")}</span>
-                  <ArrowUpRight size={18} />
                 </button>
               )}
               <Link to="/contact">
                 <strong>Ask the technical team</strong>
                 <span>Get help with conditions specific to your site.</span>
-                <ArrowUpRight size={18} />
               </Link>
               <p>
                 Results come from TruBuild’s maintained catalogue and site

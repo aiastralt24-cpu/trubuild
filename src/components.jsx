@@ -4,8 +4,6 @@ import "./navigation.css";
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  ArrowUpRight,
-  ArrowRight,
   Search,
   Plus,
   Minus,
@@ -16,20 +14,18 @@ import {
   Facebook,
   Instagram,
   Youtube,
-  FileDown,
+  FileText,
 } from "lucide-react";
 import { solutions, shortDescription } from "./data";
-export { ArrowUpRight, ArrowRight, Check, FileDown };
+export { Check, FileText };
 export function Button({ to, children, variant = "", ...props }) {
   return to ? (
     <Link className={"button " + variant} to={to} {...props}>
       {children}
-      <ArrowUpRight size={18} />
     </Link>
   ) : (
     <button className={"button " + variant} {...props}>
       {children}
-      <ArrowRight size={18} />
     </button>
   );
 }
@@ -113,7 +109,6 @@ function MenuSectionLinks({ section, close }) {
         {section.links.map(([label, to]) => (
           <Link key={label} to={to} onClick={close}>
             {label}
-            <ArrowUpRight size={17} />
           </Link>
         ))}
       </div>
@@ -122,7 +117,6 @@ function MenuSectionLinks({ section, close }) {
           {section.more.map(([label, to]) => (
             <Link key={label} to={to} onClick={close}>
               {label}
-              <ArrowRight size={17} />
             </Link>
           ))}
         </div>
@@ -256,7 +250,7 @@ export function Header() {
                 placeholder="Search products or applications"
               />
               <button type="submit" aria-label="Search">
-                <ArrowRight size={19} />
+                Go
               </button>
             </div>
             {menuMatches.length > 0 && (
@@ -284,7 +278,7 @@ export function Header() {
                   to={"/search?q=" + encodeURIComponent(q.trim())}
                   onClick={close}
                 >
-                  See all results <ArrowRight size={15} />
+                  See all results
                 </Link>
               </div>
             )}
@@ -333,7 +327,6 @@ export function Header() {
                 <strong>Find your product</strong>
                 <small>A little guidance. The right choice.</small>
               </span>
-              <ArrowUpRight size={24} />
             </Link>
           </div>
         </div>
@@ -342,10 +335,10 @@ export function Header() {
             customercare@astraladhesives.com
           </a>
           <a href="tel:18003099393">
-            1800 309 9393 <ArrowUpRight size={14} />
+            1800 309 9393
           </a>
           <Link to="/contact" onClick={close}>
-            Start an enquiry <ArrowUpRight size={14} />
+            Start an enquiry
           </Link>
         </div>
       </dialog>
@@ -433,7 +426,7 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
           >
-            Privacy policy ↗
+            Privacy policy
           </a>
           <Link to="/sources">Content & image credits</Link>
         </span>
@@ -520,9 +513,6 @@ export function ProductCard({ product: p, compare, toggle }) {
               : " official packaging")
           }
         />
-        <span className="circle-arrow">
-          <ArrowUpRight size={22} />
-        </span>
       </Link>
       <div className="product-info">
         <p className="eyebrow">{p.category}</p>
@@ -532,7 +522,7 @@ export function ProductCard({ product: p, compare, toggle }) {
         <p className="product-desc">{shortDescription(p)}</p>
         <div className="product-card-actions">
           <Link className="product-card-view" to={"/products/" + p.id}>
-            View product <ArrowUpRight size={15} />
+            View product
           </Link>
           {toggle && (
             <button
@@ -576,9 +566,7 @@ export function SolutionCard({ solution: s }) {
     >
       <img loading="lazy" src={s.image || "/images/architecture.webp"} alt="" />
       <div className="solution-shade" />
-      <div className="solution-top">
-        <ArrowUpRight />
-      </div>
+
       <div className="solution-bottom">
         <h3>{s.name}</h3>
         <p>{s.summary}</p>

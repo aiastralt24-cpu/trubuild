@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ZoomIn, X } from 'lucide-react';
 import packaging from './packaging.json';
 import './product-gallery.css';
 
@@ -29,9 +29,9 @@ export function ProductGallery({ product, variant = 0 }) {
     <div className="pack-stage" {...swipe}>
       <button ref={trigger} className="pack-enlarge" onClick={() => setZoom(true)} aria-label={`Enlarge ${product.name}: ${current.label}`}>
         <img src={current.src} alt={`${product.name} — ${current.label}`} />
-        <span><Maximize2 size={16}/> View larger</span>
+        <span><ZoomIn size={16}/> View larger</span>
       </button>
-      {images.length > 1 && <div className="pack-navigation"><button onClick={() => step(-1)} aria-label="Previous product image"><ChevronLeft/></button><span aria-live="polite">{current.label}</span><button onClick={() => step(1)} aria-label="Next product image"><ChevronRight/></button></div>}
+      {images.length > 1 && <div className="pack-navigation"><button onClick={() => step(-1)} aria-label="Previous product image">Prev</button><span aria-live="polite">{current.label}</span><button onClick={() => step(1)} aria-label="Next product image">Next</button></div>}
     </div>
 
     {images.length > 1 && <div className="pack-thumbnails" aria-label="Product images">{images.map((im,i)=><button key={im.src} aria-pressed={active===i} onClick={()=>setActive(i)}><img src={im.thumbnail || im.src} alt="" loading="lazy"/><span>{im.label}</span></button>)}</div>}
@@ -39,7 +39,7 @@ export function ProductGallery({ product, variant = 0 }) {
     {zoom && <dialog ref={dialog} className="pack-lightbox" aria-label={`${product.name} image viewer`} onCancel={()=>setZoom(false)} onKeyDown={e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);}}>
       <button className="pack-close" aria-label="Close image viewer" onClick={()=>setZoom(false)} autoFocus><X/> Close</button>
       <div className="pack-zoom-image" {...swipe}><img src={current.src} alt={`${product.name} — ${current.label}`}/></div>
-      <div className="pack-navigation"><button disabled={images.length<2} onClick={()=>step(-1)} aria-label="Previous enlarged image"><ChevronLeft/></button><span>{current.label}</span><button disabled={images.length<2} onClick={()=>step(1)} aria-label="Next enlarged image"><ChevronRight/></button></div>
+      <div className="pack-navigation"><button disabled={images.length<2} onClick={()=>step(-1)} aria-label="Previous enlarged image">Prev</button><span>{current.label}</span><button disabled={images.length<2} onClick={()=>step(1)} aria-label="Next enlarged image">Next</button></div>
     </dialog>}
   </div>;
 }
@@ -76,6 +76,6 @@ export function StickyProductEnquiry({ product, selectedPack, actionRef, href })
   }, [actionRef]);
   return visible ? <aside className="product-enquiry-dock" aria-label="Product enquiry">
     <div><strong>{product.name}</strong><span>{selectedPack || 'Technical advice for your project'}</span></div>
-    <Link className="button" to={href}>Enquire <ChevronRight size={18}/></Link>
+    <Link className="button" to={href}>Enquire </Link>
   </aside> : null;
 }

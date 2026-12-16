@@ -6,15 +6,13 @@ import { TdsLink } from "./TdsDownload";
 import React, { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
-  ArrowUpRight,
   Search,
-  FileDown,
+  FileText,
   Mail,
   Phone,
   MapPin,
   Check,
-  ChevronDown,
-} from "lucide-react";
+  } from "lucide-react";
 import { solutions, products, resources, enquiryUrl, documentFor } from "./data";
 import {
   PageIntro,
@@ -35,7 +33,7 @@ export function Solutions() {
           <span className="eyebrow">SOLUTIONS BY APPLICATION</span>
           <h1>Solutions for<br /><em>every space.</em></h1>
           <p>From the roof to the foundations, find waterproofing, tiling and repair solutions for the space you’re working on.</p>
-          <a className="solutions-jump" href="#applications">Explore applications <ArrowUpRight size={20} /></a>
+          <a className="solutions-jump" href="#applications">Explore applications</a>
         </div>
         <div className="solutions-intro-image">
           <img src="/images/hero-exterior-home-v3.webp" alt="Illustrative contemporary home with coated plastered exterior walls" fetchPriority="high" />
@@ -52,9 +50,8 @@ export function Solutions() {
             <Link key={s.id} to={"/solutions/" + s.id} className={"application-gallery-card gallery-" + s.id}>
               <div className="application-gallery-photo">
                 <img src={s.image} alt={s.imageAlt} loading="lazy" />
-                <span className="application-gallery-arrow" aria-hidden="true"><ArrowUpRight size={22} /></span>
               </div>
-              <div className="application-gallery-copy"><h3>{s.name}</h3><p>{s.summary}</p><span className="application-gallery-link">Explore solutions <ArrowUpRight size={16} /></span></div>
+              <div className="application-gallery-copy"><h3>{s.name}</h3><p>{s.summary}</p><span className="application-gallery-link">Explore solutions</span></div>
             </Link>
           ))}
         </div>
@@ -62,7 +59,7 @@ export function Solutions() {
       </section>
       <section className="solutions-guidance wrap">
         <div><span className="eyebrow">LET’S FIND THE RIGHT FIT</span><h2>Not sure where<br />to <em>start?</em></h2></div>
-        <div><p>Tell us about your surface and application. Our Product Advisor will help you explore the options for your project.</p><Button to="/advisor">Find my product</Button><Link className="solutions-support" to="/contact">Or speak to our team <ArrowUpRight size={16} /></Link></div>
+        <div><p>Tell us about your surface and application. Our Product Advisor will help you explore the options for your project.</p><Button to="/advisor">Find my product</Button><Link className="solutions-support" to="/contact">Or speak to our team</Link></div>
       </section>
     </div>
   );
@@ -97,7 +94,7 @@ export function SolutionDetail({ compare, toggle }) {
         <span className="eyebrow">SYSTEM SELECTION</span><h2>{content.selectionTitle}</h2>
         <div className="solution-choice-grid">{content.choices.map(([title, text, productId]) => {
           const product = products.find(p => p.id === productId);
-          return <article key={title}><h3>{title}</h3><p>{text}</p><Link to={"/products/" + product.id}>Explore {product.name} <ArrowUpRight size={16} /></Link></article>;
+          return <article key={title}><h3>{title}</h3><p>{text}</p><Link to={"/products/" + product.id}>Explore {product.name}</Link></article>;
         })}</div>
       </section>
       <section className="solution-preparation" id="preparation"><div className="wrap solution-preparation-inner">
@@ -105,7 +102,7 @@ export function SolutionDetail({ compare, toggle }) {
         <div>{content.steps.map(([title, text]) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}</div>
       </div></section>
       <section className="solution-guide-section wrap" id="products">
-        <div className="section-heading"><div><span className="eyebrow">EXPLORE YOUR OPTIONS</span><h2>Explore {s.name.toLowerCase()} products.</h2></div><Link className="text-link" to={"/products?application=" + encodeURIComponent(s.sourceName)}>View all {items.length} products <ArrowUpRight size={18} /></Link></div>
+        <div className="section-heading"><div><span className="eyebrow">EXPLORE YOUR OPTIONS</span><h2>Explore {s.name.toLowerCase()} products.</h2></div><Link className="text-link" to={"/products?application=" + encodeURIComponent(s.sourceName)}>View all {items.length} products</Link></div>
         <ProductGrid items={featured} compare={compare} toggle={toggle} />
       </section>
       <section className="solution-faq wrap" id="questions" aria-labelledby="faq-heading">
@@ -114,9 +111,9 @@ export function SolutionDetail({ compare, toggle }) {
       </section>
       <section className="solution-documents wrap" id="documents">
         <div><span className="eyebrow">PRODUCT DOCUMENTATION</span><h2>Check the technical detail.</h2><p>Product-specific quantities and limits above are drawn from the linked technical data sheets. Read the full document for the chosen application.</p></div>
-        <div>{content.documents.map(productId => {const p = products.find(p => p.id === productId); const doc = documentFor(p); return <TdsLink key={p.id} product={p} sheet={doc}><span>{p.name}<small>Technical data sheet · PDF</small></span><FileDown size={20} /></TdsLink>;})}</div>
+        <div>{content.documents.map(productId => {const p = products.find(p => p.id === productId); const doc = documentFor(p); return <TdsLink key={p.id} product={p} sheet={doc}><span>{p.name}<small>Technical data sheet · PDF</small></span><FileText size={20} /></TdsLink>;})}</div>
       </section>
-      <section className="solution-related wrap"><h2>Explore related applications.</h2><div>{content.related.map(key => {const related = solutions.find(item => item.id === key);return <Link key={key} to={"/solutions/" + key}>{related.name}<ArrowUpRight size={18} /></Link>;})}</div></section>
+      <section className="solution-related wrap"><h2>Explore related applications.</h2><div>{content.related.map(key => {const related = solutions.find(item => item.id === key);return <Link key={key} to={"/solutions/" + key}>{related.name}</Link>;})}</div></section>
       <AdvisorBanner />
     </article>
   );
@@ -159,7 +156,6 @@ export function About() {
           <p>
             From formulation and testing in R&D to manufacturing and distribution, Astral supports the people who specify, stock and apply TruBuild products. Our dealer network connects homeowners with local supplies, while the project team helps builders review specifications and reference sites.
           </p>
-
         </div>
       </section>
       <section className="company-pillars wrap">
@@ -185,7 +181,7 @@ export function About() {
             <h2>{h}.</h2>
             <p>{p}</p>
             <Link to="/solutions" className="text-link">
-              Explore solutions <ArrowUpRight size={17} />
+              Explore solutions
             </Link>
           </article>
         ))}
@@ -216,7 +212,7 @@ export function Resources() {
         description="Explore official product data sheets, application guides and brochures. Find the detail you need before your next step."
       />
       <section className="wrap section">
-        <div className="guides-promo"><div><h2>Understand the application.</h2><p>Practical guides to choosing materials, preparing surfaces and planning your work.</p></div><Link to="/blogs">Explore guides & advice <ArrowUpRight size={20}/></Link></div>
+        <div className="guides-promo"><div><h2>Understand the application.</h2><p>Practical guides to choosing materials, preparing surfaces and planning your work.</p></div><Link to="/blogs">Explore guides & advice</Link></div>
         <div className="resource-toolbar">
           <div className="resource-search-field">
             <label htmlFor="resource-search">Search resources</label>
@@ -241,7 +237,6 @@ export function Resources() {
               <option value="all">All documents</option>
               <option value="brochure">Product brochures</option><option value="video">Product videos</option><option value="tds">Technical data sheets</option>
             </select>
-            <ChevronDown size={18} aria-hidden="true" />
             </span>
           </label>
         </div>
@@ -249,14 +244,14 @@ export function Resources() {
           {filtered.length} resources · Published by TruBuild
         </p>
         <div className="resource-list">
-          {filtered.map((r) => r.kind!=="tds"?<a key={r.url} href={r.url} target="_blank" rel="noreferrer"><span className="file-symbol"><ArrowUpRight/></span><div><h2>{r.title}</h2><span>{r.kind==="video"?"YouTube channel":"PDF · Brochure"}</span></div><ArrowUpRight/></a> : (
+          {filtered.map((r) => r.kind!=="tds"?<a key={r.url} href={r.url} target="_blank" rel="noreferrer"><span className="file-symbol"><FileText/></span><div><h2>{r.title}</h2><span>{r.kind==="video"?"YouTube channel":"PDF · Brochure"}</span></div></a> : (
             <TdsLink
               key={r.url}
               product={{id:r.productId || "",name:r.title}}
               sheet={r}
             >
               <span className="file-symbol">
-                <FileDown size={23} />
+                <FileText size={23} />
               </span>
               <div>
                 <h2>
@@ -276,7 +271,7 @@ export function Resources() {
                   {r.bytes ? (r.bytes / 1048576).toFixed(1) + " MB" : ""}
                 </span>
               </div>
-              <ArrowUpRight size={23} />
+
             </TdsLink>
           ))}
         </div>
@@ -504,7 +499,7 @@ export function Contact() {
       </section>
       <section className="office-directory wrap" aria-labelledby="office-heading">
         <div className="office-directory-heading"><span className="eyebrow">OUR PRESENCE</span><h2 id="office-heading">Connected across <em>India.</em></h2><p>Find our head office and branch offices across 12 cities.</p></div>
-        <div className="office-grid">{offices.map(office => <article key={office.city}><span className="eyebrow">{office.type}</span><h3>{office.city}</h3><address>{office.address}</address><a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(office.address)} target="_blank" rel="noopener noreferrer">View on map <ArrowUpRight size={16} /></a></article>)}</div>
+        <div className="office-grid">{offices.map(office => <article key={office.city}><span className="eyebrow">{office.type}</span><h3>{office.city}</h3><address>{office.address}</address><a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(office.address)} target="_blank" rel="noopener noreferrer">View on map</a></article>)}</div>
       </section>
     </>
   );

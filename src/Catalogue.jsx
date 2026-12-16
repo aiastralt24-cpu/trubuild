@@ -5,16 +5,13 @@ import { ProductGallery, ProductColour, PackSizeSelector, StickyProductEnquiry }
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
-  ChevronDown,
   LayoutGrid,
   List,
   Search,
   X,
   SlidersHorizontal,
-  ArrowUpRight,
-  ArrowLeft,
   Check,
-  FileDown,
+  FileText,
 } from "lucide-react";
 import {
   products,
@@ -109,7 +106,7 @@ export function Catalogue({ compare, toggle }) {
   return (
     <div className="catalogue-v2 catalogue-v3 catalogue-refined">
       <section className="catalogue-masthead">
-        <Breadcrumb items={[{ label: "Products" }]} /><nav className="range-tabs">{Object.entries(segments).map(([key,[name]])=><Link key={key} to={'/range/'+key}>{name} ↗</Link>)}</nav>
+        <Breadcrumb items={[{ label: "Products" }]} /><nav className="range-tabs">{Object.entries(segments).map(([key,[name]])=><Link key={key} to={'/range/'+key}>{name}</Link>)}</nav>
         <div className="catalogue-title-row">
           <div>
             <span className="mono-label">THE PRODUCT CATALOGUE</span>
@@ -120,7 +117,7 @@ export function Catalogue({ compare, toggle }) {
           <div className="catalogue-intro">
             <p>From waterproofing to the final finish.<br />Materials for every stage of your build.</p>
             <Link to="/advisor">
-              Not sure which product? <ArrowUpRight size={18} />
+              Not sure which product?
             </Link>
           </div>
         </div>
@@ -186,7 +183,6 @@ export function Catalogue({ compare, toggle }) {
                   aria-controls={"category-" + group.name.split(" ")[0].toLowerCase()}
                   onClick={() => setOpenGroup(current => current === group.name ? "" : group.name)}>
                   <span>{group.name}{group.categories.includes(cat) && <i aria-label="Contains selected category" />}</span>
-                  <ChevronDown size={16} />
                 </button>
                 <div id={"category-" + group.name.split(" ")[0].toLowerCase()} className="category-family-items" hidden={openGroup !== group.name}>
                   {group.categories.filter(c => categories.includes(c)).map(c => (
@@ -213,10 +209,10 @@ export function Catalogue({ compare, toggle }) {
               ))}
             </select>
           </div>
-          <button className="catalogue-filter-apply" onClick={() => setFiltersOpen(false)}>Show {filtered.length} products <ArrowUpRight size={18} /></button>
+          <button className="catalogue-filter-apply" onClick={() => setFiltersOpen(false)}>Show {filtered.length} products</button>
           <Link className="catalogue-guidance" to="/advisor">
             <strong>Need a little guidance?</strong>
-            <span>Find your product <ArrowUpRight size={18} /></span>
+            <span>Find your product</span>
           </Link>
         </aside>
         <section className="catalogue-results" aria-label="Product results">
@@ -271,9 +267,6 @@ export function Catalogue({ compare, toggle }) {
                       loading="lazy"
                     />
                     {p.imageKind === "document" && <span className="catalogue-document-label">TDS preview</span>}
-                    <span className="catalogue-item-arrow">
-                      <ArrowUpRight size={20} />
-                    </span>
                   </Link>
                   <div className="catalogue-item-copy">
                     <span className="catalogue-item-category">
@@ -286,7 +279,7 @@ export function Catalogue({ compare, toggle }) {
                     <p className="catalogue-packs"><span>PACK SIZES</span>{p.packaging || "See product for availability"}</p>
                   </div>
                   <div className="catalogue-item-actions">
-                    <Link className="catalogue-view-product" to={"/products/" + p.id} aria-label={"View " + p.name}>View<span className="action-word"> product</span> <ArrowUpRight size={14} /></Link>
+                    <Link className="catalogue-view-product" to={"/products/" + p.id} aria-label={"View " + p.name}>View<span className="action-word"> product</span></Link>
                     <button
                       aria-label={"Compare " + p.name}
                       aria-pressed={compare.includes(p.id)}
@@ -317,15 +310,15 @@ export function Catalogue({ compare, toggle }) {
                 Clear search & filters
               </Button>
               <Link className="text-link" to={enquiryUrl("", q)}>
-                Ask our technical team <ArrowUpRight size={17} />
+                Ask our technical team
               </Link>
             </div>
           )}
           <div className="catalogue-endnote">
-            <FileDown size={18} />
+            <FileText size={18} />
             <span>Need specifications or application guidance?</span>
             <Link to="/resources">
-              Visit the resource library <ArrowUpRight size={16} />
+              Visit the resource library
             </Link>
           </div>
         </section>
@@ -346,7 +339,7 @@ function ProductDetailContent({ compare, toggle }) {
   const { id } = useParams();
   const p = products.find((p) => p.id === id);
   if (!p) return <NotFound />;
-  if(p.pending)return <div className="wrap discover"><Breadcrumb items={[{label:p.category,to:'/range/'+familyOf(id).segment},{label:p.name}]}/><div className="partner-intro"><div><p className="eyebrow">{p.category}</p><h1>{p.name}</h1><p>{p.description}</p><Button to={enquiryUrl(p.name)}>Enquire about this product</Button><button className="tds-action" onClick={()=>setTdsOpen(true)}>Request TDS <FileDown size={18}/></button>{tdsOpen&&<TdsDownload product={p} document={documentFor(p)} onClose={()=>setTdsOpen(false)}/>}<ProductTools p={p}/></div><img src={p.image} alt=""/></div><Preset p={p}/></div>
+  if(p.pending)return <div className="wrap discover"><Breadcrumb items={[{label:p.category,to:'/range/'+familyOf(id).segment},{label:p.name}]}/><div className="partner-intro"><div><p className="eyebrow">{p.category}</p><h1>{p.name}</h1><p>{p.description}</p><Button to={enquiryUrl(p.name)}>Enquire about this product</Button><button className="tds-action" onClick={()=>setTdsOpen(true)}>Request TDS <FileText size={18}/></button>{tdsOpen&&<TdsDownload product={p} document={documentFor(p)} onClose={()=>setTdsOpen(false)}/>}<ProductTools p={p}/></div><img src={p.image} alt=""/></div><Preset p={p}/></div>
   const selectedPack = p.packSizes?.[variant] || packaging[p.id]?.variants?.[variant]?.label || "";
   const d = documentFor(p),
     related = products
@@ -380,7 +373,6 @@ function ProductDetailContent({ compare, toggle }) {
                   to={"/products?application=" + encodeURIComponent(a)}
                 >
                   {a}
-                  <ArrowUpRight size={12} />
                 </Link>
               ))}
             </div>
@@ -389,7 +381,7 @@ function ProductDetailContent({ compare, toggle }) {
             <ProductColour product={p} products={products} />
             <div className="detail-actions" ref={actionRef}>
               <Button to={enquiry}>Enquire about this product</Button>
-              <button className="tds-action" onClick={()=>setTdsOpen(true)}>{d.pending?"Request":"Download"} TDS <FileDown size={18}/></button>
+              <button className="tds-action" onClick={()=>setTdsOpen(true)}>{d.pending?"Request":"Download"} TDS <FileText size={18}/></button>
             </div>
             <button className="compare-product-minor" onClick={()=>toggle(p.id)} aria-pressed={compare.includes(p.id)}>
               {compare.includes(p.id) ? <Check size={16}/> : <span>+</span>}{compare.includes(p.id) ? 'Added to comparison' : 'Compare product'}
@@ -406,7 +398,6 @@ function ProductDetailContent({ compare, toggle }) {
               Review the current technical data sheet before specifying or
               applying a product.
             </p>
-
           </div>
           <div className="technical-accordion">
             <details open>
@@ -470,7 +461,7 @@ function ProductDetailContent({ compare, toggle }) {
               {p.shelfLife && <p><strong>Shelf life</strong><br />{p.shelfLife}</p>}
               {p.storage && <p><strong>Storage</strong><br />{p.storage}</p>}
               {p.tdsVersion && <p className="fineprint">TDS {p.tdsVersion} · Checked 9 October 2026</p>}
-              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileDown/>{d.pending?"Request":"Download"} technical data sheet<ArrowUpRight/></button><p className="fineprint">
+              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileText/>{d.pending?"Request":"Download"} technical data sheet</button><p className="fineprint">
                 Need an SDS or a project-specific certificate? Request it with
                 your product enquiry.
               </p>
@@ -485,7 +476,7 @@ function ProductDetailContent({ compare, toggle }) {
                 className="text-link"
                 to={"/products?category=" + encodeURIComponent(p.category)}
               >
-                See category <ArrowUpRight size={18} />
+                See category
               </Link>
             </div>
             <ProductGrid items={related} compare={compare} toggle={toggle} />

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, X, FileDown } from "lucide-react";
+import { X, FileText } from "lucide-react";
 import { products, documentFor, enquiryUrl } from "./data";
 import { TdsLink } from "./TdsDownload";
 import "./comparison.css";
@@ -91,7 +91,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
   return (
     <section className="cp-page wrap">
       <Link className="cp-back" to="/products">
-        ← Back to products
+        Back to products
       </Link>
       <div className="cp-intro">
         <div>
@@ -132,7 +132,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
           </p>
         )}
       <p className="cp-scroll-hint">
-        Swipe across the table to compare all products →
+        Swipe across the table to compare all products
       </p>
       <div
         className="cp-scroll"
@@ -205,7 +205,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
                       <h2>{p.name}</h2>
                       <p>{p.subtitle || p.description}</p>
                       <Link to={"/products/" + p.id}>
-                        View details <ArrowUpRight size={17} />
+                        View details
                       </Link>
                     </>
                   ) : (
@@ -263,7 +263,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
                           {documentFor(p).pending
                             ? "Request data sheet"
                             : "Open data sheet"}{" "}
-                          <FileDown size={16} />
+                          <FileText size={16} />
                         </TdsLink>
                         {p.tdsVersion && (
                           <small className="cp-version">
@@ -287,7 +287,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
             mean a product lacks that property.
           </p>
           <Link to={enquiryUrl(selected.map((p) => p.name).join(", "))}>
-            Discuss your shortlist <ArrowUpRight size={18} />
+            Discuss your shortlist
           </Link>
         </div>
       )}

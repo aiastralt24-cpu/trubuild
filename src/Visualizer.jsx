@@ -1,20 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft,
-  ArrowUpRight,
   Check,
   Columns2,
-  Download,
+  Save,
   Grid2X2,
   Layers,
-  RotateCcw,
-  Upload,
+  ImagePlus,
   X,
-  Move,
-  ChevronDown,
-  Undo2,
-  Redo2,
+  Hand,
   BookmarkPlus,
   Share2,
   ZoomIn,
@@ -492,8 +486,7 @@ export default function Visualizer() {
         </Link>
         <span>Tile & grout studio</span>
         <Link to="/solutions/tiling" aria-label="Back to website">
-          <ArrowLeft size={16} />
-          <span>Back to website</span>
+          <span>Back</span>
         </Link>
       </header>
       <div className="tv-content">
@@ -506,7 +499,7 @@ export default function Visualizer() {
         )}
         <div className="tv-editor" hidden={browsing}>
           <button className="tv-back-library" onClick={() => setBrowsing(true)}>
-            <ArrowLeft size={16} /> Browse all {rooms.length} rooms
+            Browse all {rooms.length} rooms
           </button>
           <div className="tv-heading">
             <div>
@@ -521,7 +514,6 @@ export default function Visualizer() {
                 disabled={!canUndo}
                 aria-label="Undo finish change"
               >
-                <Undo2 size={17} />
                 Undo
               </button>
               <button
@@ -529,11 +521,9 @@ export default function Visualizer() {
                 disabled={!canRedo}
                 aria-label="Redo finish change"
               >
-                <Redo2 size={17} />
                 Redo
               </button>
               <button className="tv-reset" onClick={reset}>
-                <RotateCcw size={15} />
                 Reset finishes
               </button>
             </div>
@@ -554,7 +544,6 @@ export default function Visualizer() {
                     ))}
                     {uploaded && <option value="upload">Your room</option>}
                   </select>
-                  <ChevronDown size={15} />
                 </label>
                 <div>
                   <button
@@ -566,7 +555,7 @@ export default function Visualizer() {
                     Compare
                   </button>
                   <button disabled={!photo || selecting} onClick={download}>
-                    <Download size={17} />
+                    <Save size={17} />
                     <span>Download</span>
                   </button>
                 </div>
@@ -894,7 +883,7 @@ export default function Visualizer() {
                   disabled={uploading}
                 >
                   <div>
-                    <Upload size={23} />
+                    <ImagePlus size={23} />
                     <span>
                       {uploading ? "Opening photo…" : "Upload your room"}
                     </span>
@@ -920,7 +909,7 @@ export default function Visualizer() {
                       setCompare(false);
                     }}
                   >
-                    <Move size={13} />
+                    <Hand size={13} />
                     Adjust {surface} area
                   </button>
                 )}
@@ -1178,10 +1167,9 @@ export default function Visualizer() {
                   <strong>Explore TruBuild grouts</strong>
                   <small>Find the right product for your space.</small>
                 </span>
-                <ArrowUpRight size={18} />
               </Link>
               <Link to={enquiry} className="tv-enquire">
-                Enquire about this finish <ArrowUpRight size={18} />
+                Enquire about this finish
               </Link>
               <p className="tv-help tv-suitability">
                 Preview widths are illustrative. Check the selected grout’s
@@ -1199,7 +1187,7 @@ export default function Visualizer() {
                 })
               }
             >
-              See room preview <ArrowUpRight size={16} />
+              See room preview
             </button>
           )}
         </div>

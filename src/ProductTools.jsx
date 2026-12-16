@@ -6,8 +6,7 @@ import {
   Droplets,
   Sun,
   Timer,
-  ArrowUpRight,
-} from "lucide-react";
+  } from "lucide-react";
 import { familyOf, calculatorKind, surfaces } from "./range.mjs";
 import { products, enquiryUrl } from "./data";
 export function BenefitIcon({ text }) {
@@ -28,7 +27,7 @@ export function ProductTools({ p }) {
     <div className="range-tabs">
       {kind && (
         <Link to={"/calculator/" + kind + "?product=" + p.id}>
-          Consumption calculator <ArrowUpRight size={16} />
+          Consumption calculator
         </Link>
       )}
       {p.warranty ? (
@@ -42,7 +41,7 @@ export function ProductTools({ p }) {
             "Please confirm warranty eligibility and share applicable documents.",
           )}
         >
-          Check warranty ↗
+          Check warranty
         </Link>
       )}
     </div>
@@ -141,7 +140,7 @@ export function Preset({ p }) {
                   {x.id === "paint" || x === p ? (
                     x.name
                   ) : (
-                    <Link to={"/products/" + x.id}>{x.name} ↗</Link>
+                    <Link to={"/products/" + x.id}>{x.name}</Link>
                   )}
                 </th>
               ))}
@@ -161,7 +160,7 @@ export function Preset({ p }) {
                             "Please share approximate material cost per sq ft.",
                           )}
                         >
-                          Request cost ↗
+                          Request cost
                         </Link>
                       ) : (
                         "—"

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Search, Upload } from "lucide-react";
+import { Search, ImagePlus } from "lucide-react";
 import { rooms } from "./visualizerEngine.mjs";
 const categories = [
   "All rooms",
@@ -40,7 +40,7 @@ export default function RoomLibrary({ onChoose, onUpload, uploading }) {
           onClick={onUpload}
           disabled={uploading}
         >
-          <Upload size={24} />
+          <ImagePlus size={24} />
           <strong>{uploading ? "Opening photo…" : "Use your own room"}</strong>
           <span>JPG, PNG or WebP · stays on your device</span>
         </button>
@@ -87,9 +87,6 @@ export default function RoomLibrary({ onChoose, onUpload, uploading }) {
             <div className="tv-room-photo">
               <img src={r.image} alt={r.name} loading="lazy" />
               <span>{r.category}</span>
-              <i>
-                <ArrowUpRight size={23} />
-              </i>
             </div>
             <div className="tv-room-caption">
               <div>
