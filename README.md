@@ -19,9 +19,9 @@ npm test
 
 ## Content and architecture
 
-- `src/products.json`: 40 product records, official source URLs, applications, packaging, technical data and verification notes.
+- `src/products.json`: 47 existing product records, official source URLs, applications, packaging, technical data and verification notes.
 - `src/resources.json`: 50 source PDFs, with downloadable local copies.
-- `src/advisorRules.mjs`: transparent matching rules and adaptive questions.
+- `src/range.mjs` and `src/discovery.json`: shared product families, comparison presets and surface mappings. See [client inputs](docs/CLIENT-INPUTS.md) for launch dependencies.
 - `src/components.jsx`: shared navigation, footer, cards, buttons and banners.
 - `src/Home.jsx`, `src/Catalogue.jsx`, `src/Advisor.jsx`, `src/Pages.jsx`: page families.
 - `src/styles.css`: brand tokens, responsive layouts and reduced-motion handling.
@@ -31,7 +31,7 @@ npm test
 
 ## Enquiries
 
-Product, general and TDS enquiries use a shared Supabase Edge Function. TDS downloads require name, mobile and email before a private signed PDF URL is returned. Database connection/deployment is pending project details; forms show an honest error until configured. See [Supabase setup](docs/SUPABASE-SETUP.md) for migrations, private storage upload, environment values, verification and the static-PDF release caveat.
+Product, general and TDS enquiries use a shared Supabase Edge Function. TDS downloads require name, mobile and PIN code, with optional email, before a private signed PDF URL is returned. Database connection/deployment is pending project details; forms show an honest error until configured. See [Supabase setup](docs/SUPABASE-SETUP.md) for migrations, private storage upload, environment values, verification and the static-PDF release caveat.
 
 ## Deployment
 

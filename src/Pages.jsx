@@ -1,3 +1,4 @@
+import {SurfaceLinks} from "./Discovery";
 import offices from "./offices.json";
 import "./resources.css";
 import { submitEnquiry } from "./enquiries.mjs";
@@ -46,7 +47,7 @@ export function Solutions() {
           <div><span className="eyebrow">FIND YOUR APPLICATION</span><h2 id="applications-heading">Where are you building?</h2></div>
           <p>Choose an area to explore suitable products and application guidance.</p>
         </div>
-        <div className="application-gallery">
+        <SurfaceLinks/><h2 className="guide-title">Application guides</h2><div className="application-gallery">
           {solutions.map((s) => (
             <Link key={s.id} to={"/solutions/" + s.id} className={"application-gallery-card gallery-" + s.id}>
               <div className="application-gallery-photo">
@@ -127,7 +128,7 @@ export function About() {
         title="Get to know"
         accent="TruBuild."
         eyebrow="ABOUT TRUBUILD"
-        description="Astral TruBuild brings waterproofing, tiling and grouting solutions together, helping protect buildings from the foundation to the finishing touch."
+        description="Astral Adhesives brings its expertise in bonding and construction chemicals to TruBuild. The range brings waterproofing, tiling and grouting solutions together, helping protect buildings from the foundation to the finishing touch."
       />
       <div className="about-wide">
         <img
@@ -151,14 +152,12 @@ export function About() {
             adhesive, the bond between old concrete and new.
           </p>
           <p>
-            TruBuild is part of Astral Limited’s building materials portfolio.
+            TruBuild grew out of Astral’s more than 25 years in building materials. Astral introduced the brand to address two recurring problems for homeowners and builders — water seepage and failing tile installations.
             Its published product range covers waterproofing, exterior coatings,
             tile adhesives, grouts, concrete repair and professional sealants.
           </p>
           <p>
-            Our product discovery experience brings these solutions together so
-            homeowners, contractors, specifiers and business partners can make a
-            better-informed shortlist and connect with the technical team.
+            From formulation and testing in R&D to manufacturing and distribution, Astral supports the people who specify, stock and apply TruBuild products. Our dealer network connects homeowners with local supplies, while the project team helps builders review specifications and reference sites.
           </p>
 
         </div>
@@ -195,11 +194,15 @@ export function About() {
     </>
   );
 }
+const media=[
+ {kind:"video",title:"TruBuild product videos on YouTube",url:"https://www.youtube.com/@AstralTrubuild"},
+ ...[["Waterproofing","TRUBUILD-WATERPROOFING-BROCHURE"],["Tile adhesives","Trubuild-Tiles-Adhesives-Brochure-CC"],["CHS","Trubuild-CHS-Brochure"]].map(([title,file])=>({kind:"brochure",title:title+" brochure",url:"https://www.trubuild.in/wp-content/uploads/2024/03/"+file+".pdf"}))
+]
 export function Resources() {
   const [params, setParams] = useSearchParams();
   const q = params.get("search") || "";
-  const [kind, setKind] = useState("all");
-  const filtered = resources.filter(
+  const kind=params.get("kind")||"all";const setKind=kind=>setParams({kind,search:q});
+  const filtered = [...media,...resources].filter(
     (r) =>
       (kind === "all" || r.kind === kind) &&
       [r.title, r.sourceTitle || "", ...(products.find((p) => p.id === r.productId)?.aliases || [])].join(" ").toLowerCase().includes(q.toLowerCase()),
@@ -224,7 +227,7 @@ export function Resources() {
               value={q}
               placeholder="Search a product or document…"
               onChange={(e) =>
-                setParams(e.target.value ? { search: e.target.value } : {}, {
+                setParams({kind,search:e.target.value}, {
                   replace: true,
                 })
               }
@@ -236,18 +239,17 @@ export function Resources() {
             <span className="resource-select-wrap">
             <select value={kind} onChange={(e) => setKind(e.target.value)}>
               <option value="all">All documents</option>
-              {resources.some(r => r.kind === "brochure") && <option value="brochure">Brochures & guides</option>}
-              <option value="tds">Technical data sheets</option>
+              <option value="brochure">Product brochures</option><option value="video">Product videos</option><option value="tds">Technical data sheets</option>
             </select>
             <ChevronDown size={18} aria-hidden="true" />
             </span>
           </label>
         </div>
         <p className="fineprint resource-result-count" role="status" aria-live="polite">
-          {filtered.length} documents · Published by TruBuild
+          {filtered.length} resources · Published by TruBuild
         </p>
         <div className="resource-list">
-          {filtered.map((r) => (
+          {filtered.map((r) => r.kind!=="tds"?<a key={r.url} href={r.url} target="_blank" rel="noreferrer"><span className="file-symbol"><ArrowUpRight/></span><div><h2>{r.title}</h2><span>{r.kind==="video"?"YouTube channel":"PDF · Brochure"}</span></div><ArrowUpRight/></a> : (
             <TdsLink
               key={r.url}
               product={{id:r.productId || "",name:r.title}}
@@ -284,7 +286,7 @@ export function Resources() {
             <Button
               onClick={() => {
                 setParams({});
-                setKind("all");
+
               }}
             >
               Clear filters
@@ -313,9 +315,7 @@ export function Contact() {
   const [params] = useSearchParams();
   const [type, setType] = useState(params.get("type") || "General enquiry");
   const [product, setProduct] = useState(params.get("product") || "");
-  const [requirements, setRequirements] = useState(
-    params.get("requirements") || "",
-  );
+  const [requirements, setRequirements] = useState("");
   const [submissionId, setSubmissionId] = useState("");
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState('');
@@ -327,7 +327,7 @@ export function Contact() {
     const id=requestId || crypto.randomUUID();setRequestId(id);
     setSending(true);setFormError('');setSubmissionId('');
     try {
-      const result=await submitEnquiry({requestId:id,kind:product || type==='Product enquiry' ? 'product_enquiry' : 'general_enquiry',topic:type,name:f.get('name'),email:f.get('email'),mobile:f.get('phone'),company:f.get('company'),city:f.get('city'),productName:product,requirements,message:f.get('message')},AbortSignal.timeout(20000));
+      const result=await submitEnquiry({requestId:id,kind:product || type==='Product enquiry' ? 'product_enquiry' : 'general_enquiry',topic:type,name:f.get('name'),email:f.get('email'),mobile:f.get('phone'),pin:f.get("pin"),company:f.get('company'),city:f.get('city'),productName:product,requirements,message:f.get('message')},AbortSignal.timeout(20000));
       setSubmissionId(result.id);
     } catch(error) {setFormError(error.name==='TimeoutError'?'The request timed out. Please try again.':error.message);}
     finally {setSending(false);}
@@ -384,7 +384,7 @@ export function Contact() {
             }}
             className="enquiry-form"
           >
-            <h2>Tell us about your project.</h2>
+            <h2>{({"Dealer":"Dealer registration","Distributor":"Distributor registration","Applicator / Contractor":"Tru Heroes registration","B2B project":"Project sales enquiry"})[type]||"Tell us about your project."}</h2>
             <p className="muted">
               Send your enquiry to the TruBuild team. Required fields are marked *.
             </p>
@@ -400,7 +400,7 @@ export function Contact() {
                 <option>General enquiry</option>
                 <option>Product enquiry</option>
                 <option>Technical assistance</option>
-                <option>Business partnership</option>
+                <option>Business partnership</option>{["Homeowner","Dealer","Distributor","Applicator / Contractor","B2B project"].map(t=><option key={t}>{t}</option>)}
               </select>
             </label>
             <div className="form-grid">
@@ -424,13 +424,17 @@ export function Contact() {
                 />
               </label>
               <label>
-                Company {type === "Business partnership" ? "*" : "(optional)"}
+                Company {["Dealer","Distributor","B2B project","Business partnership"].includes(type) ? "*" : "(optional)"}
                 <input
                   name="company"
                   autoComplete="organization"
-                  required={type === "Business partnership"}
+                  required={["Dealer","Distributor","B2B project","Business partnership"].includes(type)}
                   maxLength={160}
                 />
+              </label>
+              <label>
+                PIN code
+                <input name="pin" inputMode="numeric" autoComplete="postal-code" pattern="[1-9][0-9]{5}" maxLength={6}/>
               </label>
               <label>
                 City *
@@ -482,7 +486,7 @@ export function Contact() {
             <label>
               Your message *
               <textarea
-                name="message"
+                name="message" defaultValue={params.get("requirements")||""}
                 required
                 rows={4}
                 maxLength={2500}
@@ -557,7 +561,7 @@ export function Sources() {
         <h2>How the Product Advisor works</h2>
         <p>
           The Advisor compares selected tasks, surfaces and conditions against
-          explicit published applications. Where there is insufficient
+          TruBuild’s surface selection tables. Where there is insufficient
           information, it offers a technical enquiry instead of a product match.
           A shortlist is a starting point for technical review.
         </p>

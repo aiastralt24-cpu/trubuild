@@ -21,6 +21,36 @@ export const adhesiveRules = Object.fromEntries(
   ]),
 );
 export const waterproofRules = {
+  "trubuild-sbr-333": {
+    rate: 1 / (20 * SQFT_TO_M2),
+    basis: "20–22 sq ft/kg for two waterproofing coats.",
+  },
+  "trubuild-buildcrete": {
+    rate: 1 / (25 * SQFT_TO_M2),
+    basis: "25–30 sq ft/kg for two waterproofing coats.",
+  },
+  "trubuild-plasterbond": {
+    rate: 1 / (40 * SQFT_TO_M2),
+    basis: "40–50 sq ft/kg for one coat.",
+  },
+  "trubuild-plasterbond-eco": {
+    rate: 1 / (130 * SQFT_TO_M2),
+    basis: "130 sq ft/kg for one coat.",
+  },
+  "trubuild-primesure-epmi": {
+    rate: 1 / (80 * SQFT_TO_M2),
+    basis:
+      "80–100 sq ft/L. Confirm the substrate and pack with technical support.",
+  },
+  "trubuild-water-repellent-wrp-777": {
+    rate: 1 / 5,
+    basis: "5–6 m²/L for one coat on porous substrates only.",
+  },
+  "trubuild-boretite": {
+    rate: 0.2,
+    basis:
+      "200 g per bore at 5 mm width × 50 mm depth or 10 mm width × 25 mm depth only.",
+  },
   "trubuild-aqualock": {
     rate: 1.75,
     basis: "1.65–1.75 kg/m² for two coats; 0.8–1 mm dry film thickness.",
@@ -38,7 +68,18 @@ export const waterproofRules = {
     basis: "1.5–1.6 kg/m² to achieve 1 mm dry film thickness.",
   },
 };
+export function measure(product) {
+  return /\d\s*(ml|l)\b/i.test(product.packaging) ? "L" : "kg";
+}
 export function packSizes(product) {
+  if (measure(product) === "L")
+    return [
+      ...new Set(
+        [...product.packaging.matchAll(/(\d+(?:\.\d+)?)\s*(ml|l)\b/gi)].map(
+          (m) => +m[1] * (m[2].length === 2 ? 0.001 : 1),
+        ),
+      ),
+    ].sort((a, b) => a - b);
   return [
     ...new Set(
       [...product.packaging.matchAll(/(\d+(?:\.\d+)?)\s*(kg|gm|g)\b/gi)].map(

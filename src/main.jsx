@@ -7,6 +7,7 @@ import "./styles.css";
 import "./solutions.css";
 import "./product-hero.css";
 import "./typography.css";
+import "./client.css";
 const root = document.getElementById("root");
 const app = <BrowserRouter><App /></BrowserRouter>;
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";

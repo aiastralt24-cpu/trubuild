@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useSearchParams, useParams } from "react-router-dom";
 import { ArrowRight, Grid2X2, PaintBucket, Droplets } from "lucide-react";
-import { products } from "./data";
+import { calculatorKind, surfaces } from "./range.mjs";
+import { products, enquiryUrl } from "./data";
 import {
+  measure,
   adhesiveRules,
   waterproofRules,
   packSizes,
@@ -33,14 +35,7 @@ const types = {
   },
 };
 function available(kind) {
-  return products.filter((p) =>
-    kind === "tile-adhesive"
-      ? adhesiveRules[p.id]
-      : kind === "waterproofing"
-        ? waterproofRules[p.id]
-        : /Tile Grouts|Cementitious Grouts/.test(p.category) &&
-          packSizes(p).length,
-  );
+  return products.filter((p) => calculatorKind(p) === kind);
 }
 const fmt = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 export default function MaterialCalculators() {
@@ -110,6 +105,18 @@ export default function MaterialCalculators() {
               </Link>
             ))}
           </div>
+          <nav className="range-tabs">
+            {[
+              ["Product Advisor", "/advisor"],
+              ["Product Comparison", "/compare"],
+              ["Tile & grout visualiser", "/visualizer"],
+              ["Walltect colour visualiser", "/walltect"],
+            ].map(([n, u]) => (
+              <Link key={u} to={u}>
+                {n} ↗
+              </Link>
+            ))}
+          </nav>
           <Link className="calc-project" to="/calculator/project">
             Planning multiple applications? Open the project quotation workspace{" "}
             <ArrowRight size={18} />
@@ -127,8 +134,25 @@ export default function MaterialCalculators() {
   );
 }
 function Calculator({ kind }) {
-  const list = available(kind),
-    [id, setId] = useState(list[0]?.id),
+  const [params] = useSearchParams();
+  const all = available(kind);
+  const [surface, chooseSurface] = useState(""),
+    [construction, chooseConstruction] = useState("");
+  const matches = (s, c) =>
+    all.filter(
+      (p) =>
+        !s ||
+        (c
+          ? surfaces[s].groups["Type of Construction"][c]
+          : surfaces[s].ids
+        ).includes(p.id),
+    );
+  const list = matches(surface, construction);
+  const initial =
+    all.find((p) => p.id === params.get("product")) ||
+    all.find((p) => adhesiveRules[p.id] || waterproofRules[p.id]) ||
+    all[0];
+  const [id, setId] = useState(initial.id),
     [input, setInput] = useState({
       area: "",
       unit: "ft2",
@@ -138,17 +162,36 @@ function Calculator({ kind }) {
       joint: "3",
       depth: "5",
       factor: "",
-      pack: String(packSizes(list[0])[0]),
+      pack: String(packSizes(initial)[0] || ""),
+      mrp: "",
+      measure: measure(initial),
     }),
     [result, setResult] = useState(null),
     [error, setError] = useState("");
-  const product = list.find((p) => p.id === id),
+  const product = list.find((p) => p.id === id) || initial,
     rule = (kind === "tile-adhesive" ? adhesiveRules : waterproofRules)[id],
     t = types[kind];
+  const unit = input.measure,
+    bore = id === "trubuild-boretite",
+    joint = id === "trubuild-sealmaster-flexi";
+  const dimension = bore ? "bore" : joint ? "m" : "m²",
+    areaLabel = bore
+      ? "Number of bores"
+      : joint
+        ? "Joint length (m)"
+        : "Surface area";
   function change(key, value) {
     setInput((v) => ({ ...v, [key]: value }));
     setResult(null);
     setError("");
+  }
+  function selectProduct(p) {
+    setId(p.id);
+    change("measure", measure(p));
+    change("area", "");
+    change("pack", String(packSizes(p)[0] || ""));
+    change("factor", "");
+    change("mrp", "");
   }
   function field(key, label, extra = {}) {
     return (
@@ -169,7 +212,13 @@ function Calculator({ kind }) {
   function calculate(e) {
     e.preventDefault();
     try {
-      setResult(estimateMaterial(kind, input, rule?.rate ?? input.factor));
+      setResult(
+        estimateMaterial(
+          kind,
+          joint || bore ? { ...input, unit: "m2" } : input,
+          rule?.rate ?? input.factor,
+        ),
+      );
       setError("");
     } catch (e) {
       setResult(null);
@@ -203,19 +252,55 @@ function Calculator({ kind }) {
               <p>A few measurements. A clearer material plan.</p>
             </div>
           </div>
+          {kind === "waterproofing" && (
+            <div className="calc-fields">
+              <label>
+                Surface
+                <select
+                  value={surface}
+                  onChange={(e) => {
+                    const s = e.target.value;
+                    chooseSurface(s);
+                    chooseConstruction("");
+                    selectProduct(matches(s, "")[0]);
+                  }}
+                >
+                  <option value="">All surfaces</option>
+                  {Object.entries(surfaces)
+                    .filter(([s]) => matches(s, "").length)
+                    .map(([s, v]) => (
+                      <option value={s} key={s}>
+                        {v.name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Type of construction
+                <select
+                  disabled={!surface}
+                  value={construction}
+                  onChange={(e) => {
+                    chooseConstruction(e.target.value);
+                    selectProduct(matches(surface, e.target.value)[0]);
+                  }}
+                >
+                  <option value="">All types</option>
+                  {["New", "Repair"].map((c) => (
+                    <option key={c} disabled={!matches(surface, c).length}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
           <label>
             Choose your product
             <select
               value={id}
               onChange={(e) => {
-                setId(e.target.value);
-                change(
-                  "pack",
-                  String(
-                    packSizes(list.find((p) => p.id === e.target.value))[0],
-                  ),
-                );
-                change("factor", "");
+                selectProduct(list.find((p) => p.id === e.target.value));
               }}
             >
               {list.map((p) => (
@@ -226,17 +311,22 @@ function Calculator({ kind }) {
             </select>
           </label>
           <div className="calc-fields">
-            {field("area", "Surface area", { max: 10000 })}
-            <label>
-              Area unit
-              <select
-                value={input.unit}
-                onChange={(e) => change("unit", e.target.value)}
-              >
-                <option value="ft2">Square feet (sq ft)</option>
-                <option value="m2">Square metres (m²)</option>
-              </select>
-            </label>
+            {field("area", areaLabel, {
+              max: 10000,
+              ...(bore ? { min: 1, step: 1 } : {}),
+            })}
+            {!joint && !bore && (
+              <label>
+                Area unit
+                <select
+                  value={input.unit}
+                  onChange={(e) => change("unit", e.target.value)}
+                >
+                  <option value="ft2">Square feet (sq ft)</option>
+                  <option value="m2">Square metres (m²)</option>
+                </select>
+              </label>
+            )}
           </div>
           {kind === "grout" && (
             <>
@@ -257,37 +347,80 @@ function Calculator({ kind }) {
               </p>
             </>
           )}
-          <div className="calc-fields">
-            {field("waste", "Extra allowance (%)", { max: 30 })}
+          {!product.packaging && !rule && kind === "waterproofing" && (
             <label>
-              Pack size
+              Pack unit
               <select
-                value={input.pack}
-                onChange={(e) => change("pack", e.target.value)}
+                value={unit}
+                onChange={(e) => {
+                  change("measure", e.target.value);
+                  change("factor", "");
+                  change("pack", "");
+                  change("mrp", "");
+                }}
               >
-                {packSizes(product).map((p) => (
-                  <option key={p} value={p}>
-                    {p} kg
-                  </option>
-                ))}
+                <option>kg</option>
+                <option>L</option>
               </select>
             </label>
+          )}
+          {!rule &&
+            kind !== "grout" &&
+            field(
+              "factor",
+              "Confirmed consumption (" + unit + "/" + dimension + ")",
+              { min: 0.00001 },
+            )}
+          <div className="calc-fields">
+            {field("waste", "Extra allowance (%)", { max: 30 })}
+            {packSizes(product).length ? (
+              <label>
+                Pack size
+                <select
+                  value={input.pack}
+                  onChange={(e) => {
+                    change("pack", e.target.value);
+                    change("mrp", "");
+                  }}
+                >
+                  {packSizes(product).map((p) => (
+                    <option key={p} value={p}>
+                      {p} {unit}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              field("pack", "Confirmed pack size (" + unit + ")", {
+                min: 0.001,
+              })
+            )}
           </div>
+          {field("mrp", "MRP per selected pack (₹, optional)", {
+            required: false,
+            min: 0.01,
+          })}
           <div className="calc-basis">
             <strong>
-              {rule ? "Published calculation basis" : "Grout calculation basis"}
+              {rule
+                ? "Published calculation basis"
+                : kind === "grout"
+                  ? "Grout calculation basis"
+                  : "Your confirmed rate"}
             </strong>
             <p>
               {rule?.basis ??
-                "Area × (tile length + tile width) ÷ (tile length × tile width) × joint width × joint depth × confirmed factor. All dimensions in mm."}
+                (kind !== "grout"
+                  ? "Enter the rate for the complete system in the units shown. Confirm the rate with technical support before estimating."
+                  : "Area × (tile length + tile width) ÷ (tile length × tile width) × joint width × joint depth × confirmed factor. All dimensions in mm.")}
             </p>
-            {kind === "waterproofing" && (
+            {rule && !bore && kind === "waterproofing" && (
               <p>
                 Uses the upper published consumption. The stated coating system
                 is already included; coats are not multiplied again.
               </p>
             )}
-            {kind === "tile-adhesive" && (
+            {rule && kind === "tile-adhesive" && (
               <p>
                 For the stated bed thickness only. Different thicknesses,
                 back-buttering and uneven surfaces require a revised consumption
@@ -308,11 +441,13 @@ function Calculator({ kind }) {
           </button>
         </form>
         <aside aria-live="polite">
-          <MeasurementDiagram
-            kind={kind}
-            input={input}
-            thickness={rule?.thickness}
-          />
+          {!joint && !bore && (
+            <MeasurementDiagram
+              kind={kind}
+              input={input}
+              thickness={rule?.thickness}
+            />
+          )}
           <div className="calc-selected-product">
             <div className="calc-pack-image">
               <img src={product.image} alt={product.name} />
@@ -320,7 +455,11 @@ function Calculator({ kind }) {
             <div>
               <p className="calc-eyebrow">SELECTED PRODUCT</p>
               <h3>{product.name}</h3>
-              <span>{input.pack} kg pack</span>
+              {input.pack && (
+                <span>
+                  {input.pack} {unit} pack
+                </span>
+              )}
             </div>
           </div>
           <p className="calc-eyebrow">YOUR MATERIAL ESTIMATE</p>
@@ -330,28 +469,55 @@ function Calculator({ kind }) {
                 {result.packs} {result.packs === 1 ? "pack" : "packs"}
               </h2>
               <p>
-                {input.pack} kg per pack · {fmt(result.purchase)} kg to purchase
+                {input.pack} {unit} per pack · {fmt(result.purchase)} {unit} to
+                purchase
               </p>
+              {input.mrp && (
+                <p>
+                  Material cost ₹{fmt(result.packs * Number(input.mrp))}
+                  {!joint && !bore && (
+                    <>
+                      {" "}
+                      · ₹
+                      {fmt(
+                        (result.packs * Number(input.mrp) * 0.09290304) /
+                          result.area,
+                      )}{" "}
+                      per sq ft including pack rounding
+                    </>
+                  )}
+                </p>
+              )}
               <dl>
                 <div>
-                  <dt>Surface area</dt>
-                  <dd>{fmt(result.area)} m²</dd>
+                  <dt>{areaLabel}</dt>
+                  <dd>
+                    {fmt(result.area)} {dimension}
+                  </dd>
                 </div>
                 <div>
                   <dt>Consumption</dt>
-                  <dd>{fmt(result.consumption)} kg/m²</dd>
+                  <dd>
+                    {fmt(result.consumption)} {unit}/{dimension}
+                  </dd>
                 </div>
                 <div>
                   <dt>Before allowance</dt>
-                  <dd>{fmt(result.net)} kg</dd>
+                  <dd>
+                    {fmt(result.net)} {unit}
+                  </dd>
                 </div>
                 <div>
                   <dt>With {input.waste}% allowance</dt>
-                  <dd>{fmt(result.total)} kg</dd>
+                  <dd>
+                    {fmt(result.total)} {unit}
+                  </dd>
                 </div>
                 <div>
                   <dt>Pack rounding surplus</dt>
-                  <dd>{fmt(result.surplus)} kg</dd>
+                  <dd>
+                    {fmt(result.surplus)} {unit}
+                  </dd>
                 </div>
               </dl>
               <p className="calc-help">
@@ -359,7 +525,24 @@ function Calculator({ kind }) {
                 condition and application requirements before ordering. Pack
                 quantities are rounded up.
               </p>
-              <Link to="/contact">
+              <Link
+                to={enquiryUrl(
+                  product.name,
+                  input.area +
+                    " " +
+                    (joint || bore ? dimension : input.unit) +
+                    " · " +
+                    result.packs +
+                    " × " +
+                    input.pack +
+                    " " +
+                    unit +
+                    " " +
+                    surface +
+                    " " +
+                    construction,
+                )}
+              >
                 Discuss your project <ArrowRight size={16} />
               </Link>
             </>
@@ -367,7 +550,7 @@ function Calculator({ kind }) {
             <>
               <h2>Your project, quantified.</h2>
               <p>
-                Enter your project details to see required kilograms and whole
+                Enter your project details to see required quantities and whole
                 packs.
               </p>
             </>
@@ -455,9 +638,9 @@ function MeasurementDiagram({ kind, input, thickness }) {
         <text x="180" y="235" textAnchor="middle" fill="#34442e" fontSize="12">
           {tile
             ? `${input.width || "—"} mm wide · ${input.joint || "—"} mm joints · ${input.depth || "—"} mm deep`
-            : kind === "tile-adhesive"
+            : kind === "tile-adhesive" && thickness
               ? `${thickness} mm adhesive bed · published coverage`
-              : "Coating system included in the published rate"}
+              : "Use the specified application rate"}
         </text>
       </svg>
     </div>

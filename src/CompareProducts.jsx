@@ -37,22 +37,28 @@ export function CompareProducts({ compare, onSelectionChange }) {
     label,
     values: selected.map(get),
   }));
-  const specs = [
-    ...new Set(
-      selected.flatMap((p) =>
-        (p.specs || []).map((s) => JSON.stringify([s[0], s[1]])),
-      ),
+  const normalize = (label) => label.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const labels = new Map();
+  for (const p of selected)
+    for (const [label] of p.specs)
+      if (label && !rows.some((r) => normalize(r.label) === normalize(label)))
+        labels.set(normalize(label), label);
+  const specs = [...labels].map(([key, label]) => ({
+    label,
+    values: selected.map((p) =>
+      [
+        ...new Set(
+          p.specs
+            .filter(([k]) => k && normalize(k) === key)
+            .map(([, method, v]) =>
+              [v, method && method !== "-" ? method : ""]
+                .filter(Boolean)
+                .join(" · "),
+            ),
+        ),
+      ].join("\n"),
     ),
-  ].map((key) => {
-    const [label, method] = JSON.parse(key);
-    return {
-      label,
-      method,
-      values: selected.map(
-        (p) => p.specs?.find((s) => s[0] === label && s[1] === method)?.[2],
-      ),
-    };
-  });
+  }));
   const visible = (list) =>
     list.filter(
       (row) => !differences || selected.length < 2 || different(row.values),
@@ -190,7 +196,10 @@ export function CompareProducts({ compare, onSelectionChange }) {
                         <X size={16} />
                       </button>
                       <div className="cp-pack">
-                        <img src={p.image} alt={p.name + " packaging"} />
+                        <img
+                          src={p.image}
+                          alt={p.pending ? "" : p.name + " packaging"}
+                        />
                       </div>
                       <span className="cp-category">{p.category}</span>
                       <h2>{p.name}</h2>

@@ -21,7 +21,8 @@ import {
 } from "./portal/Portal";
 import { BlogIndex, BlogDetail } from "./Blogs.jsx";
 import { Catalogue, ProductDetail, NotFound } from "./Catalogue";
-import Advisor from "./Advisor";
+import {Advisor,Surface,Range} from "./Discovery";
+import {Partner,Walltect} from "./Partner";
 import {
   Solutions,
   SolutionDetail,
@@ -110,7 +111,11 @@ export default function App() {
             path="/solutions/:id"
             element={<SolutionDetail {...shared} />}
           />
-          <Route path="/advisor" element={<Advisor {...shared} />} />
+          <Route path="/surface/:surface" element={<Surface {...shared}/>}/>
+<Route path="/range/:segment" element={<Range {...shared}/>}/>
+<Route path="/walltect" element={<Walltect/>}/>
+{["dealer","applicator","b2b"].map(kind=><Route key={kind} path={"/"+kind} element={<Partner kind={kind}/>}/>)}
+<Route path="/advisor" element={<Advisor {...shared} />} />
           <Route
             path="/compare"
             element={

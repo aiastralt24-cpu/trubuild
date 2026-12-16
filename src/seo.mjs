@@ -1,8 +1,16 @@
-import products from './products.json' with { type: 'json' };
+import {additions,surfaces,segments} from './range.mjs';
+import original from './products.json' with { type: 'json' };
 import { blogs } from './blogs.mjs';
 import { solutionContent } from './solutionContent.mjs';
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://www.trubuild.in').replace(/\/$/, '');
+const products=[...original,...additions]
 const defaults = {
+ ...Object.fromEntries(Object.entries(surfaces).map(([id,s])=>['/surface/'+id,[s.name+' Solutions | TruBuild','Select construction type, problems and features to find products for '+s.name+'.']])),
+ ...Object.fromEntries(Object.entries(segments).map(([id,[name]])=>['/range/'+id,[name+' Products | TruBuild','Browse the TruBuild '+name+' range and compare products.']])),
+ '/dealer':['Become a Dealer or Distributor | TruBuild','Enquire about stocking TruBuild products in your territory.'],
+ '/applicator':['Register as an Applicator | TruBuild','Explore the Tru Heroes loyalty programme and register your interest.'],
+ '/b2b':['Project Sales | TruBuild','Request specifications and commercial support for your project.'],
+ '/walltect':['Walltect Colour Visualiser | TruBuild','Explore illustrative exterior wall colour combinations.'],
   "/search": ["Search Products, Guides & Technical Data | TruBuild", "Find TruBuild products and source-backed guidance for your project."],
   '/calculator/tile-adhesive': ['Tile Adhesive Calculator | TruBuild', 'Estimate tile adhesive quantities and whole bags using published coverage.'],
   '/calculator/grout': ['Tile Grout Calculator | TruBuild', 'Estimate grout quantities from tile size and joint dimensions.'],

@@ -40,7 +40,7 @@ const menuSections = [
     title: "Explore products",
     description: "Find the right material for every stage of your build.",
     links: [
-      ["Roof waterproofing", "/products?application=Roof%20Waterproofing"],
+      ["Waterproofing","/range/waterproofing"],["Exterior Wall & Roof Coatings","/range/coatings"],["Tiling & Grouting","/range/tiling"],["Roof waterproofing", "/products?application=Roof%20Waterproofing"],
       ["Tile adhesives", "/products?category=Cementitious%20Tile%20Adhesives"],
       ["Cementitious grouts", "/products?category=Cementitious%20Grouts"],
       ["Epoxy grouts", "/products?category=Epoxy%20Tile%20Grouts"],
@@ -56,31 +56,33 @@ const menuSections = [
   },
   {
     id: "applications",
-    label: "Applications",
+    label: "Solutions",
     title: "Start with your space",
     description:
       "Explore solutions for the surface and conditions you are working with.",
     links: solutions.map((item) => [item.name, "/solutions/" + item.id]),
-    more: [["View all applications", "/solutions"]],
+    more: [["View all solutions", "/solutions"]],
   },
   {
     id: "tools",
-    label: "Tools & Resources",
+    label: "Tools",
     title: "Plan with confidence",
     description:
       "Visualise your finish, estimate quantities and find technical guidance.",
     links: [
-      ["Tile & grout studio", "/visualizer"],
+      ["Walltect colour visualiser","/walltect"],["Waterproofing calculator","/calculator/waterproofing"],["Tile adhesive calculator","/calculator/tile-adhesive"],["Grout calculator","/calculator/grout"],["Tile & grout studio", "/visualizer"],
       ["Project calculator", "/calculator"],
-      ["Technical data sheets", "/resources"],
+      ["Technical data sheets", "/resources?kind=tds"],
       ["Guides & advice", "/blogs"],
       ["Product comparison", "/compare"],
       ["Product advisor", "/advisor"],
     ],
   },
   {
-    id: "about",
-    label: "About TruBuild",
+    id:"resources",label:"Resources",title:"Technical library",links:[["Technical data sheets","/resources?kind=tds"],["Product brochures","/resources?kind=brochure"],["Product videos","/resources?kind=video"],["Blogs","/blogs"]]},
+{id:"partners",label:"Partner with us",title:"Work with TruBuild",links:[["Become a Dealer","/dealer"],["Register as Applicator","/applicator"],["B2B Customers","/b2b"]]},
+{id: "about",
+    label: "About Us",
     title: "Built for life",
     description:
       "Discover TruBuild and the construction solutions behind your next project.",
@@ -92,7 +94,7 @@ const menuSections = [
   },
   {
     id: "contact",
-    label: "Contact",
+    label: "Contact Us",
     title: "Let’s talk about your project",
     description:
       "Get help with product selection, application guidance or an enquiry.",
@@ -130,7 +132,7 @@ function MenuSectionLinks({ section, close }) {
 }
 export function Header() {
   const [compact, setCompact] = useState(false);
-  const [context, setContext] = useState("Construction solutions");
+
   const headerRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const dialog = useRef();
@@ -155,29 +157,7 @@ export function Header() {
         "--header-progress",
         `${distance > 0 ? Math.min(100, (window.scrollY / distance) * 100) : 0}%`,
       );
-      let label = location.pathname.startsWith("/products")
-        ? "Our products"
-        : location.pathname.startsWith("/solutions")
-          ? "Our solutions"
-          : location.pathname.startsWith("/resources")
-            ? "Technical resources"
-            : location.pathname.startsWith("/about")
-              ? "About TruBuild"
-              : location.pathname.startsWith("/contact")
-                ? "Let’s talk"
-                : "Construction solutions";
-      if (location.pathname === "/") {
-        for (const [selector, title] of [
-          [".build-index", "Our solutions"],
-          [".product-edit", "Our products"],
-          [".advisor-studio", "Find your product"],
-        ]) {
-          const section = document.querySelector(selector);
-          if (section && section.getBoundingClientRect().top <= 180)
-            label = title;
-        }
-      }
-      setContext(label);
+
     };
     const scroll = () => {
       cancelAnimationFrame(frame);
@@ -221,7 +201,7 @@ export function Header() {
         <Link to="/" className="logo" aria-label="TruBuild home">
           <img src="/images/wordmark-clean.webp" alt="TruBuild" />
         </Link>
-        <span className="header-brandline">{context}</span>
+        <nav className="client-nav">{[["About Us","/about"],["Solutions","/solutions"],["Tools","/calculator"],["Resources","/resources"],["Contact Us","/contact"],["Become a Dealer","/dealer"],["Register as Applicator","/applicator"]].map(([label,to])=><Link key={label} to={to}>{label}</Link>)}</nav>
         <div className="header-actions">
           <Link to="/advisor" className="header-cta">
             Find a product
@@ -532,7 +512,7 @@ export function ProductCard({ product: p, compare, toggle }) {
         <img
           loading="lazy"
           src={p.image}
-          alt={
+          alt={p.pending?"":
             "TruBuild " +
             p.name +
             (p.imageKind === "document"

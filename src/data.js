@@ -1,6 +1,7 @@
+import { additions } from "./range.mjs";
 import data from "./products.json";
 import documents from "./resources.json";
-export const products = data.map(p => ({ ...p, name: p.name.toUpperCase() })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
+export const products = [...data,...additions].map(p => ({ ...p, name: p.name.toUpperCase() })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 export const resources = documents;
 export const categories = [...new Set(products.map((p) => p.category))].sort((a, b) => a.localeCompare(b, "en"));
 export const solutions = [
@@ -101,7 +102,7 @@ export const featured = [
 export const shortDescription = (p) =>
   p.subtitle || p.description.split(". ")[0].replace(/^TRUBUILD /i, "");
 export const documentFor = (p) => {
-  if (p.tdsStatus === "replacement-pending") return { title: p.name, pending: true, url: enquiryUrl(p.name, "Please send the current technical data sheet.") };
+  if (p.pending || p.tdsStatus === "replacement-pending") return { title: p.name, pending: true, url: enquiryUrl(p.name, "Please send the current technical data sheet.") };
   const linked = resources.find(d => d.productId === p.id);
   if (linked) return linked;
   if (p.documentId) {

@@ -1,0 +1,2018 @@
+{
+  "families": [
+    {
+      "name": "CPS 111",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-iw-plus-111"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "SBR 333",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-sbr-333"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        null,
+        "trubuild-sbr-pro-334"
+      ]
+    },
+    {
+      "name": "SBR Pro-334",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-sbr-pro-334"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-sbr-333",
+        "trubuild-buildcrete"
+      ]
+    },
+    {
+      "name": "Buildcrete",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-buildcrete"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-sbr-333",
+        null
+      ]
+    },
+    {
+      "name": "Boretite",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-boretite"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Aquapoxy",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-aquapoxy"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Aqualock",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-aqualock"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-sbr-333",
+        "trubuild-aqualock-flexi"
+      ]
+    },
+    {
+      "name": "Aqualock Flexi",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-aqualock-flexi"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-aqualock",
+        "trubuild-waterproofing-membrane-tru-pu"
+      ]
+    },
+    {
+      "name": "Aqualock Flexi Plus",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-aqualock-flexi-plus"
+      ],
+      "pending": true,
+      "calculator": true,
+      "compare": [
+        "trubuild-aqualock-flexi",
+        "trubuild-waterproofing-membrane-tru-pu"
+      ]
+    },
+    {
+      "name": "Tru PU",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-waterproofing-membrane-tru-pu"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-aqualock-flexi",
+        "tru-pu-pura-1k"
+      ]
+    },
+    {
+      "name": "Tru PU Plus",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-tru-pu-plus"
+      ],
+      "pending": true,
+      "calculator": true,
+      "compare": [
+        "trubuild-waterproofing-membrane-tru-pu",
+        null
+      ]
+    },
+    {
+      "name": "Tru PU Pura 1K",
+      "segment": "waterproofing",
+      "ids": [
+        "tru-pu-pura-1k"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Primesure EPMI",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-primesure-epmi"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Tru Pu Pura 2000",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-tru-pu-pura-2000"
+      ],
+      "pending": true,
+      "calculator": true,
+      "compare": [
+        "tru-pu-pura-1k",
+        null
+      ]
+    },
+    {
+      "name": "Tru Pu Pura 2100",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-tru-pu-pura-2100"
+      ],
+      "pending": true,
+      "calculator": true,
+      "compare": [
+        "trubuild-tru-pu-pura-2000",
+        null
+      ]
+    },
+    {
+      "name": "Tru Pu Inject 1K",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-tru-pu-inject-1k"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Hydroflex Tape",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-hydroflex-tape"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Hydroflex Adhesive",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-hydroflex-adhesive"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Trubond",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trubond-hdpe-membrane"
+      ],
+      "pending": false,
+      "calculator": false,
+      "compare": [
+        null,
+        "trubuild-trubond-pro"
+      ]
+    },
+    {
+      "name": "Trubond Pro",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trubond-pro"
+      ],
+      "pending": true,
+      "calculator": false,
+      "compare": [
+        null,
+        "trubuild-trubond-pro-w"
+      ]
+    },
+    {
+      "name": "Trubond Pro W",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trubond-pro-w"
+      ],
+      "pending": true,
+      "calculator": false,
+      "compare": [
+        "trubuild-trubond-pro",
+        null
+      ]
+    },
+    {
+      "name": "Trubond DS Tape",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trubond-ds-tape"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Trushield",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trushield"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Trushield Primer SB",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trushield-primer-sb"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Trushield Primer WB",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-trushield-primer-wb"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Crystaseal Admix",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-crystaseal-admix"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Crystaseal 1K",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-crystaseal-1k"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "TCSR-555",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-tcsr-555"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Plaster Bond",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-plasterbond"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Plaster Bond Eco",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-plasterbond-eco"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Crackfill Paste",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-crack-filler-cfp-425"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Crackfill Powder",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-crack-filler-cfp-525"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Non-Shrink Grout",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-non-shrink-grout-hs"
+      ],
+      "pending": false,
+      "calculator": false
+    },
+    {
+      "name": "Repair Mortar",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-repair-mortar"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Puraseal 500",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-500"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Puraseal 700",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-700"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Puraseal Primer",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-primer"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Walltect Prime",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-walltect-prime"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "paint",
+        "trubuild-walltect-advanced"
+      ]
+    },
+    {
+      "name": "Walltect Advanced",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-walltect-advanced"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-walltect-prime",
+        "trubuild-walltect-top-coat"
+      ]
+    },
+    {
+      "name": "Walltect Pro Basecoat",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-walltect-basecoat"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "paint",
+        "trubuild-walltect-top-coat"
+      ]
+    },
+    {
+      "name": "Walltect Pro Topcoat",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-walltect-top-coat"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-walltect-basecoat",
+        "paint"
+      ]
+    },
+    {
+      "name": "Rooftect Prime",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-rooftect-prime"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        null,
+        "trubuild-rooftect-advanced"
+      ]
+    },
+    {
+      "name": "Rooftect Advanced",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-rooftect-advanced"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-rooftect-prime",
+        "trubuild-rooftect-silicoshield"
+      ]
+    },
+    {
+      "name": "Rooftect Silicoshield",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-rooftect-silicoshield"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Primesure Plus",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-primesure-plus"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Primesure Putty Primer",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-primesure-putty-primer"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Primesure Premium",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-primesure-premium"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "WTS-888",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-water-thinnable-sealer-wts-888"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "WRP-777",
+      "segment": "coatings",
+      "ids": [
+        "trubuild-water-repellent-wrp-777"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Trufix 105",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-trufix-105"
+      ],
+      "pending": true,
+      "calculator": true,
+      "compare": [
+        null,
+        "trufix-110"
+      ]
+    },
+    {
+      "name": "Trufix 110",
+      "segment": "tiling",
+      "ids": [
+        "trufix-110"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trubuild-trufix-105",
+        "trufix-220-grey"
+      ]
+    },
+    {
+      "name": "Trufix 220",
+      "segment": "tiling",
+      "ids": [
+        "trufix-220-grey"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trufix-110",
+        "trufix-220-plus-grey"
+      ]
+    },
+    {
+      "name": "Trufix 220+",
+      "segment": "tiling",
+      "ids": [
+        "trufix-220-plus-grey",
+        "trufix-220-plus-white"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trufix-220-grey",
+        "trufix-330-grey"
+      ]
+    },
+    {
+      "name": "Trufix 330",
+      "segment": "tiling",
+      "ids": [
+        "trufix-330-grey",
+        "trufix-330-white"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trufix-220-plus-grey",
+        "trufix-330-plus-grey"
+      ]
+    },
+    {
+      "name": "Trufix 330+",
+      "segment": "tiling",
+      "ids": [
+        "trufix-330-plus-grey",
+        "trufix-330-plus-white"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        "trufix-330-grey",
+        "trufix-440-grey"
+      ]
+    },
+    {
+      "name": "Trufix 440",
+      "segment": "tiling",
+      "ids": [
+        "trufix-440-grey",
+        "trufix-440-white"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Trufix 550",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-trufix-550"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Trufix Block Joint Mortar",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-trufix-block-joint-mortar"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Trufix Cleanmax",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-trufix-cleanmax"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Trufix Floor Screed",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-trufix-floor-screed"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Stylo Duo",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-stylo-duo"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Stylo 3K",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-stylo-3k"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        null,
+        "trubuild-stylo-duo"
+      ]
+    },
+    {
+      "name": "Stylo Sparkle",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-stylo-sparkle"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Stylo Cem",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-stylo-cem"
+      ],
+      "pending": false,
+      "calculator": true,
+      "compare": [
+        null,
+        "trubuild-stylo-3k"
+      ]
+    },
+    {
+      "name": "Stylo Cem Additive",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-stylo-cem-additive"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Sealmaster Flexi",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-sealmaster-flexi"
+      ],
+      "pending": false,
+      "calculator": true
+    },
+    {
+      "name": "Marbo Fill",
+      "segment": "tiling",
+      "ids": [
+        "trubuild-marbo-fill"
+      ],
+      "pending": true,
+      "calculator": false
+    }
+  ],
+  "surfaces": {
+    "bathroom": {
+      "name": "Bathroom",
+      "ids": [
+        "trubuild-iw-plus-111",
+        "trubuild-sbr-333",
+        "trubuild-sbr-pro-334",
+        "trubuild-buildcrete",
+        "trubuild-boretite",
+        "trubuild-aqualock",
+        "trubuild-aqualock-flexi",
+        "trubuild-aqualock-flexi-plus",
+        "trubuild-waterproofing-membrane-tru-pu",
+        "trubuild-aquapoxy",
+        "trubuild-sealmaster-flexi",
+        "trufix-110",
+        "trufix-220-grey",
+        "trufix-220-plus-grey",
+        "trufix-220-plus-white",
+        "trufix-330-grey",
+        "trubuild-stylo-duo",
+        "trubuild-stylo-3k"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-sealmaster-flexi",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k"
+          ],
+          "Repair": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aquapoxy",
+            "trubuild-sealmaster-flexi",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-330-grey",
+            "trubuild-stylo-duo"
+          ]
+        },
+        "Problems": {
+          "Dampness & Seepage": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-aquapoxy"
+          ],
+          "Efflorescence": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-aquapoxy"
+          ],
+          "Joint & Crack Repair": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-sealmaster-flexi"
+          ],
+          "Drainage/Pipe Leakage": [
+            "trubuild-boretite"
+          ],
+          "Tile Debonding": [
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey"
+          ],
+          "Tile Joint Leakage": [
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k"
+          ]
+        },
+        "Area of Application": {
+          "Sunken": [
+            "trubuild-boretite",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu"
+          ],
+          "Non Sunken": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu"
+          ],
+          "Core-Cut": [
+            "trubuild-boretite"
+          ],
+          "Joint & Gap Filling": [
+            "trubuild-sealmaster-flexi"
+          ],
+          "Slab-to-wall Junction": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete"
+          ],
+          "Screed & Plaster": [
+            "trubuild-iw-plus-111"
+          ]
+        },
+        "Features": {
+          "Elongation > 50% ≤ 100%": [
+            "trubuild-aqualock"
+          ],
+          "Elongation >100% ≤ 500%": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus"
+          ],
+          "Elongation > 500%": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-sealmaster-flexi"
+          ],
+          "Crack Bridging Ability ≥ 1 mm": [
+            "trubuild-aqualock"
+          ],
+          "Crack Bridging Ability ≥ 2 mm": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu"
+          ],
+          "Hydrostatic Pressure ≥ 5 bar": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus"
+          ],
+          "Hydrostatic Pressure ≥ 10 bar": [
+            "trubuild-aquapoxy"
+          ],
+          "Tensile/Bond Strength ≥ 1 MPa": [
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-aquapoxy"
+          ],
+          "CFTRI - Food Grade": [
+            "trubuild-aqualock",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-aquapoxy",
+            "trubuild-stylo-duo"
+          ],
+          "Anti-Efflorescence": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-aquapoxy"
+          ]
+        },
+        "Waterproofing Performance": {
+          "7 years": [
+            "trubuild-aqualock"
+          ],
+          "10 Years": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus"
+          ],
+          "12 Years": [
+            "trubuild-waterproofing-membrane-tru-pu"
+          ]
+        }
+      }
+    },
+    "podium": {
+      "name": "Podium",
+      "ids": [
+        "trubuild-iw-plus-111",
+        "trubuild-sbr-333",
+        "trubuild-sbr-pro-334",
+        "trubuild-buildcrete",
+        "trubuild-boretite",
+        "trubuild-waterproofing-membrane-tru-pu",
+        "trubuild-primesure-epmi",
+        "tru-pu-pura-1k",
+        "trubuild-tru-pu-pura-2000",
+        "trubuild-tru-pu-pura-2100",
+        "trubuild-sealmaster-flexi",
+        "trubuild-puraseal-500",
+        "trubuild-puraseal-700",
+        "trubuild-hydroflex-tape",
+        "trubuild-hydroflex-adhesive",
+        "trubuild-tru-pu-inject-1k",
+        "trubuild-repair-mortar"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ],
+          "Repair": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-sealmaster-flexi",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Problems": {
+          "Dampness & Seepage": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Joint/Junction Leakage": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-sealmaster-flexi"
+          ],
+          "Drainage/Pipe Leakage": [
+            "trubuild-boretite"
+          ],
+          "Below-Podium Slab Leakage": [
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar"
+          ],
+          "Cracks in Screed & Concrete": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-repair-mortar"
+          ],
+          "Planter & Wet-Area Leakage": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Area of Application": {
+          "Podium Slab & Deck": [
+            "trubuild-iw-plus-111",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Planter Box": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Expansion Joints": [
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ],
+          "Drain & Pipe Penetration": [
+            "trubuild-boretite"
+          ],
+          "Joint & Gap Filling": [
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700"
+          ],
+          "Slab-to-wall Junction": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete"
+          ],
+          "Screed & Plaster": [
+            "trubuild-iw-plus-111"
+          ]
+        },
+        "Features": {
+          "Elongation > 300% ≤ 500%": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2000"
+          ],
+          "Elongation > 500% ≤ 700%": [
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape"
+          ],
+          "Crack bridging ability ≥ 2 mm": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2000"
+          ],
+          "Crack bridging ability ≥ 3 mm": [
+            "tru-pu-pura-1k"
+          ],
+          "Hydrostatic Pressure > 5 bar": [
+            "trubuild-waterproofing-membrane-tru-pu"
+          ],
+          "Bond Strength ≥ 1 MPa": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "tru-pu-pura-1k"
+          ],
+          "Bond Strength ≥ 2 mm": [
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Anti-Root Properties": [
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k"
+          ]
+        },
+        "Waterproofing Performance": {
+          "10 Years": [
+            "trubuild-waterproofing-membrane-tru-pu"
+          ]
+        }
+      }
+    },
+    "terrace": {
+      "name": "Terrace & Roof",
+      "ids": [
+        "trubuild-iw-plus-111",
+        "trubuild-sbr-333",
+        "trubuild-sbr-pro-334",
+        "trubuild-buildcrete",
+        "trubuild-boretite",
+        "trubuild-aqualock-flexi",
+        "trubuild-aqualock-flexi-plus",
+        "trubuild-waterproofing-membrane-tru-pu",
+        "trubuild-primesure-epmi",
+        "tru-pu-pura-1k",
+        "trubuild-tru-pu-pura-2000",
+        "trubuild-tru-pu-pura-2100",
+        "trubuild-primesure-premium",
+        "trubuild-rooftect-prime",
+        "trubuild-rooftect-advanced",
+        "trubuild-rooftect-silicoshield",
+        "trubuild-sealmaster-flexi",
+        "trubuild-puraseal-500",
+        "trubuild-puraseal-700",
+        "trubuild-hydroflex-tape",
+        "trubuild-hydroflex-adhesive",
+        "trubuild-tru-pu-inject-1k",
+        "trubuild-repair-mortar",
+        "trubuild-stylo-cem"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-primesure-premium",
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced",
+            "trubuild-rooftect-silicoshield",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive",
+            "trubuild-stylo-cem"
+          ],
+          "Repair": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-boretite",
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-premium",
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced",
+            "trubuild-rooftect-silicoshield",
+            "trubuild-sealmaster-flexi",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar",
+            "trubuild-stylo-cem"
+          ]
+        },
+        "Problems": {
+          "Dampness & Seepage": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced",
+            "trubuild-rooftect-silicoshield"
+          ],
+          "Joint Leakage": [
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500"
+          ],
+          "Drainage/Pipe Leakage": [
+            "trubuild-boretite",
+            "trubuild-tru-pu-inject-1k"
+          ],
+          "Chajjas/ Parapet Leakage": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced",
+            "trubuild-rooftect-silicoshield",
+            "trubuild-repair-mortar"
+          ],
+          "Cracks in Screed & Concrete": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-repair-mortar"
+          ],
+          "Slab-to-Wall Junction Leakage": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar"
+          ],
+          "Tile Joint Leakage": [
+            "trubuild-stylo-cem"
+          ]
+        },
+        "Area of Application": {
+          "Roof Topcoat -  Open to Sky": [
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced",
+            "trubuild-rooftect-silicoshield"
+          ],
+          "RCC Slab - Undercoat": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Expansion Joints": [
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ],
+          "Drain & Pipe Penetration": [
+            "trubuild-boretite"
+          ],
+          "Joint & Gap Filling": [
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700"
+          ],
+          "Slab-to-wall Junction": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete"
+          ],
+          "Screed & Plaster": [
+            "trubuild-iw-plus-111"
+          ],
+          "Flat & Sloped Roof": [
+            "trubuild-rooftect-silicoshield"
+          ],
+          "Tile & Mosaics Roof": [
+            "trubuild-primesure-premium",
+            "trubuild-rooftect-prime",
+            "trubuild-rooftect-advanced"
+          ]
+        },
+        "Features": {
+          "Elongation > 100% ≤ 200%": [
+            "trubuild-aqualock-flexi",
+            "trubuild-rooftect-prime"
+          ],
+          "Elongation > 200% ≤ 400%": [
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-tru-pu-pura-2000",
+            "trubuild-rooftect-advanced"
+          ],
+          "Elongation > 400% ≤ 800%": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "tru-pu-pura-1k",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape"
+          ],
+          "Crack bridging ability ≥ 1 mm": [
+            "trubuild-rooftect-prime"
+          ],
+          "Crack bridging ability ≥ 2 mm": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu"
+          ],
+          "Crack bridging ability ≥ 3 mm": [
+            "tru-pu-pura-1k",
+            "trubuild-rooftect-advanced"
+          ],
+          "Hydrostatic Pressure ≥ 5 bar": [
+            "trubuild-aqualock-flexi",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-rooftect-prime",
+            "trubuild-hydroflex-tape"
+          ],
+          "Bond Strength ≥ 1 MPa": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-primesure-epmi",
+            "trubuild-rooftect-advanced"
+          ],
+          "Bond Strength ≥ 2 MPa": [
+            "trubuild-primesure-premium"
+          ],
+          "Anti-Efflorescence": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus"
+          ]
+        },
+        "Waterproofing Performance": {
+          "5 years": [
+            "trubuild-rooftect-prime"
+          ],
+          "10 Years": [
+            "trubuild-aqualock-flexi",
+            "trubuild-aqualock-flexi-plus"
+          ],
+          "12 Years": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-rooftect-advanced"
+          ]
+        }
+      }
+    },
+    "exterior": {
+      "name": "Exterior Wall",
+      "ids": [
+        "trubuild-iw-plus-111",
+        "trubuild-sbr-333",
+        "trubuild-sbr-pro-334",
+        "trubuild-buildcrete",
+        "trubuild-crack-filler-cfp-425",
+        "trubuild-crack-filler-cfp-525",
+        "trubuild-primesure-plus",
+        "trubuild-walltect-prime",
+        "trubuild-walltect-advanced",
+        "trubuild-walltect-basecoat",
+        "trubuild-walltect-top-coat",
+        "trubuild-sealmaster-flexi",
+        "trubuild-puraseal-500",
+        "trubuild-repair-mortar"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-crack-filler-cfp-425",
+            "trubuild-crack-filler-cfp-525",
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500"
+          ],
+          "Repair": [
+            "trubuild-iw-plus-111",
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-crack-filler-cfp-425",
+            "trubuild-crack-filler-cfp-525",
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat",
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Problems": {
+          "Dampness & Seepage": [
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Paint Peel off": [
+            "trubuild-iw-plus-111",
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Surface Crack": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-crack-filler-cfp-425",
+            "trubuild-crack-filler-cfp-525"
+          ],
+          "Vertical Outlets Leakages": [
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-repair-mortar"
+          ],
+          "Plaster Repair": [
+            "trubuild-iw-plus-111"
+          ],
+          "Concrete Repair": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Area of Application": {
+          "Concrete Surface": [
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Exterior Plastered Wall": [
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Existing Paint": [
+            "trubuild-iw-plus-111",
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Chajjas & Sunshades": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-buildcrete",
+            "trubuild-primesure-plus",
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat",
+            "trubuild-repair-mortar"
+          ],
+          "Crack Filling": [
+            "trubuild-sbr-333",
+            "trubuild-sbr-pro-334",
+            "trubuild-crack-filler-cfp-425",
+            "trubuild-crack-filler-cfp-525"
+          ],
+          "Pipe Outlets/Gap Filling": [
+            "trubuild-sealmaster-flexi",
+            "trubuild-puraseal-500",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Features": {
+          "Elongation ≤ 150%": [
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced"
+          ],
+          "Elongation ≥ 150%": [
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "Crack bridging ability ≥ 0.5 mm": [
+            "trubuild-walltect-prime"
+          ],
+          "Crack bridging ability ≥ 1 mm": [
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat"
+          ],
+          "Crack bridging ability ≥ 2 mm": [
+            "trubuild-walltect-top-coat"
+          ],
+          "Bond Strength ≥ 1 MPa": [
+            "trubuild-primesure-plus",
+            "trubuild-walltect-basecoat"
+          ],
+          "Bond Strength ≥ 2 MPa": [
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced"
+          ],
+          "Anti Carbonation": [
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ],
+          "UV & Dust Resistance": [
+            "trubuild-walltect-prime",
+            "trubuild-walltect-advanced",
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ]
+        },
+        "Waterproofing Performance": {
+          "5 years": [
+            "trubuild-walltect-prime"
+          ],
+          "10 Years": [
+            "trubuild-walltect-advanced"
+          ],
+          "12 Years": [
+            "trubuild-walltect-basecoat",
+            "trubuild-walltect-top-coat"
+          ]
+        }
+      }
+    },
+    "tiling": {
+      "name": "Tiling & Grouting",
+      "ids": [
+        "trubuild-trufix-105",
+        "trufix-110",
+        "trufix-220-grey",
+        "trufix-220-plus-grey",
+        "trufix-220-plus-white",
+        "trufix-330-grey",
+        "trufix-330-white",
+        "trufix-330-plus-grey",
+        "trufix-330-plus-white",
+        "trufix-440-grey",
+        "trufix-440-white",
+        "trubuild-trufix-550",
+        "trubuild-stylo-duo",
+        "trubuild-stylo-3k",
+        "trubuild-stylo-sparkle",
+        "trubuild-stylo-cem",
+        "trubuild-stylo-cem-additive",
+        "trubuild-trufix-cleanmax",
+        "trubuild-marbo-fill"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle",
+            "trubuild-stylo-cem",
+            "trubuild-stylo-cem-additive"
+          ],
+          "Repair": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-cem",
+            "trubuild-stylo-cem-additive",
+            "trubuild-trufix-cleanmax",
+            "trubuild-marbo-fill"
+          ]
+        },
+        "Problems": {
+          "Tile Debonding": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Efflorescence": [
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k"
+          ],
+          "Tile Joint Cracks": [
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-cem",
+            "trubuild-stylo-cem-additive"
+          ],
+          "Tile Bending": [
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white"
+          ],
+          "Lippage/ Uneven Tiles": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white"
+          ],
+          "Tile Stain Removal": [
+            "trubuild-trufix-cleanmax"
+          ],
+          "Marble Pin Holes/Glue": [
+            "trubuild-marbo-fill"
+          ]
+        },
+        "Area of Application": {
+          "Floors/ Walls - Dry": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-trufix-cleanmax",
+            "trubuild-marbo-fill"
+          ],
+          "Floors/ Walls - Wet": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-cleanmax",
+            "trubuild-marbo-fill"
+          ],
+          "Tile-on-Tile": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Interior": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-cem",
+            "trubuild-trufix-cleanmax",
+            "trubuild-marbo-fill"
+          ],
+          "Exterior": [
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-cem",
+            "trubuild-trufix-cleanmax",
+            "trubuild-marbo-fill"
+          ],
+          "Vibrational Areas": [
+            "trubuild-trufix-550",
+            "trubuild-marbo-fill"
+          ],
+          "Tile Joints": [
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle",
+            "trubuild-stylo-cem",
+            "trubuild-stylo-cem-additive"
+          ]
+        },
+        "Type of Tile & Stone": {
+          "Ceramic Tiles": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-cem"
+          ],
+          "Vitrified Tiles": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle",
+            "trubuild-stylo-cem"
+          ],
+          "Mosaic": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle",
+            "trubuild-stylo-cem"
+          ],
+          "Natural Stone": [
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle",
+            "trubuild-stylo-cem"
+          ],
+          "Large-Format Tiles": [
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k",
+            "trubuild-stylo-sparkle"
+          ],
+          "Engineered / Composite Tiles": [
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550",
+            "trubuild-stylo-duo"
+          ]
+        },
+        "Type of Substrate": {
+          "Screeds/ Plasters/ Concrete": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Existing Tiles & Stones": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Drywall/ Metal/ Plywood": [
+            "trubuild-trufix-550"
+          ],
+          "Gypsum Fibre/ Cement Board": [
+            "trubuild-trufix-550"
+          ]
+        },
+        "Features": {
+          "Slip Resistance \"T\"": [
+            "trubuild-trufix-105",
+            "trufix-110",
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white",
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white",
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Deformability \"S1 or S2\" S1 > 2.5 mm ≤ 5 mm": [
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white"
+          ],
+          "Deformability \"S1 or S2\" S2 > 5 mm": [
+            "trufix-440-grey",
+            "trufix-440-white",
+            "trubuild-trufix-550"
+          ],
+          "Tile Joint Widths ≤ 5  mm": [
+            "trubuild-stylo-cem"
+          ],
+          "Tile Joint Widths > 5mm ≤ 15 mm": [
+            "trubuild-stylo-duo",
+            "trubuild-stylo-3k"
+          ]
+        },
+        "Indian Standard - IS 15477:2019": {
+          "Type 1": [
+            "trubuild-trufix-105",
+            "trufix-110"
+          ],
+          "Type 2": [
+            "trufix-220-grey",
+            "trufix-220-plus-grey",
+            "trufix-220-plus-white"
+          ],
+          "Type 3": [
+            "trufix-330-grey",
+            "trufix-330-white",
+            "trufix-330-plus-grey",
+            "trufix-330-plus-white"
+          ],
+          "Type 4": [
+            "trufix-440-grey",
+            "trufix-440-white"
+          ],
+          "Type 5": [
+            "trubuild-trufix-550"
+          ]
+        }
+      }
+    },
+    "basement": {
+      "name": "Basement",
+      "ids": [
+        "trubuild-crystaseal-admix",
+        "trubuild-crystaseal-1k",
+        "trubuild-waterproofing-membrane-tru-pu",
+        "trubuild-tru-pu-pura-2100",
+        "trubuild-trubond-hdpe-membrane",
+        "trubuild-trubond-pro",
+        "trubuild-trubond-pro-w",
+        "trubuild-trushield",
+        "trubuild-tru-pu-inject-1k",
+        "trubuild-repair-mortar",
+        "trubuild-tcsr-555"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w",
+            "trubuild-trushield"
+          ],
+          "Repair": [
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar",
+            "trubuild-tcsr-555"
+          ]
+        },
+        "Problems": {
+          "Raft Slab & Foundation Leakage": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w"
+          ],
+          "Retaining Wall Water Ingress": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-trushield"
+          ],
+          "High Groundwater Table": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w",
+            "trubuild-trushield"
+          ],
+          "Honeycombing & Concrete Porosity": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-repair-mortar"
+          ],
+          "Dampness & Efflorescence": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-tcsr-555"
+          ],
+          "Active Water Leakage in Basement": [
+            "trubuild-tru-pu-inject-1k"
+          ],
+          "Concrete Cracks & Seepage": [
+            "trubuild-crystaseal-1k",
+            "trubuild-tru-pu-inject-1k",
+            "trubuild-repair-mortar"
+          ]
+        },
+        "Area of Application": {
+          "Raft foundation": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w"
+          ],
+          "Un-Confined Retaining Wall": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2100",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w",
+            "trubuild-trushield"
+          ],
+          "Confined Retaining Wall": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-tru-pu-pura-2100"
+          ],
+          "Wall-to-raft junction": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trushield"
+          ],
+          "Isolated footings/Pile caps": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w",
+            "trubuild-trushield"
+          ],
+          "Underground water tanks": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-trushield",
+            "trubuild-tcsr-555"
+          ],
+          "Lift pits/Pump rooms": [
+            "trubuild-crystaseal-admix",
+            "trubuild-crystaseal-1k",
+            "trubuild-waterproofing-membrane-tru-pu"
+          ]
+        },
+        "Features": {
+          "Elongation > 300% ≤ 500%": [
+            "trubuild-trubond-hdpe-membrane",
+            "trubuild-trubond-pro",
+            "trubuild-trushield"
+          ],
+          "Elongation > 500%": [
+            "trubuild-waterproofing-membrane-tru-pu",
+            "trubuild-trubond-pro-w"
+          ],
+          "Puncture Resistance ≥ 800 N": [
+            "trubuild-trubond-hdpe-membrane"
+          ],
+          "Puncture Resistance ≥ 1000 N": [
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w"
+          ],
+          "Adhesion to concrete > 900 N/m": [
+            "trubuild-trubond-hdpe-membrane"
+          ],
+          "Adhesion to concrete > 1200 N/m": [
+            "trubuild-trubond-pro",
+            "trubuild-trubond-pro-w"
+          ],
+          "Reduces Alkali-Silica Reaction (ASR)": [
+            "trubuild-crystaseal-admix"
+          ]
+        }
+      }
+    }
+  }
+}

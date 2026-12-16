@@ -32,6 +32,8 @@ import {
 } from "./components";
 import "./catalogue-refinement.css";
 
+import {BenefitIcon,ProductTools,Preset} from "./ProductTools";
+import {segments,familyOf} from "./range.mjs";
 const catalogueSearchIndex = buildIndex({ products });
 const categoryGroups = [
   { name: "Waterproofing", categories: ["Roof Acrylic Coatings", "Exterior Acrylic Coatings", "Cementitious Coatings", "Crystalline Waterproofing", "PU Coatings", "Sheet Membranes", "Membrane Accessories"] },
@@ -107,7 +109,7 @@ export function Catalogue({ compare, toggle }) {
   return (
     <div className="catalogue-v2 catalogue-v3 catalogue-refined">
       <section className="catalogue-masthead">
-        <Breadcrumb items={[{ label: "Products" }]} />
+        <Breadcrumb items={[{ label: "Products" }]} /><nav className="range-tabs">{Object.entries(segments).map(([key,[name]])=><Link key={key} to={'/range/'+key}>{name} ↗</Link>)}</nav>
         <div className="catalogue-title-row">
           <div>
             <span className="mono-label">THE PRODUCT CATALOGUE</span>
@@ -265,7 +267,7 @@ export function Catalogue({ compare, toggle }) {
                   >
                     <img
                       src={p.image}
-                      alt={p.name + (p.imageKind === "document" ? " technical data sheet preview" : " official packaging")}
+                      alt={p.pending?"":p.name + (p.imageKind === "document" ? " technical data sheet preview" : " official packaging")}
                       loading="lazy"
                     />
                     {p.imageKind === "document" && <span className="catalogue-document-label">TDS preview</span>}
@@ -344,13 +346,14 @@ function ProductDetailContent({ compare, toggle }) {
   const { id } = useParams();
   const p = products.find((p) => p.id === id);
   if (!p) return <NotFound />;
+  if(p.pending)return <div className="wrap discover"><Breadcrumb items={[{label:p.category,to:'/range/'+familyOf(id).segment},{label:p.name}]}/><div className="partner-intro"><div><p className="eyebrow">{p.category}</p><h1>{p.name}</h1><p>{p.description}</p><Button to={enquiryUrl(p.name)}>Enquire about this product</Button><button className="tds-action" onClick={()=>setTdsOpen(true)}>Request TDS <FileDown size={18}/></button>{tdsOpen&&<TdsDownload product={p} document={documentFor(p)} onClose={()=>setTdsOpen(false)}/>}<ProductTools p={p}/></div><img src={p.image} alt=""/></div><Preset p={p}/></div>
   const selectedPack = p.packSizes?.[variant] || packaging[p.id]?.variants?.[variant]?.label || "";
   const d = documentFor(p),
     related = products
       .filter((x) => x.category === p.category && x.id !== p.id)
       .slice(0, 3);
   const enquiry = enquiryUrl(p.name + (selectedPack ? " — " + selectedPack : ""));
-  const highlights = [...p.benefits].filter(Boolean).sort((a,b) => a.length-b.length).slice(0,3);
+  const highlights = [...new Set(p.benefits.filter(Boolean))];
   return (
     <>
       <div className="wrap">
@@ -369,7 +372,7 @@ function ProductDetailContent({ compare, toggle }) {
             <h1>{p.name}</h1>
             {p.aliases?.length > 0 && <p className="fineprint">Also known as {p.aliases.join(" / ")}</p>}
             <p>{p.subtitle || p.description}</p>
-            {highlights.length > 0 && <ul className="product-highlights" aria-label="Key benefits">{highlights.map(text => <li key={text}><Check size={16}/><span>{text}</span></li>)}</ul>}
+            {highlights.length > 0 && <ul className="product-highlights" aria-label="Key benefits">{highlights.map(text => <li key={text}><BenefitIcon text={text}/><span>{text}</span></li>)}</ul>}
             <div className="detail-tags">
               {p.applications.map((a) => (
                 <Link
@@ -386,7 +389,7 @@ function ProductDetailContent({ compare, toggle }) {
             <ProductColour product={p} products={products} />
             <div className="detail-actions" ref={actionRef}>
               <Button to={enquiry}>Enquire about this product</Button>
-              {d.pending ? <Link className="tds-action" to={d.url}>Request TDS <FileDown size={18}/></Link> : <button className="tds-action" onClick={()=>setTdsOpen(true)}>Download TDS <FileDown size={18}/></button>}
+              <button className="tds-action" onClick={()=>setTdsOpen(true)}>{d.pending?"Request":"Download"} TDS <FileDown size={18}/></button>
             </div>
             <button className="compare-product-minor" onClick={()=>toggle(p.id)} aria-pressed={compare.includes(p.id)}>
               {compare.includes(p.id) ? <Check size={16}/> : <span>+</span>}{compare.includes(p.id) ? 'Added to comparison' : 'Compare product'}
@@ -398,7 +401,7 @@ function ProductDetailContent({ compare, toggle }) {
         <StickyProductEnquiry product={p} selectedPack={selectedPack} actionRef={actionRef} href={enquiry} />
         <section className="detail-information">
           <div>
-            <h2>Technical information</h2>
+            <h2>Technical information</h2><ProductTools p={p}/>
             <p>
               Review the current technical data sheet before specifying or
               applying a product.
@@ -408,28 +411,18 @@ function ProductDetailContent({ compare, toggle }) {
           <div className="technical-accordion">
             <details open>
               <summary>
-                Applications <span>+</span>
+                Areas of Application <span>+</span>
               </summary>
               <ul>
                 {p.fields.map((f, i) => (
                   <li key={i}>{f}</li>
                 ))}
               </ul>
-              {p.applicationNotes.map((n, i) => (
+              {p.applicationNotes.length>0&&<h3>Application process</h3>}{p.applicationNotes.map((n, i) => (
                 <p className="notice" key={i}>
                   {n}
                 </p>
               ))}
-            </details>
-            <details>
-              <summary>
-                Features & benefits <span>+</span>
-              </summary>
-              <ul>
-                {p.benefits.map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
             </details>
             <details>
               <summary>
@@ -465,7 +458,7 @@ function ProductDetailContent({ compare, toggle }) {
             </details>
             <details>
               <summary>
-                Packaging & documentation <span>+</span>
+                Pack sizes, coverage & storage <span>+</span>
               </summary>
               <p>
                 <strong>Available sizes</strong>
@@ -477,16 +470,14 @@ function ProductDetailContent({ compare, toggle }) {
               {p.shelfLife && <p><strong>Shelf life</strong><br />{p.shelfLife}</p>}
               {p.storage && <p><strong>Storage</strong><br />{p.storage}</p>}
               {p.tdsVersion && <p className="fineprint">TDS {p.tdsVersion} · Checked 9 October 2026</p>}
-              {d.pending ? <Link className="document-link" to={d.url}>Request current technical data sheet <ArrowUpRight/></Link> : <button className="document-link" onClick={()=>setTdsOpen(true)}><FileDown/>Download technical data sheet<ArrowUpRight/></button>}
-
-              <p className="fineprint">
+              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileDown/>{d.pending?"Request":"Download"} technical data sheet<ArrowUpRight/></button><p className="fineprint">
                 Need an SDS or a project-specific certificate? Request it with
                 your product enquiry.
               </p>
             </details>
           </div>
         </section>
-        {related.length > 0 && (
+        <Preset p={p}/>{related.length > 0 && !familyOf(p.id)?.compare && (
           <section className="section">
             <div className="section-heading">
               <h2>Explore the range.</h2>

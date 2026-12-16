@@ -1,6 +1,6 @@
 # Enquiry backend — pending Supabase project connection
 
-Implemented: three-field TDS popup, shared enquiry submission endpoint, general/product contact forms, validation, restricted database tables, atomic request deduplication and rate limiting, private PDF storage and two-minute signed download URLs. No enquiries have been sent to a real database yet. No secrets are committed. Browser submission does not claim success when configuration is missing.
+Implemented: TDS popup requiring name, phone and PIN with optional email, shared enquiry submission endpoint, general/product contact forms, validation, restricted database tables, atomic request deduplication and rate limiting, private PDF storage and two-minute signed download URLs. No enquiries have been sent to a real database yet. No secrets are committed. Browser submission does not claim success when configuration is missing.
 
 ## Deployment steps
 
@@ -13,7 +13,7 @@ Implemented: three-field TDS popup, shared enquiry submission endpoint, general/
 
 ## Access and operation
 
-Authorised team members can view `public.enquiries` in the Supabase dashboard. Columns include enquiry kind, name, email, mobile, product name, status and creation time. `payload` contains message, company, city, requirements, topic and requested document. Status accepts new/contacted/closed. No public admin screen or email notification service is implemented. Agree retention and team access before going live.
+Authorised team members can view `public.enquiries` in the Supabase dashboard. Columns include enquiry kind, name, email, mobile, product name, PIN code, responsible team, status and creation time. `payload` contains message, company, city, requirements, topic and requested document. Status accepts new/contacted/closed. No public admin screen or email notification service is implemented. Agree retention and team access before going live.
 
 All in-site TDS controls (product pages, comparison, solution guides and resources) open the form. Product enquiries and general enquiries share the backend. Invalid entries, failed saves and missing configuration do not unlock downloads. Request IDs prevent duplicates on a retry of the same submission. No PII is placed in browser storage or logs. IP hashes are kept only in the short-lived rate-limit table, cleaned on new submissions.
 

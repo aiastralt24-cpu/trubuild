@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import {validateEnquiry} from '../supabase/functions/_shared/validation.mjs';
 const catalogue=JSON.parse(fs.readFileSync('supabase/functions/_shared/catalogue.json'));
 const documentPath=Object.keys(catalogue.documents)[0];
-const input={requestId:'88888888-8888-4888-8888-888888888888',kind:'tds_download',name:' Test Person ',mobile:'+91 90000 00000',email:'TEST@example.com',documentPath};
-test('TDS requires all three contact fields and a known document',()=>{
+const input={requestId:'88888888-8888-4888-8888-888888888888',kind:'tds_download',pin:'380001',name:' Test Person ',mobile:'+91 90000 00000',email:'TEST@example.com',documentPath};
+test('TDS requires name, phone, PIN and a known document',()=>{
  const result=validateEnquiry(input,catalogue.documents,catalogue.productIds);
  assert.equal(result.payload.name,'Test Person');assert.equal(result.payload.email,'test@example.com');
- for(const change of [{name:' '},{email:'invalid'},{mobile:'123'},{mobile:'abcdefghij'},{documentPath:'/../../private.pdf'},{documentPath:'https://example.org/file.pdf'},{productId:'fake'},{requestId:'bad'},{name:[]},{kind:'admin'}])assert.throws(()=>validateEnquiry({...input,...change},catalogue.documents,catalogue.productIds));
+ assert.equal(validateEnquiry({...input,email:''},catalogue.documents,catalogue.productIds).payload.email,'');for(const change of [{pin:''},{pin:'123'},{name:' '},{email:'invalid'},{mobile:'123'},{mobile:'abcdefghij'},{documentPath:'/../../private.pdf'},{documentPath:'https://example.org/file.pdf'},{productId:'fake'},{requestId:'bad'},{name:[]},{kind:'admin'}])assert.throws(()=>validateEnquiry({...input,...change},catalogue.documents,catalogue.productIds));
 });
 test('general and product enquiries require a message; optional mobile is validated when supplied',()=>{
  for(const kind of ['product_enquiry','general_enquiry']){
@@ -52,3 +52,10 @@ test('general enquiries save without accessing storage',async t=>{
  const response=await handler(req({...input,kind:'general_enquiry',message:'Please call me.'}));
  assert.equal(response.status,200);assert.equal(calls.length,1);assert.deepEqual(await response.json(),{id:'reference'});
 });
+test('server assigns partner leads and handles requests without a published sheet',()=>{
+ for(const [topic,team] of [['Dealer','Regional sales'],['Distributor','Regional sales'],['B2B project','Technical Services / KAM'],['Applicator / Contractor','Loyalty / ASM / TSM / BDM']]){
+ const result=validateEnquiry({...input,kind:'general_enquiry',message:'Details',topic,team:'Ignored'},catalogue.documents,catalogue.productIds)
+ assert.equal(result.payload.team,team)
+ }
+ assert.equal(validateEnquiry({...input,kind:'tds_request',email:'',documentPath:''},catalogue.documents,catalogue.productIds).payload.documentPath,'')
+})
