@@ -3,34 +3,237 @@ import { Link } from "react-router-dom";
 import { Button } from "./components";
 import { SurfaceLinks } from "./Discovery";
 import { enquiryUrl } from "./data";
-const pages = {
-  dealer: [
-    "Become a dealer or distributor",
-    "Bring Astral’s construction chemicals to your market. Stock products for waterproofing, coatings and tile installation with support from our manufacturing and distribution network.",
-    "Dealer",
-    "Register as a dealer",
-    "Which territories are open?",
-    "Share your city, service area and existing product range. Regional sales can confirm local availability and depot coverage.",
+import { Enquiry } from "./Enquiry";
+import { blogs } from "./blogs.mjs";
+import { segments } from "./range.mjs";
+
+function Dealer() {
+  const [role, choose] = useState("Dealer");
+  return (
+    <div className="tb-page">
+      <section className="tb-stock">
+        <div className="tb-shell">
+          <div>
+            <h1>
+              Stock TruBuild
+              <br />
+              in your market.
+            </h1>
+            <p>
+              Become a dealer or distributor for Astral’s range of waterproofing
+              products, coatings and tile adhesives.
+            </p>
+            <a className="tb-action" href="#partnership">
+              Start an enquiry
+            </a>
+          </div>
+          <div className="tb-lineup" aria-label="TruBuild product range">
+            {[
+              [47, "SBR 333"],
+              [63, "Trufix 110"],
+              [44, "Rooftect Advanced"],
+            ].map(([id, name]) => (
+              <img
+                key={id}
+                alt={name}
+                src={"/images/packaging/" + id + ".webp"}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+      <div className="tb-shell tb-columns" id="partnership">
+        <section className="tb-explain">
+          <h2>How do you sell?</h2>
+          <div className="tb-roles">
+            {["Dealer", "Distributor"].map((r, i) => (
+              <button
+                key={r}
+                aria-pressed={role === r}
+                onClick={() => choose(r)}
+              >
+                <strong>{r}</strong>
+                <span>
+                  {i
+                    ? "I supply retailers across a territory."
+                    : "I sell directly to customers and contractors."}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="tb-paper">
+          <h2 aria-live="polite">{role} registration</h2>
+          <Enquiry topic={role} />
+        </section>
+        <section className="tb-explain tb-more">
+          <details>
+            <summary>Is my territory available?</summary>
+            <p>
+              Include your city, PIN code and service area in your enquiry.
+              Regional sales can confirm territory availability and nearby
+              depots.
+            </p>
+          </details>
+          <details>
+            <summary>What can I stock?</summary>
+            <p>
+              Browse the product ranges to plan your opening assortment. The
+              sales team can confirm pack sizes and availability.
+            </p>
+            {Object.entries(segments).map(([id, [title]]) => (
+              <Link className="tb-link" key={id} to={"/range/" + id}>
+                {title}
+              </Link>
+            ))}
+          </details>
+          <details>
+            <summary>What support does Astral provide?</summary>
+            <p>
+              TruBuild draws on Astral’s manufacturing and distribution network.
+              Ask the regional team about supply, local sales support and
+              onboarding for your business.
+            </p>
+            <Link className="tb-link" to="/blogs">
+              Product guides for your team
+            </Link>
+          </details>
+          <p>
+            Prefer to speak to someone?{" "}
+            <a className="tb-link" href="tel:18003099393">
+              1800 309 9393
+            </a>
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+const trades = {
+  Waterproofing: [
+    "roof-waterproofing-curing-and-testing",
+    "Waterproofing",
+    "waterproofing",
   ],
-  applicator: [
-    "Join Tru Heroes",
-    "Tru Heroes is the loyalty programme for waterproofing applicators, contractors and tile masons. Register your interest for help with enrolment, product selection and technical guidance.",
-    "Applicator / Contractor",
-    "Register as an applicator",
-    "How do I access the app?",
-    "Ask the loyalty team for the official app link, current rewards and enrolment steps for your trade.",
+  "Tile fixing": [
+    "large-format-tile-adhesive-planning",
+    "Tile adhesives and grouts",
+    "tiling",
   ],
-  b2b: [
-    "Project sales",
-    "For builders, consultants and project managers. Work with Astral’s technical team on material selection, specification reviews and project approvals, from substructure membranes to exterior coating systems.",
-    "B2B project",
-    "Enquire about a project",
-    "Can I review similar projects?",
-    "Include the project location, building type and application in your enquiry. Ask for relevant reference sites, test reports and commercial support.",
+  Contracting: [
+    "roof-waterproofing-coverage-calculation",
+    "Exterior wall and roof coatings",
+    "coatings",
   ],
 };
+function Applicator() {
+  const [trade, setTrade] = useState("Waterproofing"),
+    [app, setApp] = useState(false);
+  const [slug, category, range] = trades[trade];
+  const guide = blogs.find((item) => item.slug === slug);
+  return (
+    <div className="tb-page">
+      <section className="tb-workers">
+        <img
+          src="/images/guides/terrace-leak-inspection-before-monsoon-v2.webp"
+          alt="A professional inspecting a terrace before waterproofing"
+        />
+        <div className="tb-shell">
+          <h1>
+            Join <span>Tru Heroes</span>
+          </h1>
+          <p>
+            TruBuild’s loyalty programme for waterproofing applicators, tile
+            masons and contractors.
+          </p>
+          <a className="tb-action" href="#enrol" onClick={() => setApp(false)}>
+            Register your interest
+          </a>
+          <a href="#enrol" className="tb-link" onClick={() => setApp(true)}>
+            Request the app link
+          </a>
+        </div>
+      </section>
+      <div className="tb-shell tb-columns" id="enrol">
+        <section className="tb-explain">
+          <h2>What’s your trade?</h2>
+          <div className="tb-trades">
+            {Object.keys(trades).map((t) => (
+              <button
+                key={t}
+                aria-pressed={trade === t}
+                onClick={() => setTrade(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="tb-paper">
+          <h2>
+            {app ? "Request the Tru Heroes app" : "Applicator registration"}
+          </h2>
+          <label className="tb-app">
+            <input
+              type="checkbox"
+              checked={app}
+              onChange={(e) => setApp(e.target.checked)}
+            />{" "}
+            Include a request for the app link
+          </label>
+          <Enquiry
+            trade={trade}
+            topic="Applicator / Contractor"
+            requestApp={app}
+          />
+        </section>
+        <section className="tb-explain tb-more">
+          <div className="tb-trade-guide">
+            <Link to={"/blogs/" + slug}>
+              <img src={guide.thumbnail} alt="" />
+              <span>
+                <small>On-site guide</small>
+                {guide.title}
+              </span>
+            </Link>
+            <Link className="tb-link" to={"/range/" + range}>
+              {category}
+            </Link>
+            <Link className="tb-link" to="/advisor">
+              Find a product for your job
+            </Link>
+          </div>
+          <details>
+            <summary>How does membership work?</summary>
+            <p>
+              Share your trade and location with the loyalty team. They can
+              confirm eligibility, explain current rewards and help you access
+              the app. For help, call{" "}
+              <a className="tb-link" href="tel:18003099393">
+                1800 309 9393
+              </a>
+              .
+            </p>
+          </details>
+        </section>
+      </div>
+    </div>
+  );
+}
 export function Partner({ kind }) {
-  const [title, desc, type, cta, q, a] = pages[kind];
+  if (kind === "dealer") return <Dealer />;
+  if (kind === "applicator") return <Applicator />;
+  return <ProjectSales />;
+}
+function ProjectSales() {
+  const title = "Project sales",
+    desc =
+      "For builders, consultants and project managers. Work with Astral’s technical team on material selection, specification reviews and project approvals, from substructure membranes to exterior coating systems.",
+    type = "B2B project",
+    cta = "Enquire about a project",
+    q = "Can I review similar projects?",
+    a =
+      "Include the project location, building type and application in your enquiry. Ask for relevant reference sites, test reports and commercial support.";
   const contact = (topic, requirements) =>
     "/contact?" + new URLSearchParams({ type: topic, requirements });
   return (
@@ -41,31 +244,16 @@ export function Partner({ kind }) {
           <h1>{title}</h1>
           <p>{desc}</p>
           <Button to={contact(type, cta)}>{cta}</Button>
-          {kind === "dealer" ? (
-            <Button to={contact("Distributor", "Distributor registration")}>
-              Register as a distributor
-            </Button>
-          ) : (
-            <Button
-              to={contact(
-                type,
-                kind === "b2b"
-                  ? "Please share the project sales brochure and reference sites."
-                  : "Please send the Tru Heroes app download link.",
-              )}
-            >
-              {kind === "b2b" ? "Request project brochure" : "Request app link"}
-            </Button>
-          )}
+          <Button
+            to={contact(
+              type,
+              "Please share the project sales brochure and reference sites.",
+            )}
+          >
+            Request project brochure
+          </Button>
         </div>
-        <img
-          src={
-            kind === "applicator"
-              ? "/images/hero-roof-coating.webp"
-              : "/images/architecture.webp"
-          }
-          alt=""
-        />
+        <img src="/images/architecture.webp" alt="" />
       </div>
       <h2>Explore product categories</h2>
       <SurfaceLinks />
@@ -77,9 +265,8 @@ export function Partner({ kind }) {
       <details>
         <summary>How do I choose a product?</summary>
         <p>
-          Use the <Link to="/advisor">Product Advisor</Link> to match a
-          surface and problem, or call{" "}
-          <a href="tel:18003099393">1800 309 9393</a>.
+          Use the <Link to="/advisor">Product Advisor</Link> to match a surface
+          and problem, or call <a href="tel:18003099393">1800 309 9393</a>.
         </p>
       </details>
       <nav className="range-tabs">
