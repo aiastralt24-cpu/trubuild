@@ -1182,13 +1182,9 @@ td {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.company-pillars article > span {
-  font-size: 11px;
-  color: var(--muted);
-}
 .company-pillars h2 {
   font-size: 36px;
-  margin-top: 40px;
+  margin-top: 0;
   margin-bottom: 16px;
 }
 .company-pillars p {
@@ -2662,7 +2658,6 @@ td {
     padding-bottom: 55px;
   }
   .company-pillars h2 {
-    margin-top: 20px;
     font-size: 33px;
   }
   .company-pillars p {

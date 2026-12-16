@@ -161,23 +161,19 @@ export function About() {
       <section className="company-pillars wrap">
         {[
           [
-            "01",
             "Protect",
             "Waterproofing systems for roofs, walls, wet areas and substructures.",
           ],
           [
-            "02",
             "Connect",
             "Tile adhesives and grouts that support the complete installation journey.",
           ],
           [
-            "03",
             "Restore",
             "Concrete and mortar modifiers, repair products and joint sealants.",
           ],
-        ].map(([n, h, p]) => (
-          <article key={n}>
-            <span>{n}</span>
+        ].map(([h, p]) => (
+          <article key={h}>
             <h2>{h}.</h2>
             <p>{p}</p>
             <Link to="/solutions" className="text-link">
