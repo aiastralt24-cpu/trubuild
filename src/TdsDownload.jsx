@@ -1,4 +1,4 @@
-import { submitEnquiry } from "./enquiries.mjs";
+import { submitEnquiry, online, inbox, sheetDraft } from "./enquiries.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { FileText, X, Check } from "lucide-react";
 import "./tds-download.css";
@@ -9,6 +9,7 @@ export function TdsDownload({ product, document: sheet, onClose }) {
   const request = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [draft, setDraft] = useState(null);
   const [done, setDone] = useState(false);
   useEffect(() => {
     const focused = window.document.activeElement;
@@ -36,6 +37,14 @@ export function TdsDownload({ product, document: sheet, onClose }) {
       setError(
         "Enter your name and a valid mobile number, including the country code if needed.",
       );
+      return;
+    }
+    if (!online) {
+      setError("");
+      setDraft(
+        sheetDraft(product.name, name, mobile, fields.get("pin"), email),
+      );
+      dialog.current.scrollTop = 0;
       return;
     }
     setBusy(true);
@@ -112,102 +121,140 @@ export function TdsDownload({ product, document: sheet, onClose }) {
       </button>
       <div className="tds-symbol">{done ? <Check /> : <FileText />}</div>
       <p className="tds-product">{product.name} · Technical data sheet</p>
-      <h2 id="tds-heading">
-        {done
-          ? sheet.pending
-            ? "Request received."
-            : "Your download has started."
-          : "Get the product details."}
-      </h2>
-      {done ? (
-        <>
-          <p className="tds-intro">
-            {sheet.pending
-              ? "Our team will follow up about this data sheet."
-              : "The PDF is ready in your browser’s downloads."}
-          </p>
-          <button className="tds-submit" onClick={onClose}>
-            Done <Check size={18} />
-          </button>
-        </>
-      ) : (
-        <>
-          <p className="tds-intro">
-            Enter your details to {sheet.pending ? "request" : "download"} the
-            TDS.
-          </p>
-          <form onSubmit={submit}>
-            <label>
-              Name
-              <input
-                name="name"
-                autoComplete="name"
-                required
-                maxLength={100}
-                placeholder="Your full name"
-                autoFocus
-              />
-            </label>
-            <label>
-              Mobile number
-              <input
-                name="mobile"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                required
-                maxLength={22}
-                placeholder="Your mobile number"
-              />
-            </label>
-            <label>
-              PIN code
-              <input
-                name="pin"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                pattern="[1-9][0-9]{5}"
-                maxLength={6}
-                required
-                placeholder="6-digit PIN code"
-              />
-            </label>
-            <label>
-              Email ID (optional)
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                maxLength={254}
-                placeholder="you@company.com"
-              />
-            </label>
-            {error && (
-              <p className="tds-error" role="alert">
-                {error}
-              </p>
-            )}
-            <button className="tds-submit" type="submit" disabled={busy}>
-              {busy
-                ? "Submitting…"
-                : sheet.pending
-                  ? "Request TDS"
-                  : "Download TDS"}
-              <FileText size={18} />
-            </button>
-            <p className="tds-preview">
-              We’ll use these details to respond to your product enquiry.{" "}
-              <a
-                href="https://www.trubuild.in/privacy-policy/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Privacy policy
-              </a>
-            </p>
-          </form>
-        </>
+      {sheet.legacyLabel && sheet.sourceTitle && (
+        <p className="tds-intro">
+          Sheet label · {sheet.sourceTitle}. Confirm the current edition before
+          use.
+        </p>
       )}
+      <h2 id="tds-heading">
+        {draft
+          ? "Email ready to send"
+          : !online
+            ? "Request a technical sheet"
+            : done
+              ? sheet.pending
+                ? "Request received."
+                : "Your download has started."
+              : "Get the product details."}
+      </h2>
+      {draft && (
+        <div role="status">
+          <p className="tds-intro">
+            Send this request from your email app to reach TruBuild. Nothing has
+            been sent yet.
+          </p>
+          <a className="tds-submit" href={draft.href}>
+            Open email app
+          </a>
+          <p className="tds-intro">Or copy your message to {inbox}</p>
+          <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+            {draft.body}
+          </p>
+          <button className="tb-link" onClick={() => setDraft(null)}>
+            Edit details
+          </button>
+        </div>
+      )}
+      <div hidden={!!draft}>
+        {done ? (
+          <>
+            <p className="tds-intro">
+              {sheet.pending
+                ? "Our team will follow up about this data sheet."
+                : "The PDF is ready in your browser’s downloads."}
+            </p>
+            <button className="tds-submit" onClick={onClose}>
+              Done <Check size={18} />
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="tds-intro">
+              {!online
+                ? "Instant downloads are unavailable. Prepare an email to request the latest sheet, or call "
+                : "Enter your details to " +
+                  (sheet.pending ? "request" : "download") +
+                  " the TDS."}
+              {!online && <a href="tel:18003099393">1800 309 9393</a>}
+            </p>
+            <form onSubmit={submit}>
+              <label>
+                Name
+                <input
+                  name="name"
+                  autoComplete="name"
+                  required
+                  maxLength={100}
+                  placeholder="Your full name"
+                  autoFocus
+                />
+              </label>
+              <label>
+                Mobile number
+                <input
+                  name="mobile"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  maxLength={22}
+                  placeholder="Your mobile number"
+                />
+              </label>
+              <label>
+                PIN code
+                <input
+                  name="pin"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  pattern="[1-9][0-9]{5}"
+                  maxLength={6}
+                  required
+                  placeholder="6-digit PIN code"
+                />
+              </label>
+              <label>
+                Email ID (optional)
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="you@company.com"
+                />
+              </label>
+              {error && (
+                <p className="tds-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <button className="tds-submit" type="submit" disabled={busy}>
+                {!online
+                  ? "Prepare email"
+                  : busy
+                    ? "Submitting…"
+                    : sheet.pending
+                      ? "Request TDS"
+                      : "Download TDS"}
+                <FileText size={18} />
+              </button>
+              <p className="tds-preview">
+                {online
+                  ? "We’ll use these details to respond to your product enquiry."
+                  : "Your details stay in this browser until you open your email app."}{" "}
+                <a
+                  href="https://www.trubuild.in/privacy-policy/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Privacy policy
+                </a>
+              </p>
+            </form>
+          </>
+        )}
+      </div>
     </dialog>
   );
 }
@@ -218,7 +265,13 @@ export function TdsLink({ product, sheet, children, ...props }) {
   return (
     <>
       <a
-        href={sheet.local || sheet.url}
+        href={
+          sheet.pending || !online
+            ? "/contact?type=Technical+assistance&product=" +
+              encodeURIComponent(product.name) +
+              "&requirements=Request+current+TDS"
+            : sheet.local || sheet.url
+        }
         {...props}
         onClick={(event) => {
           event.preventDefault();

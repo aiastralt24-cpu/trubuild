@@ -1,3 +1,5 @@
+import { online } from "./enquiries.mjs";
+import { technicalRows } from "./comparisonData.mjs";
 import {SpecChart} from "./SpecChart";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -38,28 +40,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
     label,
     values: selected.map(get),
   }));
-  const normalize = (label) => label.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const labels = new Map();
-  for (const p of selected)
-    for (const [label] of p.specs)
-      if (label && !rows.some((r) => normalize(r.label) === normalize(label)))
-        labels.set(normalize(label), label);
-  const specs = [...labels].map(([key, label]) => ({
-    label,
-    values: selected.map((p) =>
-      [
-        ...new Set(
-          p.specs
-            .filter(([k]) => k && normalize(k) === key)
-            .map(([, method, v]) =>
-              [v, method && method !== "-" ? method : ""]
-                .filter(Boolean)
-                .join(" · "),
-            ),
-        ),
-      ].join("\n"),
-    ),
-  }));
+  const specs = technicalRows(selected,rows);
   const visible = (list) =>
     list.filter(
       (row) => !differences || selected.length < 2 || different(row.values),
@@ -240,7 +221,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
                           product={p}
                           sheet={documentFor(p)}
                         >
-                          {documentFor(p).pending
+                          {!online || documentFor(p).pending
                             ? "Request data sheet"
                             : "Open data sheet"}{" "}
                           <FileText size={16} />

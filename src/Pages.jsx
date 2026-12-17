@@ -105,7 +105,7 @@ export function SolutionDetail({ compare, toggle }) {
       </section>
       <section className="solution-documents wrap" id="documents">
         <div><span className="eyebrow">PRODUCT DOCUMENTATION</span><h2>Check the technical detail.</h2><p>Product-specific quantities and limits above are drawn from the linked technical data sheets. Read the full document for the chosen application.</p></div>
-        <div>{content.documents.map(productId => {const p = products.find(p => p.id === productId); const doc = documentFor(p); return <TdsLink key={p.id} product={p} sheet={doc}><span>{p.name}<small>Technical data sheet · PDF</small></span><FileText size={20} /></TdsLink>;})}</div>
+        <div>{content.documents.map(productId => {const p = products.find(p => p.id === productId); const doc = documentFor(p); return <TdsLink key={p.id} product={p} sheet={doc}><span>{p.name}<small>Request technical data sheet</small></span><FileText size={20} /></TdsLink>;})}</div>
       </section>
       <section className="solution-related wrap"><h2>Explore related applications.</h2><div>{content.related.map(key => {const related = solutions.find(item => item.id === key);return <Link key={key} to={"/solutions/" + key}>{related.name}</Link>;})}</div></section>
       <AdvisorBanner />

@@ -61,8 +61,9 @@
       "object": "document-18.pdf"
     },
     "/documents/document-20.pdf": {
-      "title": "TRUBUILD CPS 111 \u2014 earlier website document",
-      "object": "document-20.pdf"
+      "title": "TRUBUILD CPS 111 — earlier website document",
+      "object": "document-20.pdf",
+      "requestOnly": true
     },
     "/documents/tds/trubuild-waterproofing-membrane-tru-pu.pdf": {
       "title": "TRUBUILD TRU PU",
@@ -118,15 +119,18 @@
     },
     "/documents/document-35.pdf": {
       "title": "TRUBUILD TRUBOND PRO 1.5MM",
-      "object": "document-35.pdf"
+      "object": "document-35.pdf",
+      "requestOnly": true
     },
     "/documents/document-36.pdf": {
       "title": "TRUBUILD TRUBOND PRO W 1.5MM",
-      "object": "document-36.pdf"
+      "object": "document-36.pdf",
+      "requestOnly": true
     },
     "/documents/document-37.pdf": {
       "title": "TRUBUILD TRUBOND",
-      "object": "document-37.pdf"
+      "object": "document-37.pdf",
+      "requestOnly": true
     },
     "/documents/tds/trubuild-crack-filler-cfp-425.pdf": {
       "title": "TRUBUILD CRACKFILL PASTE",

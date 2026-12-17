@@ -1,5 +1,6 @@
 import {QuickView} from "./QuickView";
 import { buildIndex, search } from "./searchEngine.mjs";
+import {online} from "./enquiries.mjs";
 import { TdsDownload, TdsLink } from "./TdsDownload";
 import packaging from "./packaging.json";
 import { ProductGallery, ProductColour, PackSizeSelector, StickyProductEnquiry } from "./ProductGallery";
@@ -372,7 +373,7 @@ function ProductDetailContent({ compare, toggle }) {
             <ProductColour product={p} products={products} />
             <div className="detail-actions" ref={actionRef}>
               <Button to={enquiry}>Enquire about this product</Button>
-              <button className="tds-action" onClick={()=>setTdsOpen(true)}>{d.pending?"Request":"Download"} TDS <FileText size={18}/></button>
+              <button className="tds-action" onClick={()=>setTdsOpen(true)}>{!online||d.pending?"Request":"Download"} TDS <FileText size={18}/></button>
             </div>
             <button className="compare-product-minor" onClick={()=>toggle(p.id)} aria-pressed={compare.includes(p.id)}>
               {compare.includes(p.id) ? <Check size={16}/> : <span>+</span>}{compare.includes(p.id) ? 'Added to comparison' : 'Compare product'}
@@ -418,7 +419,8 @@ function ProductDetailContent({ compare, toggle }) {
                   <li key={i}>{f}</li>
                 ))}
               </ul>
-              {p.applicationNotes.length>0&&<h3>Application process</h3>}{p.applicationNotes.map((n, i) => (
+              <h3>Application process</h3>
+              {!p.applicationNotes.length ? <Link className="tb-link" to={enquiryUrl(p.name,"Please share the current surface preparation and application instructions.")}>Request application instructions</Link> : !p.tdsVersion && <p className="fineprint">Summary from earlier TruBuild guidance. Confirm the current method and timings before starting work.</p>}{p.applicationNotes.map((n, i) => (
                 <p className="notice" key={i}>
                   {n}
                 </p>
@@ -452,7 +454,7 @@ function ProductDetailContent({ compare, toggle }) {
                 </table>
               </div></>}
 </section>
- <section hidden={panel!==3}>              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileText/>{d.pending?"Request":"Download"} technical data sheet</button><p className="fineprint">
+ <section hidden={panel!==3}>              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileText/>{!online||d.pending?"Request":"Download"} technical data sheet</button><p className="fineprint">
                 Need an SDS or a project-specific certificate? Request it with
                 your product enquiry.
               </p>

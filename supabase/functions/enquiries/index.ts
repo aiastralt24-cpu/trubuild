@@ -1,3 +1,4 @@
+import { deliverLead } from '../_shared/leadDelivery.mjs';
 import { validateEnquiry } from '../_shared/validation.mjs';
 import catalogue from '../_shared/catalogue.json' with { type: 'json' };
 
@@ -30,6 +31,9 @@ Deno.serve(async (req: Request) => {
     const saved=await fetch(`${url}/rest/v1/rpc/record_enquiry`,{method:'POST',headers,body:JSON.stringify({p_request_id:parsed.requestId,p_payload:parsed.payload,p_rate_key:rateKey})});
     if(!saved.ok){const detail=await saved.text();if(detail.includes('rate_limited'))return reply({error:'Too many requests. Please try again in ten minutes.'},429);if(detail.includes('request_conflict'))return reply({error:'The request changed. Please reopen the form and try again.'},409);throw new Error('save_failed');}
     const id=await saved.json();
+    await deliverLead(id, parsed.payload, {
+      endpoint:Deno.env.get('LEAD_WEBHOOK_URL'),token:Deno.env.get('LEAD_WEBHOOK_TOKEN'),db:url,headers
+    });
     if(parsed.payload.kind!=='tds_download')return reply({id});
     const path=catalogue.documents[parsed.payload.documentPath as keyof typeof catalogue.documents].object;
     const signed=await fetch(`${url}/storage/v1/object/sign/tds/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'POST',headers,body:JSON.stringify({expiresIn:120})});

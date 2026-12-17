@@ -58,7 +58,7 @@ export function validateEnquiry(input, documents, productIds) {
     documentPath = text("documentPath", 200);
   if (productId && !productIds.includes(productId))
     throw new Error("Unknown product.");
-  if (kind === "tds_download" && !Object.hasOwn(documents, documentPath))
+  if (kind === "tds_download" && (!Object.hasOwn(documents, documentPath) || documents[documentPath].requestOnly))
     throw new Error("This document is not available.");
   const message = text("message", 2500, !tds);
   return {

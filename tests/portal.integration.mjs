@@ -5,13 +5,20 @@ const db = new PGlite();
 await db.exec(
   `create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);`,
 );
-for (const p of ["202610090001_enquiries.sql", "202610220001_portal.sql"])
+for (const p of ["202610090001_enquiries.sql", "202610220001_portal.sql","202612160001_enquiry_routing.sql","202612170001_enquiry_delivery.sql"])
   await db.exec(
     fs.readFileSync(
       new URL("../supabase/migrations/" + p, import.meta.url),
       "utf8",
     ),
   );
+const requestId=crypto.randomUUID();
+const lead={kind:"tds_request",name:"Test",pin:"380001",team:"Technical Services"};
+const save=()=>db.query("select public.record_enquiry($1,$2,$3) as ref",[requestId,JSON.stringify(lead),"test"]);
+const ref=(await save()).rows[0].ref;
+assert.equal((await save()).rows[0].ref,ref);
+const queued=await db.query("select responsible_team,pin_code from public.enquiries where delivered_at is null");
+assert.deepEqual(queued.rows,[{responsible_team:lead.team,pin_code:lead.pin}]);
 const org = "11111111-1111-4111-8111-111111111111",
   other = "11111111-1111-4111-8111-111111111112",
   sales = "22222222-2222-4222-8222-222222222222",

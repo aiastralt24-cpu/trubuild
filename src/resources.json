@@ -157,10 +157,12 @@
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2026/09/29_TRUBUILD-CPS-111_RC.pdf",
-    "title": "TRUBUILD CPS 111 \u2014 earlier website document",
+    "title": "TRUBUILD CPS 111 — earlier website document",
     "local": "/documents/document-20.pdf",
     "bytes": 19122867,
-    "kind": "tds"
+    "kind": "tds",
+    "relatedProductId": "trubuild-iw-plus-111",
+    "pending": true
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2023/08/23_TRUBUILD-TRUBUILD-TRU-PU_RC-1.pdf",
@@ -317,21 +319,27 @@
     "title": "TRUBUILD TRUBOND PRO 1.5MM",
     "local": "/documents/document-35.pdf",
     "bytes": 13520136,
-    "kind": "tds"
+    "kind": "tds",
+    "relatedProductId": "trubuild-trubond-pro",
+    "pending": true
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2025/09/TDS-TRUBUILD-TRUBOND-PRO-W-1.5MM.pdf",
     "title": "TRUBUILD TRUBOND PRO W 1.5MM",
     "local": "/documents/document-36.pdf",
     "bytes": 487490,
-    "kind": "tds"
+    "kind": "tds",
+    "relatedProductId": "trubuild-trubond-pro-w",
+    "pending": true
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2026/09/24_TRUBUILD-TRUBOND_RC.pdf",
     "title": "TRUBUILD TRUBOND",
     "local": "/documents/document-37.pdf",
     "bytes": 15218417,
-    "kind": "tds"
+    "kind": "tds",
+    "relatedProductId": "trubuild-trubond-hdpe-membrane",
+    "pending": true
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2026/09/06_TRUBUILD-CRACKFILL-PASTE_RC_CFP-425.pdf",
@@ -362,7 +370,8 @@
     "title": "TRUBUILD PRIMESURE PREMIUM",
     "local": "/documents/document-40.pdf",
     "bytes": 12983866,
-    "kind": "tds"
+    "kind": "tds",
+    "productId": "trubuild-primesure-premium"
   },
   {
     "url": "https://www.trubuild.in/wp-content/uploads/2026/09/43_TRUBUILD-TCSR-555_RC.pdf",

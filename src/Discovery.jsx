@@ -194,6 +194,7 @@ export function Advisor() {
   const target = new URLSearchParams();
   if (need === "Fill Tile Joints") target.set("use", "joints");
   if (need === "Fix Tiles") target.set("use", "tiles");
+  if (need === "Protect Exterior Walls & Roofs" && surface) target.set("range","coatings");
   const path = "/surface/" + surface + "?";
   const options = !choices
     ? Object.keys(needs).map((n) => [
@@ -212,6 +213,7 @@ export function Advisor() {
             return [o, path + next, matchSurface(surface, next).length];
           })
           .filter((a) => a[2]);
+  const otherProblems = target.has("range") ? Object.keys(surfaces[surface].groups.Problems).filter(problem=>!options.some(([label])=>label===problem)) : [];
   const heading=useRef(null)
  const step=!choices?1:!surface?2:choices.length===1?2:3
  const total=choices?.length===1?2:3
@@ -243,9 +245,13 @@ export function Advisor() {
         }
       >
         {surface
-          ? "Show all suitable products"
+          ? target.has("range") ? "Show all suitable coatings" : "Show all suitable products"
           : "Something else / I’m not sure"}
       </Link>
+      {otherProblems.length>0 && <details className="more-guide">
+        <summary>Other problems that may need repair products</summary>
+        {otherProblems.map(problem=><Link className="choice" key={problem} to={path+new URLSearchParams({Problems:problem})}>{problem}</Link>)}
+      </details>}
       {choices && (
         <Link
           className="back-choice"

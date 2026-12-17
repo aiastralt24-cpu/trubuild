@@ -1,13 +1,8 @@
-import {SpecChart} from "./SpecChart";
+import { costPerFoot, presetSpec } from "./comparisonData.mjs";
+import { SpecChart } from "./SpecChart";
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Layers,
-  ShieldCheck,
-  Droplets,
-  Sun,
-  Timer,
-  } from "lucide-react";
+import { Layers, ShieldCheck, Droplets, Sun, Timer } from "lucide-react";
 import { familyOf, calculatorKind, surfaces } from "./range.mjs";
 import { products, enquiryUrl } from "./data";
 export function BenefitIcon({ text }) {
@@ -98,25 +93,79 @@ function value(p, label) {
       "Wet areas": "Floors/ Walls - Wet",
       "Vibrational areas": "Vibrational Areas",
     }[label] || label;
-  if (groups["Area of Application"][area]?.includes(p.id)) return "Yes";
+  if (groups["Area of Application"][area]?.includes(p.id))
+    return <span className="verified-fit">✓ Yes</span>;
   if (label === "Floor / wall")
     return ["Floor", "Wall"]
       .filter((x) => new RegExp(x, "i").test(p.fields.join(" ")))
       .join(" / ");
-  if (label === mix)
-    return p.applicationNotes.find(
-      (n) => /mix/i.test(n) && /\d\s*:\s*\d/.test(n),
-    );
-  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return p.specs
-    .filter(([k, , v]) => k && v && norm(k).includes(norm(label)))
-    .map(([k, , v]) => k + " · " + v)
-    .join(" / ");
+  if (Object.hasOwn(groups["Area of Application"], area)) return "Unconfirmed";
+  return presetSpec(p, label);
+}
+function PackCost({ product }) {
+  const [price, setPrice] = React.useState("");
+  const [coverage, setCoverage] = React.useState("");
+  const rate = costPerFoot(price, coverage);
+  return (
+    <div className="comparison-cost">
+      <details>
+        <summary>Estimate cost</summary>
+        <label>
+          Pack price (₹)
+          <input
+            type="number"
+            min="0.01"
+            step="any"
+            inputMode="decimal"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+        </label>
+        <label>
+          Coverage per pack (sq ft)
+          <input
+            type="number"
+            min="0"
+            step="any"
+            inputMode="decimal"
+            value={coverage}
+            onChange={(e) => setCoverage(e.target.value)}
+          />
+        </label>
+      </details>
+      <output aria-live="polite">
+        {rate !== null
+          ? (rate < 0.01
+              ? "Under ₹0.01"
+              : "₹" +
+                rate.toLocaleString("en-IN", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })) + " / sq ft"
+          : price && coverage
+            ? "Enter positive values."
+            : ""}
+      </output>
+      {product.id !== "paint" && (
+        <Link
+          to={enquiryUrl(
+            product.name,
+            "Please confirm coverage and approximate material cost per sq ft.",
+          )}
+        >
+          Request cost
+        </Link>
+      )}
+    </div>
+  );
 }
 export function Preset({ p }) {
   const f = familyOf(p.id);
   if (!f?.compare) return null;
-  const [lo, hi] = f.compare;
+  const [lo, hi] = f.compare.map((id) => {
+    const white = familyOf(id)?.ids.find((s) => s.endsWith("-white"));
+    return p.id.endsWith("-white") && white ? white : id;
+  });
   const list = [lo, p.id, hi]
     .filter(Boolean)
     .map((id) =>
@@ -129,9 +178,10 @@ export function Preset({ p }) {
       <h2>Find More Products</h2>
       <p>
         Compare {p.name} with similar options. A dash means the value needs
-        confirmation.
+        confirmation. An unconfirmed use requires technical advice.
       </p>
-      <SpecChart items={list}/><div className="table-scroll">
+      <SpecChart items={list} />
+      <div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -153,19 +203,11 @@ export function Preset({ p }) {
                 <th scope="row">{label}</th>
                 {list.map((x) => (
                   <td key={x.id} className={x === p ? "current-product" : ""}>
-                    {value(x,label)==="Yes"?<span className="verified-fit">✓ Yes</span>:value(x, label) ||
-                      (label === cost && x.id !== "paint" ? (
-                        <Link
-                          to={enquiryUrl(
-                            x.name,
-                            "Please share approximate material cost per sq ft.",
-                          )}
-                        >
-                          Request cost
-                        </Link>
-                      ) : (
-                        "—"
-                      ))}
+                    {label === cost ? (
+                      <PackCost product={x} />
+                    ) : (
+                      value(x, label) || "—"
+                    )}
                   </td>
                 ))}
               </tr>
@@ -173,6 +215,12 @@ export function Preset({ p }) {
           </tbody>
         </table>
       </div>
+      {parameters(f.name).includes(cost) && (
+        <p className="fineprint">
+          Estimates use your pack price and confirmed coverage for all coats.
+          They exclude labour, extra material and rounding to full packs.
+        </p>
+      )}
     </section>
   );
 }

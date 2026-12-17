@@ -59,3 +59,27 @@ test('server assigns partner leads and handles requests without a published shee
  }
  assert.equal(validateEnquiry({...input,kind:'tds_request',email:'',documentPath:''},catalogue.documents,catalogue.productIds).payload.documentPath,'')
 })
+
+test('optional CRM delivery uses the server-assigned team and a stable reference, only after saving',async t=>{
+ env.LEAD_WEBHOOK_URL='https://receiver.example/leads';
+ env.LEAD_WEBHOOK_TOKEN='sample';
+ t.after(()=>{delete env.LEAD_WEBHOOK_URL;delete env.LEAD_WEBHOOK_TOKEN});
+ const calls=[];
+ t.mock.method(globalThis,'fetch',async (url,opt)=>{
+  calls.push({url,opt});
+  return Response.json('test-id');
+ });
+ const result=await handler(req({...input,kind:'general_enquiry',topic:'Distributor',message:'Enrol',team:'ignored'}));
+ assert.equal(result.status,200);
+ assert.match(calls[0].url,/record_enquiry/);
+ assert.equal(calls[1].url,env.LEAD_WEBHOOK_URL);
+ assert.equal(calls[1].opt.headers['Idempotency-Key'],'test-id');
+ assert.equal(JSON.parse(calls[1].opt.body).team,'Regional sales');
+ assert.equal(calls[2].opt.method,'PATCH');
+ assert.ok(JSON.parse(calls[2].opt.body).delivered_at);
+})
+test("unapproved archive files cannot be signed",()=>{
+ for(const sheet of JSON.parse(fs.readFileSync("src/resources.json")).filter(r=>r.pending)){
+  assert.throws(()=>validateEnquiry({...input,documentPath:sheet.local},catalogue.documents,catalogue.productIds),/not available/);
+ }
+});

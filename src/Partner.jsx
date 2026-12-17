@@ -21,8 +21,7 @@ function Dealer() {
               in your market.
             </h1>
             <p>
-              Become a dealer or distributor for Astral’s range of waterproofing
-              products, coatings and tile adhesives.
+              Offer waterproofing, coatings and tile adhesives from one supplier, backed by Astral’s manufacturing and distribution network.
             </p>
             <a className="tb-action" href="#partnership">
               Start an enquiry
@@ -68,6 +67,7 @@ function Dealer() {
           <Enquiry topic={role} />
         </section>
         <section className="tb-explain tb-more">
+          <h2>Dealer support</h2>
           <details>
             <summary>Is my territory available?</summary>
             <p>
@@ -91,9 +91,7 @@ function Dealer() {
           <details>
             <summary>What support does Astral provide?</summary>
             <p>
-              TruBuild draws on Astral’s manufacturing and distribution network.
-              Ask the regional team about supply, local sales support and
-              onboarding for your business.
+              Ask the regional team about supply, local sales support and onboarding for your business.
             </p>
             <Link className="tb-link" to="/blogs">
               Product guides for your team
@@ -204,8 +202,9 @@ function Applicator() {
               Find a product for your job
             </Link>
           </div>
+          <Link className="tb-link" to="/products">Browse all product categories</Link>
           <details>
-            <summary>How does membership work?</summary>
+            <summary>How do I check my eligibility and rewards?</summary>
             <p>
               Share your trade and location with the loyalty team. They can
               confirm eligibility, explain current rewards and help you access
@@ -256,6 +255,8 @@ function ProjectSales() {
         </div>
         <img src="/images/architecture.webp" alt="" />
       </div>
+      <h2>Project support from Astral</h2>
+      <p>Bring your drawings and site requirements to the technical team. Ask for a system recommendation, supporting test reports and supply options for your location.</p>
       <h2>Explore product categories</h2>
       <SurfaceLinks />
       <h2>Frequently asked questions</h2>

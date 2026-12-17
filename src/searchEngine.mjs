@@ -112,7 +112,7 @@ export function buildIndex({
           ),
       )
       .map((r, i) => {
-        const p = products.find((p) => p.id === r.productId);
+        const p = products.find((p) => p.id === (r.productId || r.relatedProductId));
         return {
           id: "d:" + i,
           type: "Documents",
@@ -123,7 +123,7 @@ export function buildIndex({
           href: "/resources",
           sheet: r,
           product: p,
-          description: r.version
+          description: r.pending ? "Earlier edition · Request the current sheet" : r.version
             ? "Technical data sheet · Version " + r.version
             : "Published product document",
           text: [

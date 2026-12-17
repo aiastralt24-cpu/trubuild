@@ -2,9 +2,20 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search, FileText, BookOpen, Video, X } from "lucide-react";
 import { products, resources, enquiryUrl } from "./data";
+import { online } from "./enquiries.mjs";
 import { TdsLink } from "./TdsDownload";
 import { blogs } from "./blogs.mjs";
 const media = [
+  {
+    kind: "video",
+    title: "Boretite · Waterproofing around core cuts",
+    url: "https://www.youtube.com/watch?v=D0G5f4gCXjY",
+  },
+  {
+    kind: "video",
+    title: "Ab Tip-Tip Nahi, TruBuild · Waterproofing, tiling and grouting",
+    url: "https://www.youtube.com/watch?v=1ioP1PW6RGg",
+  },
   {
     kind: "video",
     title: "TruBuild product videos on YouTube",
@@ -45,7 +56,9 @@ const clean = (s) =>
     .replace(/plus/g, "+")
     .replace(/[^a-z0-9+]/g, "");
 function Resource({ item: r }) {
-  const product = products.find((p) => p.id === r.productId);
+  const product = products.find(
+    (p) => p.id === (r.productId || r.relatedProductId),
+  );
   const title = r.title.replace(/^TRUBUILD /i, "");
   const Icon =
     r.kind === "video" ? Video : r.kind === "brochure" ? BookOpen : FileText;
@@ -69,21 +82,23 @@ function Resource({ item: r }) {
               ? "Application guide"
               : r.kind === "brochure"
                 ? "Brochure · PDF"
-                : "Technical data sheet · PDF" +
-                  (r.bytes
-                    ? " · " + (r.bytes / 1048576).toFixed(1) + " MB"
-                    : "")}
+                : r.pending
+                  ? "Earlier edition · Request current TDS"
+                  : "Technical data sheet · PDF" +
+                    (r.bytes
+                      ? " · " + (r.bytes / 1048576).toFixed(1) + " MB"
+                      : "")}
         </small>
       </div>
       <strong>
-        {
-          {
-            tds: "Get TDS",
-            guide: "Read",
-            brochure: "Open PDF",
-            video: "Watch",
-          }[r.kind]
-        }
+        {r.pending
+          ? "Request TDS"
+          : {
+              tds: online ? "Get TDS" : "Request TDS",
+              guide: "Read",
+              brochure: "Open PDF",
+              video: "Watch",
+            }[r.kind]}
       </strong>
     </>
   );
@@ -92,7 +107,7 @@ function Resource({ item: r }) {
       <TdsLink
         className="tb-row"
         sheet={r}
-        product={{ id: r.productId || "", name: r.title }}
+        product={product || { id: "", name: r.title }}
       >
         {content}
       </TdsLink>
@@ -117,11 +132,14 @@ export function Resources() {
       : "all";
   const filtered = items.filter((r) => {
     if (kind !== "all" && kind !== r.kind) return false;
-    const product = products.find((p) => p.id === r.productId);
+    const product = products.find(
+      (p) => p.id === (r.productId || r.relatedProductId),
+    );
     const text = clean(
       [
         r.title,
         r.sourceTitle,
+        product?.name,
         r.kind,
         types[r.kind],
         product?.category,
@@ -184,7 +202,25 @@ export function Resources() {
             </button>
           ))}
         </nav>
-        {kind==="all"&&!q&&page===1&&<nav className="featured-reads" aria-label="Featured resources">{["roof-waterproofing-coverage-calculation","large-format-tile-adhesive-planning"].map(slug=>{const guide=blogs.find(b=>b.slug===slug);return <Link key={slug} to={"/blogs/"+slug}><img src={guide.thumbnail} alt=""/><span><small>Featured guide</small>{guide.title}</span></Link>})}</nav>}
+        {kind === "all" && !q && page === 1 && (
+          <nav className="featured-reads" aria-label="Featured resources">
+            {[
+              "roof-waterproofing-coverage-calculation",
+              "large-format-tile-adhesive-planning",
+            ].map((slug) => {
+              const guide = blogs.find((b) => b.slug === slug);
+              return (
+                <Link key={slug} to={"/blogs/" + slug}>
+                  <img src={guide.thumbnail} alt="" />
+                  <span>
+                    <small>Featured guide</small>
+                    {guide.title}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
         <div className="tb-results" id="library-results">
           <p role="status">
             {filtered.length

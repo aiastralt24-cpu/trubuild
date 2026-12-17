@@ -1,14 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Mail, Phone, MapPin, Plus } from "lucide-react";
-import { submitEnquiry } from "./enquiries.mjs";
+import { submitEnquiry, online, inbox } from "./enquiries.mjs";
 import offices from "./offices.json";
 
-const inbox = "customercare@astraladhesives.com";
-const online = Boolean(
-  import.meta.env.VITE_SUPABASE_URL &&
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-);
 const topics = [
   "General enquiry",
   "Product enquiry",
@@ -213,7 +208,7 @@ export function Enquiry({ topic, trade, requestApp = false }) {
         {business && field("company", true)}
 
       </div>
-      <details className="optional-fields"><summary>Phone{business||topic?" and PIN code":""} (optional)</summary><div className="tb-fields">{field("phone")}{(business||topic)&&field("pin")}</div></details>
+      <details className="optional-fields"><summary>Phone and PIN code (optional)</summary><div className="tb-fields">{field("phone")}{field("pin")}</div></details>
       {!topic &&
         [
           "Technical assistance",
