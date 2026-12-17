@@ -1,13 +1,13 @@
 import offices from "./offices.json";
-import {families} from "./range.mjs";
-import {SurfaceLinks} from "./Discovery";
-export {Contact} from "./Enquiry";
-export {Resources} from "./Library";
+import { families, segments, familyOf } from "./range.mjs";
+import { SolutionHero, SurfaceTabs } from "./Discovery";
+export { Contact } from "./Enquiry";
+export { Resources } from "./Library";
 
 import { TdsLink } from "./TdsDownload";
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import {FileText} from "lucide-react";
+import { FileText, SlidersHorizontal } from "lucide-react";
 import { solutions, products, enquiryUrl, documentFor } from "./data";
 import {
   PageIntro,
@@ -19,41 +19,144 @@ import {
 import { solutionContent } from "./solutionContent.mjs";
 import { NotFound } from "./Catalogue";
 import { SolutionGuideNav } from "./SolutionGuideNav";
-export function Solutions() {
+function SolutionProducts({
+  items,
+  overview = false,
+  compare,
+  toggle,
+  application,
+}) {
+  const [category, setCategory] = React.useState("");
+  const [all, showAll] = React.useState(false);
+  const productType = (p) =>
+    overview ? segments[familyOf(p.id).segment][0] : p.category;
+  const choices = [...new Set(items.map(productType))];
+  const filtered = category
+    ? items.filter((p) => productType(p) === category)
+    : items;
+  const limit = 8;
+  return (
+    <section id="products" className="solution-products range-page range-inner">
+      <div className="solution-product-tools">
+        <h2 aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? "product" : "products"}
+        </h2>
+        {choices.length > 1 && (
+          <label>
+            Filter by type
+            <span className="solution-select">
+              <select
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value);
+                  showAll(false);
+                }}
+              >
+                <option value="">All product types</option>
+                {choices.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <SlidersHorizontal size={17} aria-hidden="true" />
+            </span>
+          </label>
+        )}
+      </div>
+      <ProductGrid
+        items={all ? filtered : filtered.slice(0, limit)}
+        compare={compare}
+        toggle={toggle}
+      />
+      {filtered.length > limit && (
+        <button
+          className="solution-more"
+          onClick={() => {
+            if (all) document.getElementById("products").scrollIntoView();
+            showAll(!all);
+          }}
+        >
+          {all
+            ? "Show fewer products"
+            : "Show all " + filtered.length + " products"}
+        </button>
+      )}
+      {application && (
+        <Link
+          className="solution-catalogue-link"
+          to={"/products?application=" + encodeURIComponent(application)}
+        >
+          Open in product catalogue
+        </Link>
+      )}
+    </section>
+  );
+}
+export function Solutions(props) {
+  const items = families.map((f) => products.find((p) => p.id === f.ids[0]));
   return (
     <div className="solutions-page">
-      <section className="solutions-intro">
-        <div className="solutions-intro-copy">
-          <Breadcrumb items={[{ label: "Solutions" }]} />
-
-          <h1>Solutions for<br /><em>every space.</em></h1>
-
-          <a className="solutions-jump" href="#applications">Explore applications</a>
+      <SolutionHero
+        heading="Solutions for"
+        accent="every space."
+        image="/images/hero-exterior-home-v3.webp"
+      />
+      <div className="range-inner" id="applications">
+        <div className="solution-lead">
+          <p>
+            Choose a surface to find products for your project, or browse the
+            full range by type.
+          </p>
+          <Link to="/advisor">Find My Product</Link>
         </div>
-        <div className="solutions-intro-image">
-          <img src="/images/hero-exterior-home-v3.webp" alt="Illustrative contemporary home with coated plastered exterior walls" fetchPriority="high" />
-
-        </div>
-      </section>
-      <section className="solutions-collection wrap" id="applications" aria-labelledby="applications-heading">
-        <div className="solutions-collection-heading">
-          <h2 id="applications-heading">Choose a surface</h2>
-        </div>
-        <SurfaceLinks/><h2 className="guide-title">Application guides</h2><div className="application-gallery">
+        <SurfaceTabs />
+      </div>
+      <SolutionProducts overview items={items} {...props} />
+      <section
+        className="solutions-collection wrap"
+        aria-labelledby="applications-heading"
+      >
+        <h2 id="applications-heading" className="guide-title">
+          Application guides
+        </h2>
+        <div className="application-gallery">
           {solutions.map((s) => (
-            <Link key={s.id} to={"/solutions/" + s.id} className={"application-gallery-card gallery-" + s.id}>
+            <Link
+              key={s.id}
+              to={"/solutions/" + s.id}
+              className={"application-gallery-card gallery-" + s.id}
+            >
               <div className="application-gallery-photo">
                 <img src={s.image} alt={s.imageAlt} loading="lazy" />
               </div>
-              <div className="application-gallery-copy"><h3>{s.name}</h3></div>
+              <div className="application-gallery-copy">
+                <h3>{s.name}</h3>
+              </div>
             </Link>
           ))}
         </div>
         <p className="image-note">Architectural imagery is illustrative.</p>
       </section>
       <section className="solutions-guidance wrap">
-        <div><span className="eyebrow">LET’S FIND THE RIGHT FIT</span><h2>Not sure where<br />to <em>start?</em></h2></div>
-        <div><p>Tell us about your surface and application. Our Product Advisor will help you explore the options for your project.</p><Button to="/advisor">Find my product</Button><Link className="solutions-support" to="/contact">Or speak to our team</Link></div>
+        <div>
+          <span className="eyebrow">LET’S FIND THE RIGHT FIT</span>
+          <h2>
+            Not sure where
+            <br />
+            to <em>start?</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Tell us about your surface and application. Our Product Advisor will
+            help you explore the options for your project.
+          </p>
+          <Button to="/advisor">Find my product</Button>
+          <Link className="solutions-support" to="/contact">
+            Or speak to our team
+          </Link>
+        </div>
       </section>
     </div>
   );
@@ -64,50 +167,168 @@ export function SolutionDetail({ compare, toggle }) {
   const content = solutionContent[id];
   if (!s || !content) return <NotFound />;
   const items = products.filter((p) => p.applications.includes(s.sourceName));
-  const featured = [...new Set(content.choices.map(choice => choice[2]))]
-    .map(productId => items.find(p => p.id === productId)).filter(Boolean);
+  const surface = {
+    roof: "terrace",
+    tiling: "tiling",
+    wet: "bathroom",
+    exterior: "exterior",
+    basement: "basement",
+  }[id];
   return (
     <article className="solution-guide">
-      <section className="solution-detail-hero">
-        <div className="wrap">
-          <Breadcrumb items={[{ label: "Solutions", to: "/solutions" }, { label: s.name }]} />
-
-          <h1>{content.heading}{" "}<br /><span>{content.accent}</span></h1>
-          <p>{s.description}</p>
-          <Button to={enquiryUrl("", s.name)}>Discuss your project</Button>
-          {id === 'tiling' && <Button to="/visualizer">Try the tile & grout studio</Button>}
+      <SolutionHero
+        name={s.name}
+        heading={content.heading}
+        accent={content.accent}
+        image={s.image}
+      />
+      <div className="solution-lead range-inner">
+        <p>{s.description}</p>
+        <div>
+          {surface && (
+            <Link to={"/surface/" + surface}>
+              {id === "wet" ? "Bathroom filters" : "Filter by problem"}
+            </Link>
+          )}
+          {id === "tiling" && <Link to="/visualizer">Tile & grout studio</Link>}
+          <Link to={enquiryUrl("", s.name)}>Discuss your project</Link>
         </div>
-        <img src={s.image} alt={s.imageAlt} fetchPriority="high" />
-      </section>
+      </div>
       <SolutionGuideNav key={id} />
-      <section className="solution-answer wrap" aria-labelledby="answer-heading">
-        <div><span className="eyebrow">START WITH THE RIGHT QUESTION</span><h2 id="answer-heading">{content.question}</h2></div>
-        <div><p className="solution-direct-answer">{content.answer}</p><details className="more-guide"><summary>Selection guidance</summary><p>{content.intro}</p></details></div>
+      <SolutionProducts
+        key={"products-" + id}
+        items={items}
+        compare={compare}
+        toggle={toggle}
+        application={s.sourceName}
+      />
+      <section
+        className="solution-answer wrap"
+        aria-labelledby="answer-heading"
+      >
+        <div>
+          <span className="eyebrow">START WITH THE RIGHT QUESTION</span>
+          <h2 id="answer-heading">{content.question}</h2>
+        </div>
+        <div>
+          <p className="solution-direct-answer">{content.answer}</p>
+          <details className="more-guide">
+            <summary>Selection guidance</summary>
+            <p>{content.intro}</p>
+          </details>
+        </div>
       </section>
       <section className="solution-guide-section wrap" id="selection">
-        <span className="eyebrow">SYSTEM SELECTION</span><h2>{content.selectionTitle}</h2>
-        <div className="solution-choice-grid">{content.choices.map(([title, text, productId]) => {
-          const product = products.find(p => p.id === productId);
-          return <article key={title}><img src={product.image} alt="" loading="lazy"/><h3>{title}</h3><details className="more-guide"><summary>When to use it</summary><p>{text}</p></details><Link to={"/products/" + product.id}>Explore {product.name}</Link></article>;
-        })}</div>
+        <span className="eyebrow">SYSTEM SELECTION</span>
+        <h2>{content.selectionTitle}</h2>
+        <div className="solution-choice-grid">
+          {content.choices.map(([title, text, productId]) => {
+            const product = products.find((p) => p.id === productId);
+            return (
+              <article key={title}>
+                <img src={product.image} alt="" loading="lazy" />
+                <h3>{title}</h3>
+                <details className="more-guide">
+                  <summary>When to use it</summary>
+                  <p>{text}</p>
+                </details>
+                <Link to={"/products/" + product.id}>
+                  Explore {product.name}
+                </Link>
+              </article>
+            );
+          })}
+        </div>
       </section>
-      <section className="solution-preparation" id="preparation"><div className="wrap solution-preparation-inner">
-        <div><span className="eyebrow">BEFORE YOU BEGIN</span><h2>A sound surface.<br /><em>A complete system.</em></h2><p>Use this planning guide alongside the selected product’s technical data sheet for mixing, application and curing instructions.</p></div>
-        <div>{content.steps.map(([title, text]) => <details className="more-guide" key={title}><summary>{title}</summary><p>{text}</p></details>)}</div>
-      </div></section>
-      <section className="solution-guide-section wrap" id="products">
-        <div className="section-heading"><div><span className="eyebrow">EXPLORE YOUR OPTIONS</span><h2>Explore {s.name.toLowerCase()} products.</h2></div><Link className="text-link" to={"/products?application=" + encodeURIComponent(s.sourceName)}>View all {items.length} products</Link></div>
-        <ProductGrid items={featured} compare={compare} toggle={toggle} />
+      <section className="solution-preparation" id="preparation">
+        <div className="wrap solution-preparation-inner">
+          <div>
+            <span className="eyebrow">BEFORE YOU BEGIN</span>
+            <h2>
+              A sound surface.
+              <br />
+              <em>A complete system.</em>
+            </h2>
+            <p>
+              Use this planning guide alongside the selected product’s technical
+              data sheet for mixing, application and curing instructions.
+            </p>
+          </div>
+          <div>
+            {content.steps.map(([title, text]) => (
+              <details className="more-guide" key={title}>
+                <summary>{title}</summary>
+                <p>{text}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
-      <section className="solution-faq wrap" id="questions" aria-labelledby="faq-heading">
-        <div><span className="eyebrow">PRACTICAL ANSWERS</span><h2 id="faq-heading">Your questions,<br /><em>answered.</em></h2><p>{s.name} selection and application guidance.</p></div>
-        <div>{content.faqs.map(([question, answer], index) => <details key={question} ><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
+      <section
+        className="solution-faq wrap"
+        id="questions"
+        aria-labelledby="faq-heading"
+      >
+        <div>
+          <span className="eyebrow">PRACTICAL ANSWERS</span>
+          <h2 id="faq-heading">
+            Your questions,
+            <br />
+            <em>answered.</em>
+          </h2>
+          <p>{s.name} selection and application guidance.</p>
+        </div>
+        <div>
+          {content.faqs.map(([question, answer], index) => (
+            <details key={question}>
+              <summary>
+                {question}
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
       </section>
       <section className="solution-documents wrap" id="documents">
-        <div><span className="eyebrow">PRODUCT DOCUMENTATION</span><h2>Check the technical detail.</h2><p>Product-specific quantities and limits above are drawn from the linked technical data sheets. Read the full document for the chosen application.</p></div>
-        <div>{content.documents.map(productId => {const p = products.find(p => p.id === productId); const doc = documentFor(p); return <TdsLink key={p.id} product={p} sheet={doc}><span>{p.name}<small>Request technical data sheet</small></span><FileText size={20} /></TdsLink>;})}</div>
+        <div>
+          <span className="eyebrow">PRODUCT DOCUMENTATION</span>
+          <h2>Check the technical detail.</h2>
+          <p>
+            Product-specific quantities and limits above are drawn from the
+            linked technical data sheets. Read the full document for the chosen
+            application.
+          </p>
+        </div>
+        <div>
+          {content.documents.map((productId) => {
+            const p = products.find((p) => p.id === productId);
+            const doc = documentFor(p);
+            return (
+              <TdsLink key={p.id} product={p} sheet={doc}>
+                <span>
+                  {p.name}
+                  <small>Request technical data sheet</small>
+                </span>
+                <FileText size={20} />
+              </TdsLink>
+            );
+          })}
+        </div>
       </section>
-      <section className="solution-related wrap"><h2>Explore related applications.</h2><div>{content.related.map(key => {const related = solutions.find(item => item.id === key);return <Link key={key} to={"/solutions/" + key}>{related.name}</Link>;})}</div></section>
+      <section className="solution-related wrap">
+        <h2>Explore related applications.</h2>
+        <div>
+          {content.related.map((key) => {
+            const related = solutions.find((item) => item.id === key);
+            return (
+              <Link key={key} to={"/solutions/" + key}>
+                {related.name}
+              </Link>
+            );
+          })}
+        </div>
+      </section>
       <AdvisorBanner />
     </article>
   );

@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const sections = [
+  ["products", "Products"],
   ["selection", "Choose a system"],
   ["preparation", "Plan the application"],
-  ["products", "Explore products"],
   ["questions", "Common questions"],
   ["documents", "Technical data"],
 ];
 
 export function SolutionGuideNav() {
-  const [active, setActive] = useState("selection");
+  const [active, setActive] = useState("products");
   const [stuck, setStuck] = useState(false);
   const nav = useRef(null);
   const pending = useRef(null);

@@ -622,9 +622,9 @@ header.header:is(
   height: 76px;
   padding: 0 4vw;
   gap: 2vw;
-  background: #fff;
-  color: #19221e;
-  box-shadow: 0 2px 14px #15281c10;
+  background: #19221e;
+  color: #fff;
+  box-shadow: 0 2px 14px #15281c26;
   border: 0;
   border-radius: 0;
   mix-blend-mode: normal;
@@ -632,7 +632,7 @@ header.header:is(
 }
 header.header.header-home:not(.compact) {
   height: 94px;
-  background: linear-gradient(#09191488, transparent);
+  background: linear-gradient(#091914ad, transparent);
   color: white;
   box-shadow: none;
 }
@@ -722,10 +722,10 @@ header.header .header-actions .header-cta:focus-visible {
   max-height: calc(100dvh - 104px);
   overflow: auto;
   padding: 24px 26px;
-  background: white;
-  color: #19221e;
-  box-shadow: 0 14px 48px #101e1830;
-  border: 1px solid #e3e7df;
+  background: #19221e;
+  color: #fff;
+  box-shadow: 0 14px 48px #101e1840;
+  border: 1px solid #ffffff26;
   border-radius: 9px;
 }
 .nav-groups {
@@ -740,7 +740,7 @@ header.header .header-actions .header-cta:focus-visible {
   min-width: 224px;
 }
 .nav-groups p {
-  color: #697465;
+  color: #ffca05;
   font-size: 12px;
   line-height: 1.4;
   letter-spacing: 0.08em;

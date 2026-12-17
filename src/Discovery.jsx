@@ -90,10 +90,83 @@ export function Range(props) {
     </div>
   );
 }
+const surfaceScenes = {
+  bathroom: [
+    "Bathroom",
+    "waterproofing.",
+    "application-wet-v2",
+    "Find products for wet floors, pipe penetrations and tile joints, whether you’re fitting a new bathroom or repairing a leak.",
+  ],
+  podium: [
+    "Podium",
+    "waterproofing.",
+    "guides/tiled-terrace",
+    "Choose protection for podium slabs, planters and drainage points by construction type and site conditions.",
+  ],
+  terrace: [
+    "Terrace & roof",
+    "waterproofing.",
+    "hero-roof-coating",
+    "Narrow the range by roof condition, leak location and the performance you need from your waterproofing system.",
+  ],
+  exterior: [
+    "Exterior wall",
+    "protection.",
+    "hero-exterior-home-v3",
+    "Explore primers, coatings and repair products for cracks, damp patches and weathered walls.",
+  ],
+  tiling: [
+    "Tile adhesives",
+    "& grouts.",
+    "guides/tiling",
+    "Match products to the tile, substrate and joint width for your floor or wall.",
+  ],
+  basement: [
+    "Basement",
+    "waterproofing.",
+    "application-basement-v2",
+    "Select products for below-ground walls and slabs by construction stage, application area and water exposure.",
+  ],
+};
+export function SolutionHero({ name, heading, accent, image }) {
+  return (
+    <section className="range-hero">
+      <img key={image} src={image} alt="" fetchPriority="high" />
+      <div className="range-inner">
+        <Breadcrumb
+          items={
+            name
+              ? [{ label: "Solutions", to: "/solutions" }, { label: name }]
+              : [{ label: "Solutions" }]
+          }
+        />
+        <h1>
+          {heading} <span>{accent}</span>
+        </h1>
+      </div>
+    </section>
+  );
+}
+export function SurfaceTabs({ surface }) {
+  return (
+    <nav className="surface-switch" aria-label="Choose a surface">
+      {Object.entries(surfaces).map(([key, s]) => (
+        <Link
+          key={key}
+          aria-current={surface === key ? "page" : undefined}
+          to={"/surface/" + key}
+        >
+          {s.name}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 export function Surface(props) {
   const { surface } = useParams(),
     [params, set] = useSearchParams();
-  const [filters,setFilters]=useState(false)
+  const [filters, setFilters] = useState(false);
+  useEffect(() => setFilters(false), [surface]);
   if (!Object.hasOwn(surfaces, surface)) return <NotFound />;
   const { name, groups } = surfaces[surface],
     ids = matchSurface(surface, params);
@@ -103,98 +176,131 @@ export function Surface(props) {
     else next.append(group, value);
     set(next, { replace: true });
   }
+  const [heading, accent, photo, intro] = surfaceScenes[surface];
+  const specific =
+    surface === "tiling"
+      ? new Map([
+          ["tiles", "Tile adhesives."],
+          ["joints", "Tile grouts."],
+        ]).get(params.get("use"))
+      : null;
   return (
-    <div className="wrap discover">
-      <Breadcrumb
-        items={[{ label: "Solutions", to: "/solutions" }, { label: name }]}
+    <div className="surface-page range-page">
+      <SolutionHero
+        name={name}
+        heading={specific ? "Tiling & grouting" : heading}
+        accent={specific || accent}
+        image={"/images/" + photo + ".webp"}
       />
-      <h1>{name}</h1>
-      <nav className="range-tabs">
-        {Object.entries(surfaces).map(([key, s]) => (
-          <Link
-            key={key}
-            aria-current={surface === key ? "page" : undefined}
-            to={"/surface/" + key}
-          >
-            {s.name}
-          </Link>
-        ))}
-      </nav>
-      <button className="surface-toggle" aria-expanded={filters} aria-controls="filter-list" onClick={()=>setFilters(!filters)}>{filters?"Hide filters":"Filter products"}</button>
-      <div className="active-filter">
-        {[...params.entries()]
-          .filter(([g]) => Object.hasOwn(groups, g))
-          .map(([g, v]) => (
-            <button key={g + v} onClick={() => toggle(g, v)}>
-              {v} ×
-            </button>
-          ))}
-      </div>
-      <div className="surface-layout">
-        <aside id="filter-list" className={filters?"show-filters":""}>
-
-          {params.size>0&&<button onClick={()=>set({})}>Clear filters ×</button>}
-          {params.has("use") && (
-            <button
-              onClick={() => {
-                params.delete("use");
-                set(params);
-              }}
-            >
-              {params.get("use") === "tiles" ? "Tiling" : "Grouting"} ×
-            </button>
-          )}
-          {params.has("range") && (
-            <button
-              onClick={() => {
-                params.delete("range");
-                set(params);
-              }}
-            >
-              Coatings ×
-            </button>
-          )}
-          {Object.entries(groups).map(([g, options], i) => (
-            <details key={surface + g} open={g==="Problems"||params.has(g)}>
-              <summary>{g}</summary>
-              {Object.keys(options)
-                .filter((o) => o !== "Bond Strength ≥ 2 mm")
-                .map((o) => (
-                  <label key={o}>
-                    <input
-                      type="checkbox"
-                      checked={params.getAll(g).includes(o)}
-                      onChange={() => toggle(g, o)}
-                    />
-                    {o}
-                  </label>
-                ))}
-            </details>
-          ))}
-        </aside>
-        <section>
-          <h2 aria-live="polite">
-            {ids.length} matching product{ids.length === 1 ? "" : "s"}
-          </h2>
-          {ids.length ? (
-            <ProductGrid
-              items={ids.map((id) => products.find((p) => p.id === id))}
-              {...props}
-            />
-          ) : (
-            <p>
-              Try removing a filter or{" "}
-              <Link
-                to={enquiryUrl(
-                  "",
-                  name + " – " + [...params.values()].join(", "),
-                )}
+      <div className="range-inner discover surface-content">
+        <div className="solution-lead">
+          <p>{intro}</p>
+          <Link to="/advisor">Find My Product</Link>
+        </div>
+        <SurfaceTabs surface={surface} />
+        <button
+          className="surface-toggle"
+          aria-expanded={filters}
+          aria-controls="filter-list"
+          onClick={() => setFilters(!filters)}
+        >
+          {filters ? "Hide filters" : "Filter products"}
+        </button>
+        <div className="active-filter">
+          {[...params.entries()]
+            .filter(([g]) => Object.hasOwn(groups, g))
+            .map(([g, v]) => (
+              <button key={g + v} onClick={() => toggle(g, v)}>
+                {v} ×
+              </button>
+            ))}
+        </div>
+        <div className="surface-layout">
+          <aside id="filter-list" className={filters ? "show-filters" : ""}>
+            {params.size > 0 && (
+              <button onClick={() => set({})}>Clear filters ×</button>
+            )}
+            {params.has("use") && (
+              <button
+                onClick={() => {
+                  params.delete("use");
+                  set(params);
+                }}
               >
-                ask for technical advice
-              </Link>
-            </p>
-          )}
-        </section>
+                {params.get("use") === "tiles" ? "Tiling" : "Grouting"} ×
+              </button>
+            )}
+            {params.has("range") && (
+              <button
+                onClick={() => {
+                  params.delete("range");
+                  set(params);
+                }}
+              >
+                Coatings ×
+              </button>
+            )}
+            {Object.entries(groups).map(([g, options], i) => (
+              <details
+                key={surface + g}
+                open={g === "Problems" || params.has(g)}
+              >
+                <summary>{g}</summary>
+                {Object.keys(options)
+                  .filter((o) => o !== "Bond Strength ≥ 2 mm")
+                  .map((o) => (
+                    <label key={o}>
+                      <input
+                        type="checkbox"
+                        checked={params.getAll(g).includes(o)}
+                        onChange={() => toggle(g, o)}
+                      />
+                      {o}
+                    </label>
+                  ))}
+              </details>
+            ))}
+            <button
+              className="surface-apply"
+              type="button"
+              onClick={() => {
+                setFilters(false);
+                document
+                  .querySelector(".surface-toggle")
+                  .focus({ preventScroll: true });
+                document
+                  .querySelector(".surface-toggle")
+                  .scrollIntoView({ block: "start" });
+              }}
+            >
+              Show {ids.length} matching{" "}
+              {ids.length === 1 ? "product" : "products"}
+            </button>
+          </aside>
+          <section>
+            <h2 aria-live="polite">
+              {ids.length} matching product{ids.length === 1 ? "" : "s"}
+            </h2>
+            {ids.length ? (
+              <ProductGrid
+                items={ids.map((id) => products.find((p) => p.id === id))}
+                {...props}
+              />
+            ) : (
+              <p>
+                Try removing a filter or{" "}
+                <Link
+                  to={enquiryUrl(
+                    "",
+                    name + " – " + [...params.values()].join(", "),
+                  )}
+                >
+                  ask for technical advice
+                </Link>
+              </p>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

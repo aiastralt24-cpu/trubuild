@@ -231,7 +231,8 @@ export function Header() {
     navigate = useNavigate();
   const overlay =
     location.pathname === "/" ||
-    /^\/range\/(waterproofing|coatings|tiling)\/?$/.test(location.pathname);
+    /^\/range\/(waterproofing|coatings|tiling)\/?$/.test(location.pathname) ||
+    /^\/(solutions|surface)(?:\/[^/]+)?\/?$/.test(location.pathname);
   const [q, setQ] = useState("");
   const menuMatches = useMemo(
     () =>

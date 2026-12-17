@@ -106,7 +106,7 @@ export default function App() {
           />
           <Route path="/products" element={<Catalogue {...shared} />} />
           <Route path="/products/:id" element={<ProductDetail {...shared} />} />
-          <Route path="/solutions" element={<Solutions />} />
+          <Route path="/solutions" element={<Solutions {...shared} />} />
           <Route
             path="/solutions/:id"
             element={<SolutionDetail {...shared} />}
