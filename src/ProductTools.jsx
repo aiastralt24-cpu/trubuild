@@ -1,3 +1,4 @@
+import {SpecChart} from "./SpecChart";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -130,7 +131,7 @@ export function Preset({ p }) {
         Compare {p.name} with similar options. A dash means the value needs
         confirmation.
       </p>
-      <div className="table-scroll">
+      <SpecChart items={list}/><div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -152,7 +153,7 @@ export function Preset({ p }) {
                 <th scope="row">{label}</th>
                 {list.map((x) => (
                   <td key={x.id} className={x === p ? "current-product" : ""}>
-                    {value(x, label) ||
+                    {value(x,label)==="Yes"?<span className="verified-fit">✓ Yes</span>:value(x, label) ||
                       (label === cost && x.id !== "paint" ? (
                         <Link
                           to={enquiryUrl(

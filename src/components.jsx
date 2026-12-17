@@ -1,3 +1,4 @@
+import {QuickView} from "./QuickView";
 import { searchIndex } from "./searchData";
 import { search } from "./searchEngine.mjs";
 import "./navigation.css";
@@ -16,7 +17,7 @@ import {
   Youtube,
   FileText,
 } from "lucide-react";
-import { solutions, shortDescription } from "./data";
+import { solutions } from "./data";
 export { Check, FileText };
 export function Button({ to, children, variant = "", ...props }) {
   return to ? (
@@ -501,7 +502,7 @@ export function AdvisorBanner() {
 export function ProductCard({ product: p, compare, toggle }) {
   return (
     <article className="product-card">
-      <Link className="product-media" to={"/products/" + p.id}>
+      <Link className="product-media" aria-label={"View "+p.name} to={"/products/" + p.id}>
         <img
           loading="lazy"
           src={p.image}
@@ -519,11 +520,8 @@ export function ProductCard({ product: p, compare, toggle }) {
         <Link to={"/products/" + p.id}>
           <h3>{p.name}</h3>
         </Link>
-        <p className="product-desc">{shortDescription(p)}</p>
         <div className="product-card-actions">
-          <Link className="product-card-view" to={"/products/" + p.id}>
-            View product
-          </Link>
+          <QuickView product={p} className="product-card-view"/>
           {toggle && (
             <button
               className={"compare-toggle " + (compare ? "selected" : "")}

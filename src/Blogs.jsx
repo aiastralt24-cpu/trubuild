@@ -40,7 +40,7 @@ function GuideTopics({ selected, onChange }) {
 function GuideCard({ article }) {
   return <article className="guide-card">
     <Link to={'/blogs/' + article.slug} className="guide-card-image" tabIndex={-1} aria-hidden="true"><img src={article.thumbnail} alt="" loading="lazy" width="600" height="400"/></Link>
-    <div className="guide-card-copy"><p className="guide-meta">{topicName(article.topic)} <span>{readingMinutes(article)} min read</span></p><h2><Link to={'/blogs/' + article.slug}>{article.title}</Link></h2><p>{article.answer}</p><Link className="guide-text-link" to={'/blogs/' + article.slug}>Read guide</Link></div>
+    <div className="guide-card-copy"><p className="guide-meta">{topicName(article.topic)} <span>{readingMinutes(article)} min read</span></p><h2><Link to={'/blogs/' + article.slug}>{article.title}</Link></h2><details className="more-guide"><summary>Quick answer</summary><p>{article.answer}</p></details><Link className="guide-text-link" to={'/blogs/' + article.slug}>Read guide</Link></div>
   </article>;
 }
 export function BlogIndex() {
@@ -51,7 +51,7 @@ export function BlogIndex() {
   const filtered = blogs.filter(b => (selected === 'all' || b.topic === selected) && [b.title, b.answer, topicName(b.topic), ...b.productIds.map(id => products.find(p => p.id === id)?.name || '')].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const change = (key, value) => { const next = new URLSearchParams(params); value && value !== 'all' ? next.set(key, value) : next.delete(key); setParams(next, { replace: true }); };
   return <div className="guides-page wrap">
-    <header className="guides-intro"><p className="eyebrow">GUIDES & ADVICE</p><h1>Know your surface.<br/><em>Build with confidence.</em></h1><p>Practical answers for waterproofing, tiling and repair. Understand the application, choose your materials and plan the work.</p><span className="guide-count">50 focused guides · 7 topics</span></header>
+    <header className="guides-intro"><h1>Guides &amp; advice</h1></header>
     <section className="guides-browser" aria-label="Browse guides">
       <div className="guides-search"><Search size={22}/><label className="sr-only" htmlFor="guide-search">Search guides</label><input id="guide-search" type="search" value={query} onChange={e=>change('search', e.target.value)} placeholder="Search a question, surface or product"/></div>
       <GuideTopics selected={selected} onChange={value => change('topic', value)}/>
@@ -75,7 +75,7 @@ export function BlogDetail() {
       {article.sections.map(([title, text], i)=><section id={'section-'+(i+1)} key={title}><h2>{title}</h2><p>{text}</p></section>)}
       <section className="guide-checklist" id="checklist"><h2>Before you start</h2><ul>{article.checklist.map(item=><li key={item}><Check size={20}/><span>{item}</span></li>)}</ul></section>
       <section id="question" className="guide-faq"><p className="eyebrow">A COMMON QUESTION</p><h2>{article.question}</h2><p>{article.response}</p></section>
-      <section id="products"><h2>Products to explore</h2><p>Check the application scope and current technical instructions for your surface before specifying.</p><div className="guide-products">{relevant.map(p=><Link to={'/products/'+p.id} key={p.id}><img src={p.image} alt={p.name+' product pack'} width="120" height="140" loading="lazy"/><div><h3>{p.name}</h3><p>{p.subtitle || p.description}</p><span>Product details & TDS</span></div></Link>)}</div></section>
+      <section id="products"><h2>Products to explore</h2><p>Check the application scope and current technical instructions for your surface before specifying.</p><div className="guide-products">{relevant.map(p=><Link to={'/products/'+p.id} key={p.id}><img src={p.image} alt={p.name+' product pack'} width="120" height="140" loading="lazy"/><div><h3>{p.name}</h3><span>Product details & TDS</span></div></Link>)}</div></section>
       <section className="guide-references"><h2>Technical references</h2><p>This guide draws on the product information and supplied technical documents maintained in the TruBuild catalogue. The full TDS sets the application requirements.</p><ul>{relevant.map(p=><li key={p.id}><Link to={'/products/'+p.id}>{p.name} — {p.tdsStatus==='replacement-pending'?'product information; request current TDS':'product information and technical data'}</Link></li>)}</ul><Link className="guide-text-link" to={'/solutions/'+solution.id}>Explore {solution.name.toLowerCase()}</Link></section>
     </article><aside className="guide-sidebar"><div className="guide-sidebar-inner"><p className="eyebrow">IN THIS GUIDE</p><nav aria-label="In this guide">{article.sections.map(([title],i)=><a href={'#section-'+(i+1)} key={title}>{title}</a>)}<a href="#checklist">Before you start</a><a href="#products">Products to explore</a></nav><Link className="guide-enquiry" to={enquiryUrl(relevant.map(p=>p.name).join(', '), article.title)}>Discuss your application</Link></div></aside></div>
     <section className="guide-related"><div className="guide-related-heading"><div><p className="eyebrow">KEEP EXPLORING</p><h2>More useful answers.</h2></div><Link to="/blogs" className="guide-text-link">All guides</Link></div><div className="guides-grid">{relatedBlogs(article).map(b=><GuideCard key={b.slug} article={b}/>)}</div></section>

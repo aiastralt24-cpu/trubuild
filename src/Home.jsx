@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, Calculator,Columns2,BookOpen,FileText } from "lucide-react";
 import { featured } from "./data";
 import { segments, familyOf } from "./range.mjs";
 import { useHomeMotion } from "./useHomeMotion";
@@ -192,39 +192,14 @@ export default function Home() {
         </div>
       </section>
       <section className="build-index" id="solutions">
-        <div className="index-top" data-motion>
-          <span className="mono-label">TRUBUILD SURFACE SOLUTIONS</span>
-        </div>
-        <div className="index-intro" data-motion>
-          <h2>
-            Solutions for
-            <br />
-            <span className="headline-highlight">every space.</span>
-          </h2>
-          <p>
-            From the first layer to the final finish.
-            <br />
-            Find a solution for the space you’re building.
-          </p>
-        </div>
+        <div className="index-intro" data-motion><h2>Choose your surface</h2></div>
         <SurfaceLinks />
-        <div className="index-foot" data-motion>
-          <span>Not sure where to begin?</span>
-          <Link to="/advisor">
-            Let’s find your product
-          </Link>
-        </div>
       </section>
       <HomeVisualizer />
       <section className="product-edit">
         <div className="edit-heading" data-motion>
           <div>
-            <span className="mono-label">THE MATERIAL DIFFERENCE</span>
-            <h2>
-              Find the
-              <br />
-              <span className="headline-highlight">right product.</span>
-            </h2>
+            <h2>Browse by category</h2>
           </div>
           <Link className="text-link" to="/products">
             All products
@@ -239,9 +214,6 @@ export default function Home() {
               to={"/range/" + familyOf(p.id).segment}
               key={p.id}
             >
-              <div className="specimen-top">
-                <span>TRUBUILD / 0{index + 1}</span>
-              </div>
               <div className="specimen-image">
                 <img
                   src={p.image}
@@ -251,63 +223,14 @@ export default function Home() {
               </div>
               <div className="specimen-bottom">
                 <h3>{segments[familyOf(p.id).segment][0]}</h3>
-                <p>Featuring {p.name}</p>
-                <span className="specimen-cta">
-                  Explore range
-                </span>
               </div>
             </Link>
           ))}
         </div>
       </section>
-      <section className="advisor-studio">
-        <div className="studio-visual">
-          <img
-            src="/images/architecture.webp"
-            alt="Illustrative architectural courtyard"
-            loading="lazy"
-          />
-          <span data-motion>EVERY LAYER COUNTS.</span>
-        </div>
-        <div className="studio-copy">
-          <span className="mono-label" data-motion>
-            YOUR NEXT MOVE
-          </span>
-          <h2 data-motion>
-            Tell us about
-            <br />
-            <em>your project.</em>
-          </h2>
-          <p data-motion data-motion-order="1">
-            Tell us about your surface, your space and your plans. The TruBuild
-            Product Advisor helps you narrow down the options.
-          </p>
-          <Link
-            to="/advisor"
-            className="studio-cta"
-            data-motion
-            data-motion-order="2"
-          >
-            Find my solution
-          </Link>
-          <span className="studio-note" data-motion data-motion-order="3">
-            Guided selection. Clear reasons. Technical support when you need it.
-          </span>
-        </div>
-      </section>
-      <section className="wrap guides-promo" data-motion>
-        <div>
-          <p className="eyebrow">GUIDES & ADVICE</p>
-          <h2>A better start to every application.</h2>
-          <p>
-            Explore 50 practical guides to waterproofing, tile installation and
-            repair.
-          </p>
-        </div>
-        <Link to="/blogs">
-          Explore the guides
-        </Link>
-      </section>
+      <nav className="tool-ribbon" aria-label="Project tools">
+{[[Calculator,"Calculate quantity","/calculator"],[Columns2,"Compare products","/compare"],[BookOpen,"Application guides","/blogs"],[FileText,"Technical sheets","/resources?kind=tds"]].map(([Icon,label,to])=><Link key={to} to={to}><Icon/>{label}</Link>)}
+</nav>
       <section
         className="discovery-panels"
         aria-label="Resources and our story"
@@ -317,21 +240,7 @@ export default function Home() {
           className="discovery-panel discovery-resources"
           data-motion
         >
-          <div className="discovery-copy">
-            <span className="mono-label">THE RESOURCE LIBRARY</span>
-            <h2>
-              Build with
-              <br />
-              <span className="headline-highlight">confidence.</span>
-            </h2>
-            <p>
-              Specifications, application guides and product data. Ready when
-              you need them.
-            </p>
-            <span className="discovery-action">
-              Explore resources
-            </span>
-          </div>
+          <div className="discovery-copy"><h2>Resource library</h2><span className="discovery-action">Browse all resources</span></div>
           <div className="document-art" aria-hidden="true">
             <div className="document-sheet sheet-back" />
             <div className="document-sheet sheet-front">
@@ -359,16 +268,7 @@ export default function Home() {
           data-motion-order="1"
         >
           <div className="discovery-copy">
-            <span className="mono-label">PART OF ASTRAL</span>
-            <h2>
-              Get to know
-              <br />
-              <span className="headline-yellow">TruBuild.</span>
-            </h2>
-            <p>
-              Meet TruBuild. Protection, preparation and finishing solutions for
-              the spaces we share.
-            </p>
+            <h2>About TruBuild</h2>
             <span className="discovery-action">
               Our story
             </span>

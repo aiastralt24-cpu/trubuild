@@ -36,11 +36,11 @@ export default function HomeVisualizer() {
   return (
     <section className="home-visualizer" ref={section} aria-labelledby="home-visualizer-title">
       <div className="home-visualizer-copy">
-        <span className="mono-label">SEE IT IN YOUR SPACE</span>
-        <h2 id="home-visualizer-title">See the finish<br />before you <em>choose.</em></h2>
-        <p>Explore tile finishes, grout colours and layouts in a sample room—or your own photo.</p>
+
+        <h2 id="home-visualizer-title">Preview tile &amp; grout</h2>
+        <p>Try finishes in a sample room or upload your own photo.</p>
         <Link to="/visualizer" className="home-visualizer-cta">Try the visualizer</Link>
-        <span className="home-visualizer-note">Your space. Your finish. A clearer choice.</span>
+
       </div>
       <div className="home-visualizer-demo">
         <div className="home-visualizer-image">

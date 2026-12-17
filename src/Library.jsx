@@ -184,6 +184,7 @@ export function Resources() {
             </button>
           ))}
         </nav>
+        {kind==="all"&&!q&&page===1&&<nav className="featured-reads" aria-label="Featured resources">{["roof-waterproofing-coverage-calculation","large-format-tile-adhesive-planning"].map(slug=>{const guide=blogs.find(b=>b.slug===slug);return <Link key={slug} to={"/blogs/"+slug}><img src={guide.thumbnail} alt=""/><span><small>Featured guide</small>{guide.title}</span></Link>})}</nav>}
         <div className="tb-results" id="library-results">
           <p role="status">
             {filtered.length

@@ -76,23 +76,14 @@ export default function MaterialCalculators() {
       {!kind ? (
         <>
           <div className="calc-heading calc-home-heading">
-            <p className="calc-eyebrow">PLAN YOUR PROJECT</p>
-            <h1>
-              Build with a plan.
-              <br />
-              Start with the right quantity.
-            </h1>
-            <p>
-              Choose what you’re working on. Get a clear quantity estimate and
-              whole-pack requirement.
-            </p>
+            <h1>Material calculators</h1>
           </div>
           <div className="calc-options">
             {Object.entries(types).map(([key, t]) => (
               <Link key={key} to={`/calculator/${key}`}>
                 <div className="calc-card-image">
                   <img src={t.image} alt="" />
-                  <span className="calc-card-number">{t.number}</span>
+
                   <span className="calc-card-icon">
                     <t.icon size={24} />
                   </span>
@@ -165,7 +156,7 @@ function Calculator({ kind }) {
       mrp: "",
       measure: measure(initial),
     }),
-    [result, setResult] = useState(null),
+
     [error, setError] = useState("");
   const product = list.find((p) => p.id === id) || initial,
     rule = (kind === "tile-adhesive" ? adhesiveRules : waterproofRules)[id],
@@ -181,7 +172,7 @@ function Calculator({ kind }) {
         : "Surface area";
   function change(key, value) {
     setInput((v) => ({ ...v, [key]: value }));
-    setResult(null);
+
     setError("");
   }
   function selectProduct(p) {
@@ -208,21 +199,15 @@ function Calculator({ kind }) {
       </label>
     );
   }
-  function calculate(e) {
-    e.preventDefault();
-    try {
-      setResult(
-        estimateMaterial(
-          kind,
-          joint || bore ? { ...input, unit: "m2" } : input,
-          rule?.rate ?? input.factor,
-        ),
-      );
-      setError("");
-    } catch (e) {
-      setResult(null);
-      setError(e.message);
-    }
+  let result=null,validation=""
+  try{
+   if(input.area && (!bore||Number.isInteger(+input.area)) && (!input.mrp || +input.mrp>=0.01))
+    result=estimateMaterial(kind,joint||bore?{...input,unit:"m2"}:input,rule?.rate??input.factor)
+  }catch(e){validation=e.message}
+  function calculate(e){
+   e.preventDefault()
+   if(!result){setError(validation||"Check the highlighted measurements.");return}
+   document.getElementById("estimate").scrollIntoView({block:"nearest"})
   }
   return (
     <>
@@ -244,13 +229,6 @@ function Calculator({ kind }) {
       </nav>
       <div className="calc-layout">
         <form onSubmit={calculate}>
-          <div className="calc-section-title">
-            <span>01</span>
-            <div>
-              <h2>Project details</h2>
-              <p>A few measurements. A clearer material plan.</p>
-            </div>
-          </div>
           {kind === "waterproofing" && (
             <div className="calc-fields">
               <label>
@@ -327,6 +305,7 @@ function Calculator({ kind }) {
               </label>
             )}
           </div>
+          {!joint&&!bore&&<label className="area-slide">Adjust area<input aria-label="Adjust surface area" type="range" min="1" max={Math.max(input.unit==="ft2"?2000:200,Math.min(10000,Math.ceil(Number(input.area)||0)))} value={Number(input.area)||1} onChange={e=>change("area",e.target.value)}/></label>}
           {kind === "grout" && (
             <>
               <div className="calc-fields">
@@ -399,14 +378,13 @@ function Calculator({ kind }) {
             required: false,
             min: 0.01,
           })}
-          <div className="calc-basis">
-            <strong>
+          <details className="calc-basis"><summary>
               {rule
                 ? "Published calculation basis"
                 : kind === "grout"
                   ? "Grout calculation basis"
                   : "Your confirmed rate"}
-            </strong>
+            </summary>
             <p>
               {rule?.basis ??
                 (kind !== "grout"
@@ -429,17 +407,17 @@ function Calculator({ kind }) {
             <Link to={`/products/${id}`}>
               View product and technical information
             </Link>
-          </div>
+          </details>
           {error && (
             <p role="alert" className="calc-error">
               {error}
             </p>
           )}
-          <button className="calc-submit" type="submit">
-            Calculate quantity
+          {result&&<output className="mobile-result">{result.packs} {result.packs===1?"pack":"packs"} · {fmt(result.purchase)} {unit}</output>}<button className="calc-submit" type="submit">
+            {result?"View estimate":"Calculate quantity"}
           </button>
         </form>
-        <aside aria-live="polite">
+        <aside id="estimate" aria-live="polite">
           {!joint && !bore && (
             <MeasurementDiagram
               kind={kind}
@@ -464,7 +442,7 @@ function Calculator({ kind }) {
           <p className="calc-eyebrow">YOUR MATERIAL ESTIMATE</p>
           {result ? (
             <>
-              <h2>
+              <h2 className="live-estimate" key={result.packs}>
                 {result.packs} {result.packs === 1 ? "pack" : "packs"}
               </h2>
               <p>
@@ -547,10 +525,9 @@ function Calculator({ kind }) {
             </>
           ) : (
             <>
-              <h2>Your project, quantified.</h2>
+              <h2>Enter your measurements</h2>
               <p>
-                Enter your project details to see required quantities and whole
-                packs.
+                Your pack count updates as you type.
               </p>
             </>
           )}
@@ -568,8 +545,9 @@ function MeasurementDiagram({ kind, input, thickness }) {
         Math.min(2, Number(input.length) / Number(input.width) || 1),
       )
     : 1.65;
-  const w = 180 * Math.sqrt(ratio),
-    h = 110 / Math.sqrt(ratio),
+  const scale=tile?1:0.62+0.38*Math.min(1,Math.sqrt(Math.max(0,Number(input.area)||0)*(input.unit==="ft2"?0.09290304:1)/100))
+  const w = scale*180 * Math.sqrt(ratio),
+    h = scale*110 / Math.sqrt(ratio),
     x = (360 - w) / 2,
     y = (230 - h) / 2;
   const gap = tile ? Math.max(3, Math.min(16, Number(input.joint) || 3)) : 5;

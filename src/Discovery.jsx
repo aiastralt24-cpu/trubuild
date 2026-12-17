@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useEffect,useRef,useState} from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { products, enquiryUrl } from "./data";
@@ -54,10 +54,7 @@ export function Range(props) {
           </Link>
         ))}
       </nav>
-      <p>
-        {items.length} products · Select a product for details and available
-        variants.
-      </p>
+      <p>{items.length} products</p>
       <ProductGrid items={items} {...props} />
     </div>
   );
@@ -65,6 +62,7 @@ export function Range(props) {
 export function Surface(props) {
   const { surface } = useParams(),
     [params, set] = useSearchParams();
+  const [filters,setFilters]=useState(false)
   if (!Object.hasOwn(surfaces, surface)) return <NotFound />;
   const { name, groups } = surfaces[surface],
     ids = matchSurface(surface, params);
@@ -91,10 +89,7 @@ export function Surface(props) {
           </Link>
         ))}
       </nav>
-      <p className="filter-help">
-        Select any option within a group. Products must match each group you
-        use.
-      </p>
+      <button className="surface-toggle" aria-expanded={filters} aria-controls="filter-list" onClick={()=>setFilters(!filters)}>{filters?"Hide filters":"Filter products"}</button>
       <div className="active-filter">
         {[...params.entries()]
           .filter(([g]) => Object.hasOwn(groups, g))
@@ -105,8 +100,9 @@ export function Surface(props) {
           ))}
       </div>
       <div className="surface-layout">
-        <aside>
-          <button onClick={() => set({})}>Clear filters ×</button>
+        <aside id="filter-list" className={filters?"show-filters":""}>
+
+          {params.size>0&&<button onClick={()=>set({})}>Clear filters ×</button>}
           {params.has("use") && (
             <button
               onClick={() => {
@@ -128,7 +124,7 @@ export function Surface(props) {
             </button>
           )}
           {Object.entries(groups).map(([g, options], i) => (
-            <details key={surface + g} open={i < 2 || params.has(g)}>
+            <details key={surface + g} open={g==="Problems"||params.has(g)}>
               <summary>{g}</summary>
               {Object.keys(options)
                 .filter((o) => o !== "Bond Strength ≥ 2 mm")
@@ -172,6 +168,14 @@ export function Surface(props) {
     </div>
   );
 }
+const photos={
+ 'Waterproof a Surface':'roof','Protect Exterior Walls & Roofs':'wall-finish','Fix Tiles':'tiling','Fill Tile Joints':'grout',
+ Bathroom:'bathroom',Podium:'roof-junction','Terrace & Roof':'roof','Exterior Wall':'wall-finish',Basement:'basement'
+}
+function photo(label){
+ const choices=[[/pipe|outlet/i,'pipe'],[/drain/i,'drainage'],[/paint/i,'wall-finish'],[/efflo|salts/i,'wall-salts'],[/damp|seepage/i,'wall-damp'],[/joint crack|tile joint/i,'grout'],[/crack/i,'crack'],[/plaster/i,'plaster'],[/repair|porosity/i,'repair'],[/junction|parapet/i,'roof-junction'],[/retaining|foundation|groundwater|basement/i,'basement'],[/tile stain/i,'tile-grout-cleaning-and-handover-v2'],[/marble/i,'stone-brick'],[/tile bending|uneven/i,'large-format-tile-adhesive-planning-v2'],[/tile/i,'tiling'],[/leakage/i,'sealant']]
+ return '/images/guides/'+(photos[label]||choices.find(([re])=>re.test(label))?.[1]||'roof')+'-thumb.webp'
+}
 const needs = {
   "Waterproof a Surface": ["bathroom", "podium", "terrace", "basement"],
   "Protect Exterior Walls & Roofs": ["exterior", "terrace"],
@@ -208,29 +212,28 @@ export function Advisor() {
             return [o, path + next, matchSurface(surface, next).length];
           })
           .filter((a) => a[2]);
-  return (
+  const heading=useRef(null)
+ const step=!choices?1:!surface?2:choices.length===1?2:3
+ const total=choices?.length===1?2:3
+ useEffect(()=>{if(choices){heading.current.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}},[need,surface])
+ return (
     <div className="wrap discover advisor-flow">
+    <div className="journey-progress"><progress max={total} value={step} aria-label="Advisor progress"/><span>Step {step} of {total}</span></div>
       <p className="eyebrow">
         PRODUCT ADVISOR{" "}
         {surface ? " / " + surfaces[surface].name : choices ? " / " + need : ""}
       </p>
-      <h1>
+      <h1 ref={heading} tabIndex={-1}>
         {!choices
           ? "What do you need help with?"
           : !surface
             ? "Which surface needs protection?"
             : "What problem are you facing?"}
       </h1>
-      {options.map(([label, to]) => (
-        <Link className="choice" key={label} to={to}>
-          {label}
-        </Link>
-      ))}
-      {!surface && choices?.includes("bathroom") && (
-        <Link className="choice" to="/solutions/tanks">
-          Water tanks & swimming pools
-        </Link>
-      )}
+      <div className="visual-options" key={need+surface}>
+      {options.map(([label,to])=><Link key={label} to={to}><img src={photo(label)} alt=""/><strong>{label}</strong></Link>)}
+      {!surface && choices?.includes("bathroom")&&<Link to="/solutions/tanks"><img src="/images/guides/pool-thumb.webp" alt=""/><strong>Water tanks & swimming pools</strong></Link>}
+      </div>
       <Link
         className="choice"
         to={

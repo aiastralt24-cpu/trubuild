@@ -192,7 +192,7 @@ export function Enquiry({ topic, trade, requestApp = false }) {
       </div>
     );
   return (
-    <form className="tb-form" onSubmit={send} onChange={reset}>
+    <form onInvalidCapture={e=>{const group=e.target.closest("details");if(group)group.open=true}} className="tb-form" onSubmit={send} onChange={reset}>
       {!topic && (
         <label>
           How can we help?
@@ -209,11 +209,11 @@ export function Enquiry({ topic, trade, requestApp = false }) {
       <div className="tb-fields">
         {field("name", true)}
         {field("email", true)}
-        {field("phone")}
         {field("city", true)}
         {business && field("company", true)}
-        {(business || topic) && field("pin")}
+
       </div>
+      <details className="optional-fields"><summary>Phone{business||topic?" and PIN code":""} (optional)</summary><div className="tb-fields">{field("phone")}{(business||topic)&&field("pin")}</div></details>
       {!topic &&
         [
           "Technical assistance",

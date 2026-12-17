@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import {Store,Truck,Droplets,Grid2X2,HardHat} from "lucide-react";
 import { Button } from "./components";
 import { SurfaceLinks } from "./Discovery";
 import { enquiryUrl } from "./data";
@@ -52,7 +53,7 @@ function Dealer() {
                 aria-pressed={role === r}
                 onClick={() => choose(r)}
               >
-                <strong>{r}</strong>
+                <strong>{i?<Truck/>:<Store/>}{r}</strong>
                 <span>
                   {i
                     ? "I supply retailers across a territory."
@@ -164,7 +165,7 @@ function Applicator() {
                 aria-pressed={trade === t}
                 onClick={() => setTrade(t)}
               >
-                {t}
+                {t==="Waterproofing"?<Droplets/>:t==="Contracting"?<HardHat/>:<Grid2X2/>}{t}
               </button>
             ))}
           </div>

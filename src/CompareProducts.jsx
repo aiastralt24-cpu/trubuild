@@ -1,3 +1,4 @@
+import {SpecChart} from "./SpecChart";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { X, FileText } from "lucide-react";
@@ -5,7 +6,7 @@ import { products, documentFor, enquiryUrl } from "./data";
 import { TdsLink } from "./TdsDownload";
 import "./comparison.css";
 
-const missing = "Not listed for this specification";
+const missing = "Not listed";
 const generalRows = [
   ["Product category", (p) => p.category],
   ["Applications", (p) => p.fields?.join("\n")],
@@ -79,7 +80,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
           <td key={p?.id || index}>
             {p ? (
               <span className={!row.values[index] ? "cp-missing" : ""}>
-                {row.values[index] || missing}
+                {row.values[index]?.length>135?<details><summary>View {row.label.toLowerCase()}</summary>{row.values[index]}</details>:row.values[index] || missing}
               </span>
             ) : (
               <span className="cp-empty-value">—</span>
@@ -95,18 +96,14 @@ export function CompareProducts({ compare, onSelectionChange }) {
       </Link>
       <div className="cp-intro">
         <div>
-          <span className="eyebrow">PRODUCT COMPARISON</span>
-          <h1>
-            Find the right fit.
-            <br />
-            <em>See the difference.</em>
-          </h1>
-        </div>
-        <p>
-          From application to specification, compare your shortlist side by
-          side. Choose up to three products to see how they differ.
-        </p>
-      </div>
+          <h1>Compare products</h1>
+        </div><p>Choose up to three products.</p>
+      </div><SpecChart items={selected}/>
+      {!selected.length&&<div className="cp-starters">{[
+ ["Bathroom waterproofing","trubuild-aqualock","trubuild-aqualock-flexi"],
+ ["Roof coatings","trubuild-rooftect-prime","trubuild-rooftect-advanced"],
+ ["Tile adhesives","trufix-220-grey","trufix-220-plus-grey"]
+ ].map(([name,...ids])=><button key={name} onClick={()=>onSelectionChange(ids)}><div>{ids.map(id=><img key={id} src={products.find(p=>p.id===id).image} alt=""/>)}</div><strong>{name}</strong><small>{ids.map(id=>products.find(p=>p.id===id).name).join(' vs ')}</small></button>)}</div>}
       <div className="cp-toolbar">
         <span>
           <strong>{selected.length} / 3</strong> products selected
@@ -155,12 +152,6 @@ export function CompareProducts({ compare, onSelectionChange }) {
             <tr>
               <th scope="col" className="cp-corner">
                 <span>YOUR SHORTLIST</span>
-                <p>
-                  One view.
-                  <br />
-                  Every detail.
-                </p>
-                <small>Choose products below to get started.</small>
               </th>
               {slots.map((p, index) => (
                 <th scope="col" key={index} className="cp-product">
@@ -203,24 +194,13 @@ export function CompareProducts({ compare, onSelectionChange }) {
                       </div>
                       <span className="cp-category">{p.category}</span>
                       <h2>{p.name}</h2>
-                      <p>{p.subtitle || p.description}</p>
+
                       <Link to={"/products/" + p.id}>
                         View details
                       </Link>
                     </>
                   ) : (
-                    <div className="cp-placeholder">
-                      <span>0{index + 1}</span>
-                      <h2>
-                        {selected.length
-                          ? "Complete your shortlist"
-                          : "Start with a product"}
-                      </h2>
-                      <p>
-                        Select a product above to compare its applications and
-                        technical details.
-                      </p>
-                    </div>
+                    null
                   )}
                 </th>
               ))}

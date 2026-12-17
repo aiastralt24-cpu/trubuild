@@ -1,3 +1,5 @@
+import offices from "./offices.json";
+import {families} from "./range.mjs";
 import {SurfaceLinks} from "./Discovery";
 export {Contact} from "./Enquiry";
 export {Resources} from "./Library";
@@ -23,20 +25,19 @@ export function Solutions() {
       <section className="solutions-intro">
         <div className="solutions-intro-copy">
           <Breadcrumb items={[{ label: "Solutions" }]} />
-          <span className="eyebrow">SOLUTIONS BY APPLICATION</span>
+
           <h1>Solutions for<br /><em>every space.</em></h1>
-          <p>From the roof to the foundations, find waterproofing, tiling and repair solutions for the space you’re working on.</p>
+
           <a className="solutions-jump" href="#applications">Explore applications</a>
         </div>
         <div className="solutions-intro-image">
           <img src="/images/hero-exterior-home-v3.webp" alt="Illustrative contemporary home with coated plastered exterior walls" fetchPriority="high" />
-          <span>Protection from the ground up.</span>
+
         </div>
       </section>
       <section className="solutions-collection wrap" id="applications" aria-labelledby="applications-heading">
         <div className="solutions-collection-heading">
-          <div><span className="eyebrow">FIND YOUR APPLICATION</span><h2 id="applications-heading">Where are you building?</h2></div>
-          <p>Choose an area to explore suitable products and application guidance.</p>
+          <h2 id="applications-heading">Choose a surface</h2>
         </div>
         <SurfaceLinks/><h2 className="guide-title">Application guides</h2><div className="application-gallery">
           {solutions.map((s) => (
@@ -44,7 +45,7 @@ export function Solutions() {
               <div className="application-gallery-photo">
                 <img src={s.image} alt={s.imageAlt} loading="lazy" />
               </div>
-              <div className="application-gallery-copy"><h3>{s.name}</h3><p>{s.summary}</p><span className="application-gallery-link">Explore solutions</span></div>
+              <div className="application-gallery-copy"><h3>{s.name}</h3></div>
             </Link>
           ))}
         </div>
@@ -70,7 +71,7 @@ export function SolutionDetail({ compare, toggle }) {
       <section className="solution-detail-hero">
         <div className="wrap">
           <Breadcrumb items={[{ label: "Solutions", to: "/solutions" }, { label: s.name }]} />
-          <span className="eyebrow">TRUBUILD APPLICATION GUIDE</span>
+
           <h1>{content.heading}{" "}<br /><span>{content.accent}</span></h1>
           <p>{s.description}</p>
           <Button to={enquiryUrl("", s.name)}>Discuss your project</Button>
@@ -81,18 +82,18 @@ export function SolutionDetail({ compare, toggle }) {
       <SolutionGuideNav key={id} />
       <section className="solution-answer wrap" aria-labelledby="answer-heading">
         <div><span className="eyebrow">START WITH THE RIGHT QUESTION</span><h2 id="answer-heading">{content.question}</h2></div>
-        <div><p className="solution-direct-answer">{content.answer}</p><p>{content.intro}</p></div>
+        <div><p className="solution-direct-answer">{content.answer}</p><details className="more-guide"><summary>Selection guidance</summary><p>{content.intro}</p></details></div>
       </section>
       <section className="solution-guide-section wrap" id="selection">
         <span className="eyebrow">SYSTEM SELECTION</span><h2>{content.selectionTitle}</h2>
         <div className="solution-choice-grid">{content.choices.map(([title, text, productId]) => {
           const product = products.find(p => p.id === productId);
-          return <article key={title}><h3>{title}</h3><p>{text}</p><Link to={"/products/" + product.id}>Explore {product.name}</Link></article>;
+          return <article key={title}><img src={product.image} alt="" loading="lazy"/><h3>{title}</h3><details className="more-guide"><summary>When to use it</summary><p>{text}</p></details><Link to={"/products/" + product.id}>Explore {product.name}</Link></article>;
         })}</div>
       </section>
       <section className="solution-preparation" id="preparation"><div className="wrap solution-preparation-inner">
         <div><span className="eyebrow">BEFORE YOU BEGIN</span><h2>A sound surface.<br /><em>A complete system.</em></h2><p>Use this planning guide alongside the selected product’s technical data sheet for mixing, application and curing instructions.</p></div>
-        <div>{content.steps.map(([title, text]) => <section key={title}><h3>{title}</h3><p>{text}</p></section>)}</div>
+        <div>{content.steps.map(([title, text]) => <details className="more-guide" key={title}><summary>{title}</summary><p>{text}</p></details>)}</div>
       </div></section>
       <section className="solution-guide-section wrap" id="products">
         <div className="section-heading"><div><span className="eyebrow">EXPLORE YOUR OPTIONS</span><h2>Explore {s.name.toLowerCase()} products.</h2></div><Link className="text-link" to={"/products?application=" + encodeURIComponent(s.sourceName)}>View all {items.length} products</Link></div>
@@ -100,7 +101,7 @@ export function SolutionDetail({ compare, toggle }) {
       </section>
       <section className="solution-faq wrap" id="questions" aria-labelledby="faq-heading">
         <div><span className="eyebrow">PRACTICAL ANSWERS</span><h2 id="faq-heading">Your questions,<br /><em>answered.</em></h2><p>{s.name} selection and application guidance.</p></div>
-        <div>{content.faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
+        <div>{content.faqs.map(([question, answer], index) => <details key={question} ><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
       </section>
       <section className="solution-documents wrap" id="documents">
         <div><span className="eyebrow">PRODUCT DOCUMENTATION</span><h2>Check the technical detail.</h2><p>Product-specific quantities and limits above are drawn from the linked technical data sheets. Read the full document for the chosen application.</p></div>
@@ -114,43 +115,14 @@ export function SolutionDetail({ compare, toggle }) {
 export function About() {
   return (
     <>
-      <PageIntro
-        title="Get to know"
-        accent="TruBuild."
-        eyebrow="ABOUT TRUBUILD"
-        description="Astral Adhesives brings its expertise in bonding and construction chemicals to TruBuild. The range brings waterproofing, tiling and grouting solutions together, helping protect buildings from the foundation to the finishing touch."
-      />
-      <div className="about-wide">
-        <img
-          src="/images/architecture.webp"
-          alt="Illustrative concrete architectural concept"
-        />
-        <span>
-          Built to perform. Designed to protect.{" "}
-        </span>
-      </div>
-      <section className="section wrap company-story">
-        <span className="eyebrow">AN ASTRAL BRAND</span>
-        <div>
-          <h2>
-            Good buildings start
-            <br />
-            with good decisions.
-          </h2>
-          <p className="lead">
-            The details beneath the finish matter. The roof coating, the tile
-            adhesive, the bond between old concrete and new.
-          </p>
-          <p>
-            TruBuild grew out of Astral’s more than 25 years in building materials. Astral introduced the brand to address two recurring problems for homeowners and builders — water seepage and failing tile installations.
-            Its published product range covers waterproofing, exterior coatings,
-            tile adhesives, grouts, concrete repair and professional sealants.
-          </p>
-          <p>
-            From formulation and testing in R&D to manufacturing and distribution, Astral supports the people who specify, stock and apply TruBuild products. Our dealer network connects homeowners with local supplies, while the project team helps builders review specifications and reference sites.
-          </p>
-        </div>
-      </section>
+      <div className="story-hero">
+      <img src="/images/about.avif" alt="Scaffolding at a construction site"/>
+      <div className="wrap"><h1>About TruBuild</h1><p>Astral Adhesives’ range of waterproofing, coating and tiling solutions.</p></div></div>
+      <div className="story-stats wrap">{[["25+","Years of Astral experience","/about#story"],[families.length,"Product families","/products"],[offices.length,"Office locations","/contact"]].map(([v,label,url])=><Link key={label} to={url}><strong>{v}</strong>{label}</Link>)}</div>
+      <section id="story" className="story-line wrap"><h2>Our story</h2><div>{[
+      ["Astral’s beginnings","Astral brings more than 25 years of experience in building materials to TruBuild."],
+      ["Introducing TruBuild","Astral introduced TruBuild to tackle water seepage and failing tile installations. The range extends to concrete repair and professional sealants."],
+      ["From research to site","Astral’s R&D and manufacturing teams develop and test the products. Dealers supply local projects, and the project team helps builders review specifications and reference sites."]].map(([heading,text])=><article key={heading}><h3>{heading}</h3><p>{text}</p></article>)}</div></section>
       <section className="company-pillars wrap">
         {[
           [

@@ -1,3 +1,4 @@
+import {QuickView} from "./QuickView";
 import { buildIndex, search } from "./searchEngine.mjs";
 import { TdsDownload, TdsLink } from "./TdsDownload";
 import packaging from "./packaging.json";
@@ -109,13 +110,13 @@ export function Catalogue({ compare, toggle }) {
         <Breadcrumb items={[{ label: "Products" }]} /><nav className="range-tabs">{Object.entries(segments).map(([key,[name]])=><Link key={key} to={'/range/'+key}>{name}</Link>)}</nav>
         <div className="catalogue-title-row">
           <div>
-            <span className="mono-label">THE PRODUCT CATALOGUE</span>
+
             <h1>
               Find the right <span>product.</span>
             </h1>
           </div>
           <div className="catalogue-intro">
-            <p>From waterproofing to the final finish.<br />Materials for every stage of your build.</p>
+
             <Link to="/advisor">
               Not sure which product?
             </Link>
@@ -275,11 +276,9 @@ export function Catalogue({ compare, toggle }) {
                     <Link to={"/products/" + p.id}>
                       <h3>{p.name}</h3>
                     </Link>
-                    <p className="catalogue-purpose">{p.subtitle || p.description}</p>
-                    <p className="catalogue-packs"><span>PACK SIZES</span>{p.packaging || "See product for availability"}</p>
                   </div>
                   <div className="catalogue-item-actions">
-                    <Link className="catalogue-view-product" to={"/products/" + p.id} aria-label={"View " + p.name}>View<span className="action-word"> product</span></Link>
+                    <QuickView product={p} className="catalogue-view-product"/>
                     <button
                       aria-label={"Compare " + p.name}
                       aria-pressed={compare.includes(p.id)}
@@ -333,6 +332,7 @@ export function ProductDetail(props) {
 }
 
 function ProductDetailContent({ compare, toggle }) {
+  const [panel,setPanel]=useState(0);
   const [variant, setVariant] = useState(0);
   const [tdsOpen, setTdsOpen] = useState(false);
   const actionRef = useRef(null);
@@ -365,17 +365,8 @@ function ProductDetailContent({ compare, toggle }) {
             <h1>{p.name}</h1>
             {p.aliases?.length > 0 && <p className="fineprint">Also known as {p.aliases.join(" / ")}</p>}
             <p>{p.subtitle || p.description}</p>
-            {highlights.length > 0 && <ul className="product-highlights" aria-label="Key benefits">{highlights.map(text => <li key={text}><BenefitIcon text={text}/><span>{text}</span></li>)}</ul>}
-            <div className="detail-tags">
-              {p.applications.map((a) => (
-                <Link
-                  key={a}
-                  to={"/products?application=" + encodeURIComponent(a)}
-                >
-                  {a}
-                </Link>
-              ))}
-            </div>
+            {highlights.length > 0 && <ul className="product-highlights" aria-label="Key benefits">{highlights.slice(0,4).map(text => <li key={text}><BenefitIcon text={text}/><span>{text}</span></li>)}</ul>}
+            {highlights.length>4&&<details className="more-benefits"><summary>More benefits</summary><ul>{highlights.slice(4).map(text=><li key={text}>{text}</li>)}</ul></details>}
             <div className="product-selection">
             <PackSizeSelector product={p} variant={variant} onChange={setVariant} />
             <ProductColour product={p} products={products} />
@@ -399,11 +390,29 @@ function ProductDetailContent({ compare, toggle }) {
               applying a product.
             </p>
           </div>
-          <div className="technical-accordion">
-            <details open>
-              <summary>
-                Areas of Application <span>+</span>
-              </summary>
+          <div className="tech-panels">
+ <div className="tech-controls" role="group" aria-label="Product information">{["Overview","Application","Specifications","Downloads"].map((label,i)=><button key={label} aria-pressed={panel===i} onClick={()=>setPanel(i)}>{label}</button>)}</div>
+ <section hidden={panel!==0}><h3>Pack sizes, coverage &amp; storage</h3>              <p>
+                <strong>Available sizes</strong>
+                <br />
+                {p.packaging ||
+                  "Confirm current pack sizes with the TruBuild team."}
+              </p>
+              {p.coverage && <p><strong>Coverage / dosage</strong><br />{p.coverage}</p>}
+              {p.shelfLife && <p><strong>Shelf life</strong><br />{p.shelfLife}</p>}
+              {p.storage && <p><strong>Storage</strong><br />{p.storage}</p>}
+              {p.tdsVersion && <p className="fineprint">TDS {p.tdsVersion} · Checked 9 October 2026</p>}
+</section>
+ <section hidden={panel!==1}><h3>Areas of Application</h3>            <div className="detail-tags">
+              {p.applications.map((a) => (
+                <Link
+                  key={a}
+                  to={"/products?application=" + encodeURIComponent(a)}
+                >
+                  {a}
+                </Link>
+              ))}
+            </div>
               <ul>
                 {p.fields.map((f, i) => (
                   <li key={i}>{f}</li>
@@ -414,12 +423,8 @@ function ProductDetailContent({ compare, toggle }) {
                   {n}
                 </p>
               ))}
-            </details>
-            <details>
-              <summary>
-                Specifications <span>+</span>
-              </summary>
-              {p.specs.length === 0 ? <p>Contact our technical team for product specifications and application guidance.</p> : <><p className="fineprint">
+</section>
+ <section hidden={panel!==2}>              {p.specs.length === 0 ? <p>Contact our technical team for product specifications and application guidance.</p> : <><p className="fineprint">
                 {p.tdsVersion
                   ? `Source: final approved TDS ${p.tdsVersion}, page${p.specPages.length > 1 ? "s" : ""} ${p.specPages.join(", ")}. Checked 9 October 2026.`
                   : "Published product-page values; not checked against a replacement TDS in the October 2026 review. Confirm current specifications with the technical team."}
@@ -446,27 +451,13 @@ function ProductDetailContent({ compare, toggle }) {
                   </tbody>
                 </table>
               </div></>}
-            </details>
-            <details>
-              <summary>
-                Pack sizes, coverage & storage <span>+</span>
-              </summary>
-              <p>
-                <strong>Available sizes</strong>
-                <br />
-                {p.packaging ||
-                  "Confirm current pack sizes with the TruBuild team."}
-              </p>
-              {p.coverage && <p><strong>Coverage / dosage</strong><br />{p.coverage}</p>}
-              {p.shelfLife && <p><strong>Shelf life</strong><br />{p.shelfLife}</p>}
-              {p.storage && <p><strong>Storage</strong><br />{p.storage}</p>}
-              {p.tdsVersion && <p className="fineprint">TDS {p.tdsVersion} · Checked 9 October 2026</p>}
-              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileText/>{d.pending?"Request":"Download"} technical data sheet</button><p className="fineprint">
+</section>
+ <section hidden={panel!==3}>              <button className="document-link" onClick={()=>setTdsOpen(true)}><FileText/>{d.pending?"Request":"Download"} technical data sheet</button><p className="fineprint">
                 Need an SDS or a project-specific certificate? Request it with
                 your product enquiry.
               </p>
-            </details>
-          </div>
+<Link className="tb-link" to={enquiryUrl(p.name,"Please share available safety and warranty documents.")}>Request supporting documents</Link></section>
+ </div>
         </section>
         <Preset p={p}/>{related.length > 0 && !familyOf(p.id)?.compare && (
           <section className="section">
