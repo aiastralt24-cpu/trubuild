@@ -15,23 +15,23 @@ const scenes = [
     label: "Exterior Waterproofing",
     headline: ["Advanced", "waterproofing", "for walls."],
     description:
-      "Protect exterior walls from rain and seepage with TruBuild by Astral, specialists in waterproofing and tiling.",
+      "Shield exterior walls from wind-driven rain and seepage with TruBuild coatings by Astral.",
     image: "/images/hero-exterior-home-v3.webp",
   },
   {
     id: "roof",
     label: "Roof Waterproofing",
-    headline: ["Protect", "your roof", "from leaks."],
+    headline: ["Advanced", "protection", "for roofs."],
     description:
-      "Explore TruBuild waterproofing solutions for exposed terraces, roof cracks and joints where rainwater can seep in.",
+      "Keep rainwater from seeping through cracks and joints on exposed terraces with TruBuild waterproofing systems.",
     image: "/images/hero-roof-coating.webp",
   },
   {
     id: "tiling",
     label: "Interior Flooring",
-    headline: ["A firm bond", "beneath", "every tile."],
+    headline: ["Advanced", "tile bonding", "for floors."],
     description:
-      "Choose TruBuild tile adhesives for your floor and find a grout colour that complements your tiles.",
+      "Set each tile securely with TruBuild adhesives and finish the joints with a matching or contrasting grout.",
     image: "/images/hero-interior-floor.webp",
   },
 ];
