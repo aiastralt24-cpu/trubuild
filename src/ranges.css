@@ -1,0 +1,197 @@
+.range-inner {
+  width: 92%;
+  max-width: 1640px;
+  margin-inline: auto;
+}
+.range-hero {
+  position: relative;
+  isolation: isolate;
+  background: #19221e;
+  display: flex;
+  align-items: flex-end;
+  color: white;
+  min-height: clamp(358px, 47svh, 520px);
+  padding: 118px 0 clamp(38px, 5vh, 72px);
+}
+.range-hero img {
+  object-position: 50% 40%;
+}
+.range-hero img,
+.range-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.range-hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0a161a85, transparent 44%),
+    linear-gradient(90deg, #0c1b1eeb, #0c1b1eb5 49%, #0c1b1e14 85%);
+}
+.range-hero .breadcrumbs {
+  color: #ffffffdf;
+  font-size: 14px;
+  padding: 0;
+  margin: 0 0 24px;
+  gap: 10px;
+}
+.range-hero h1 {
+  font-size: clamp(48px, 5.3vw, 96px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin: 0;
+  color: white;
+}
+.range-hero h1 span {
+  display: block;
+  color: var(--yellow);
+}
+.range-catalogue {
+  padding-bottom: 70px;
+}
+.range-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 2.5vw, 42px) 0;
+  border-bottom: 1px solid #d9ded6;
+}
+.range-intro p {
+  max-width: 55ch;
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.5;
+  color: #37443c;
+  margin: 0;
+}
+.range-intro nav {
+  display: flex;
+  gap: 24px;
+  flex: none;
+}
+.range-intro a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #59655b;
+  border-bottom: 3px solid transparent;
+}
+.range-intro a:is(:hover, [aria-current]) {
+  color: #19221e;
+  border-color: var(--yellow);
+}
+.range-catalogue h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 24px 0 16px;
+  letter-spacing: -0.02em;
+}
+.range-catalogue .product-grid {
+  margin-top: 0;
+}
+@media (max-width: 1000px) {
+  .range-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 0;
+  }
+  .range-intro p {
+    max-width: 65ch;
+  }
+}
+@media (max-width: 650px) {
+  .range-inner {
+    width: 90%;
+  }
+  .range-hero {
+    min-height: clamp(320px, 44svh, 410px);
+    padding: 98px 0 32px;
+  }
+  .range-hero::before {
+    background:
+      linear-gradient(180deg, #0a161a77, transparent 24%, #081713d6),
+      linear-gradient(90deg, #0c1b1e95, #0c1b1e38);
+  }
+  .range-hero h1 {
+    font-size: clamp(35px, 10.8vw, 56px);
+    max-width: 11.4em;
+    text-wrap: balance;
+  }
+  .range-hero .breadcrumbs {
+    font-size: 12px;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .range-intro {
+    padding-top: 20px;
+  }
+  .range-intro p {
+    font-size: 16px;
+  }
+  .range-intro nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .range-intro a {
+    font-size: clamp(12px, 3.65vw, 16px);
+  }
+  .range-catalogue h2 {
+    font-size: 18px;
+    margin: 18px 0 12px;
+  }
+}
+.range-page .product-card .product-media img[alt=""] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+.range-page .product-grid .product-info h3 {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1250px) {
+  .range-page .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+}
+@media (max-width: 650px) {
+  .range-page .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .range-page .product-grid .product-card .product-info {
+    padding: 12px 0 0;
+    gap: 6px;
+  }
+  .range-page .product-grid .product-info h3 {
+    font-size: 16px;
+    line-height: 1.22;
+  }
+  .range-page .product-grid .product-info .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+  }
+  .range-page .product-grid .product-card .product-info .product-card-actions {
+    padding-top: 0;
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .range-page .product-grid .product-card-actions button {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
+  }
+}

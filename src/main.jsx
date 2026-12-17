@@ -10,6 +10,7 @@ import "./typography.css";
 import "./client.css";
 import "./service-pages.css";
 import "./refinement.css";
+import "./ranges.css";
 const root = document.getElementById("root");
 const app = <BrowserRouter><App /></BrowserRouter>;
 const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";

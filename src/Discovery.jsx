@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { products, enquiryUrl } from "./data";
@@ -12,9 +12,7 @@ export function SurfaceLinks() {
         <article key={key}>
           <Link to={"/range/" + key}>
             <img src={img} alt="" />
-            <h3>
-              {name}
-            </h3>
+            <h3>{name}</h3>
           </Link>
           <div>
             {Object.entries(links).map(([label, path]) => (
@@ -28,34 +26,67 @@ export function SurfaceLinks() {
     </div>
   );
 }
+const rangeCopy = {
+  waterproofing: {
+    title: "waterproofing systems.",
+    image: "/images/hero-roof-coating.webp",
+    intro:
+      "From bathroom floors to exposed terraces, find the right membrane, coating or repair product to keep water out.",
+  },
+  coatings: {
+    title: "wall & roof coatings.",
+    image: "/images/hero-exterior-home-v3.webp",
+    intro:
+      "Choose primers, basecoats and protective finishes for exterior walls and roofs exposed to sun and rain.",
+  },
+  tiling: {
+    title: "tile adhesives & grouts.",
+    image: "/images/guides/tiling.webp",
+    intro:
+      "Match an adhesive to your tile and surface, then choose a grout for the joint width, finish and colour you need.",
+  },
+};
 export function Range(props) {
   const { segment } = useParams();
   if (!Object.hasOwn(segments, segment)) return <NotFound />;
   const items = families
     .filter((f) => f.segment === segment)
     .map((f) => products.find((p) => p.id === f.ids[0]));
+  const { title, image, intro } = rangeCopy[segment];
   return (
-    <div className="wrap discover">
-      <Breadcrumb
-        items={[
-          { label: "Products", to: "/products" },
-          { label: segments[segment][0] },
-        ]}
-      />
-      <h1>{segments[segment][0]}</h1>
-      <nav className="range-tabs">
-        {Object.entries(segments).map(([key, [name]]) => (
-          <Link
-            aria-current={segment === key ? "page" : undefined}
-            key={key}
-            to={"/range/" + key}
-          >
-            {name}
-          </Link>
-        ))}
-      </nav>
-      <p>{items.length} products</p>
-      <ProductGrid items={items} {...props} />
+    <div className="range-page">
+      <section className="range-hero">
+        <img key={image} src={image} alt="" fetchPriority="high" />
+        <div className="range-inner">
+          <Breadcrumb
+            items={[
+              { label: "Products", to: "/products" },
+              { label: segments[segment][0] },
+            ]}
+          />
+          <h1>
+            Advanced <span>{title}</span>
+          </h1>
+        </div>
+      </section>
+      <div className="range-inner range-catalogue">
+        <div className="range-intro">
+          <p>{intro}</p>
+          <nav aria-label="Product ranges">
+            {Object.entries(segments).map(([key, [name]]) => (
+              <Link
+                key={key}
+                aria-current={segment === key ? "page" : undefined}
+                to={"/range/" + key}
+              >
+                {key === "coatings" ? "Coatings" : name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <h2>{items.length} products</h2>
+        <ProductGrid items={items} {...props} />
+      </div>
     </div>
   );
 }

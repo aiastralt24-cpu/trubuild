@@ -137,7 +137,28 @@ function PrimaryNavigation() {
   const [active, setActive] = useState(null);
   const nav = useRef(null);
   const location = useLocation();
-  const close = () => setActive(null);
+  const leaveTimer = useRef(null);
+  const hovered = useRef(null);
+  const cancelLeave = () => clearTimeout(leaveTimer.current);
+  const close = () => {
+    cancelLeave();
+    hovered.current = null;
+    setActive(null);
+  };
+  useEffect(() => cancelLeave, []);
+  function enter(event, id) {
+    if (event.pointerType !== "mouse") return;
+    cancelLeave();
+    if (id !== active) {
+      hovered.current = id;
+      setActive(id);
+    }
+  }
+  function leave(event) {
+    if (event.pointerType !== "mouse") return;
+    cancelLeave();
+    leaveTimer.current = setTimeout(close, 180);
+  }
   useEffect(close, [location]);
   useEffect(() => {
     if (!active) return;
@@ -166,12 +187,24 @@ function PrimaryNavigation() {
       {menuSections.map((section) => {
         const expanded = active === section.id;
         return (
-          <div className="nav-item" key={section.id}>
+          <div
+            className="nav-item"
+            key={section.id}
+            onPointerEnter={(event) => enter(event, section.id)}
+            onPointerLeave={leave}
+            onKeyDown={cancelLeave}
+          >
             <button
               type="button"
               aria-expanded={expanded}
               aria-controls={"primary-" + section.id}
-              onClick={() => setActive(expanded ? null : section.id)}
+              onClick={(event) => {
+                cancelLeave();
+                const openedByHover =
+                  hovered.current === section.id && event.detail > 0;
+                hovered.current = null;
+                setActive(expanded && !openedByHover ? null : section.id);
+              }}
             >
               {section.label}
             </button>
@@ -196,6 +229,9 @@ export function Header() {
   const dialog = useRef();
   const location = useLocation(),
     navigate = useNavigate();
+  const overlay =
+    location.pathname === "/" ||
+    /^\/range\/(waterproofing|coatings|tiling)\/?$/.test(location.pathname);
   const [q, setQ] = useState("");
   const menuMatches = useMemo(
     () =>
@@ -256,12 +292,10 @@ export function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      {location.pathname !== "/" && (
-        <div className="header-spacer" aria-hidden="true" />
-      )}
+      {!overlay && <div className="header-spacer" aria-hidden="true" />}
       <header
         ref={headerRef}
-        className={`header${compact ? " compact" : ""}${location.pathname === "/" ? " header-home" : ""}`}
+        className={`header${compact ? " compact" : ""}${overlay ? " header-home" : ""}`}
       >
         <Link to="/" className="logo" aria-label="TruBuild home">
           <img src="/images/wordmark-clean.webp" alt="TruBuild" />
