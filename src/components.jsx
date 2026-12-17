@@ -1,4 +1,4 @@
-import {QuickView} from "./QuickView";
+import { QuickView } from "./QuickView";
 import { searchIndex } from "./searchData";
 import { search } from "./searchEngine.mjs";
 import "./navigation.css";
@@ -34,95 +34,157 @@ const menuSections = [
   {
     id: "products",
     label: "Products",
-    title: "Explore products",
-    description: "Find the right material for every stage of your build.",
-    links: [
-      ["Waterproofing","/range/waterproofing"],["Exterior Wall & Roof Coatings","/range/coatings"],["Tiling & Grouting","/range/tiling"],["Roof waterproofing", "/products?application=Roof%20Waterproofing"],
-      ["Tile adhesives", "/products?category=Cementitious%20Tile%20Adhesives"],
-      ["Cementitious grouts", "/products?category=Cementitious%20Grouts"],
-      ["Epoxy grouts", "/products?category=Epoxy%20Tile%20Grouts"],
-      ["Repair & bonding", "/products?application=Concrete%20and%20Mortar"],
-      ["Sealants", "/products?category=Professional%20Sealants"],
-      ["Protective coatings", "/products?category=Protective%20Coatings"],
-      ["Sheet membranes", "/products?category=Sheet%20Membranes"],
-    ],
-    more: [
-      ["View all products", "/products"],
-      ["Compare products", "/compare"],
+    groups: [
+      [
+        "Product ranges",
+        [
+          ["Waterproofing", "/range/waterproofing"],
+          ["Exterior Wall & Roof Coatings", "/range/coatings"],
+          ["Tiling & Grouting", "/range/tiling"],
+          ["View all products", "/products"],
+        ],
+      ],
     ],
   },
   {
-    id: "applications",
+    id: "solutions",
     label: "Solutions",
-    title: "Start with your space",
-    description:
-      "Explore solutions for the surface and conditions you are working with.",
-    links: solutions.map((item) => [item.name, "/solutions/" + item.id]),
-    more: [["View all solutions", "/solutions"]],
-  },
-  {
-    id: "tools",
-    label: "Tools",
-    title: "Plan with confidence",
-    description:
-      "Visualise your finish, estimate quantities and find technical guidance.",
-    links: [
-      ["Walltect colour visualiser","/walltect"],["Waterproofing calculator","/calculator/waterproofing"],["Tile adhesive calculator","/calculator/tile-adhesive"],["Grout calculator","/calculator/grout"],["Tile & grout studio", "/visualizer"],
-      ["Project calculator", "/calculator"],
-      ["Technical data sheets", "/resources?kind=tds"],
-      ["Guides & advice", "/blogs"],
-      ["Product comparison", "/compare"],
-      ["Product advisor", "/advisor"],
+    groups: [
+      [
+        "By surface",
+        [
+          ["Basement", "/surface/basement"],
+          ["Podium", "/surface/podium"],
+          ["Terrace & Roof", "/surface/terrace"],
+          ["Bathroom", "/surface/bathroom"],
+          ["Exterior Walls", "/surface/exterior"],
+          ["Tiling & Grouting", "/surface/tiling"],
+        ],
+      ],
+      [
+        "Application guides",
+        [
+          ...solutions.map((item) => [item.name, "/solutions/" + item.id]),
+          ["View all solutions", "/solutions"],
+        ],
+      ],
     ],
   },
   {
-    id:"resources",label:"Resources",title:"Technical library",links:[["Technical data sheets","/resources?kind=tds"],["Product brochures","/resources?kind=brochure"],["Product videos","/resources?kind=video"],["Blogs","/blogs"]]},
-{id:"partners",label:"Partner with us",title:"Work with TruBuild",links:[["Become a Dealer","/dealer"],["Register as Applicator","/applicator"],["B2B Customers","/b2b"]]},
-{id: "about",
-    label: "About Us",
-    title: "Built for life",
-    description:
-      "Discover TruBuild and the construction solutions behind your next project.",
-    links: [
-      ["Our story", "/about"],
-      ["Explore TruBuild", "/"],
-      ["Our product range", "/products"],
+    id: "resources",
+    label: "Resources",
+    groups: [
+      [
+        "Tools",
+        [
+          ["Waterproofing Calculator", "/calculator/waterproofing"],
+          ["Tile Adhesive Calculator", "/calculator/tile-adhesive"],
+          ["Grout Calculator", "/calculator/grout"],
+          ["Tile & Grout Visualiser", "/visualizer"],
+          ["Walltect Colour Visualiser", "/walltect"],
+          ["Compare Products", "/compare"],
+          ["Project Calculator", "/calculator/project"],
+          ["All Calculators", "/calculator"],
+        ],
+      ],
+      [
+        "Knowledge Centre",
+        [
+          ["Technical Data Sheets", "/resources?kind=tds"],
+          ["Product Brochures", "/resources?kind=brochure"],
+          ["Product Videos", "/resources?kind=video"],
+          ["Blogs & Guides", "/blogs"],
+          ["FAQs", "/resources?kind=faq"],
+          ["All Resources", "/resources"],
+        ],
+      ],
     ],
   },
   {
-    id: "contact",
-    label: "Contact Us",
-    title: "Let’s talk about your project",
-    description:
-      "Get help with product selection, application guidance or an enquiry.",
-    links: [
-      ["Start an enquiry", "/contact"],
-      ["Product guidance", "/advisor"],
+    id: "partners",
+    label: "Partner With Us",
+    groups: [
+      [
+        "Work with TruBuild",
+        [
+          ["Become a Dealer", "/dealer"],
+          ["Become an Applicator", "/applicator"],
+          ["B2B & Project Sales", "/b2b"],
+        ],
+      ],
     ],
   },
 ];
 function MenuSectionLinks({ section, close }) {
   return (
-    <>
-      <p className="eyebrow">{section.title}</p>
-      <p className="menu-panel-description">{section.description}</p>
-      <div className="menu-category-links">
-        {section.links.map(([label, to]) => (
-          <Link key={label} to={to} onClick={close}>
-            {label}
-          </Link>
-        ))}
-      </div>
-      {section.more && (
-        <div className="menu-panel-more">
-          {section.more.map(([label, to]) => (
-            <Link key={label} to={to} onClick={close}>
+    <div className="nav-groups">
+      {section.groups.map(([title, links]) => (
+        <div key={title}>
+          <p>{title}</p>
+          {links.map(([label, to]) => (
+            <Link key={to} to={to} onClick={close}>
               {label}
             </Link>
           ))}
         </div>
-      )}
-    </>
+      ))}
+    </div>
+  );
+}
+
+function PrimaryNavigation() {
+  const [active, setActive] = useState(null);
+  const nav = useRef(null);
+  const location = useLocation();
+  const close = () => setActive(null);
+  useEffect(close, [location]);
+  useEffect(() => {
+    if (!active) return;
+    const outside = (e) => {
+      if (!nav.current?.contains(e.target)) close();
+    };
+    const escape = (e) => {
+      if (e.key === "Escape") {
+        nav.current?.querySelector('[aria-expanded="true"]')?.focus();
+        close();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", close);
+    };
+  }, [active]);
+  return (
+    <nav ref={nav} aria-label="Primary" className="primary-nav">
+      {menuSections.map((section) => {
+        const expanded = active === section.id;
+        return (
+          <div className="nav-item" key={section.id}>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={"primary-" + section.id}
+              onClick={() => setActive(expanded ? null : section.id)}
+            >
+              {section.label}
+            </button>
+            <div
+              className="nav-dropdown"
+              id={"primary-" + section.id}
+              hidden={!expanded}
+            >
+              <MenuSectionLinks section={section} close={close} />
+            </div>
+          </div>
+        );
+      })}
+    </nav>
   );
 }
 export function Header() {
@@ -141,7 +203,7 @@ export function Header() {
         : [],
     [menuOpen, q],
   );
-  const [activeSection, setActiveSection] = useState("products");
+  const [activeSection, setActiveSection] = useState(null);
   useEffect(() => {
     let frame;
     const update = () => {
@@ -152,7 +214,6 @@ export function Header() {
         "--header-progress",
         `${distance > 0 ? Math.min(100, (window.scrollY / distance) * 100) : 0}%`,
       );
-
     };
     const scroll = () => {
       cancelAnimationFrame(frame);
@@ -171,9 +232,17 @@ export function Header() {
     dialog.current?.close();
     document.body.style.overflow = "";
   }, [location.pathname, location.search]);
-  function open() {
+  function open(searchOnly = false) {
+    setActiveSection(
+      !searchOnly && window.matchMedia("(min-width: 1024px)").matches
+        ? "products"
+        : null,
+    );
+    setQ("");
     setMenuOpen(true);
     dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+    if (searchOnly) dialog.current.querySelector("#menu-search").focus();
     document.body.style.overflow = "hidden";
   }
   function close() {
@@ -196,14 +265,22 @@ export function Header() {
         <Link to="/" className="logo" aria-label="TruBuild home">
           <img src="/images/wordmark-clean.webp" alt="TruBuild" />
         </Link>
-        <nav className="client-nav">{[["About Us","/about"],["Solutions","/solutions"],["Tools","/calculator"],["Resources","/resources"],["Contact Us","/contact"],["Become a Dealer","/dealer"],["Register as Applicator","/applicator"]].map(([label,to])=><Link key={label} to={to}>{label}</Link>)}</nav>
+        <PrimaryNavigation />
         <div className="header-actions">
           <Link to="/advisor" className="header-cta">
-            Find a product
+            Find My Product
           </Link>
           <button
+            className="nav-search"
+            aria-label="Search site"
+            aria-haspopup="dialog"
+            onClick={() => open(true)}
+          >
+            <Search size={20} />
+          </button>
+          <button
             className="menu-trigger header-menu"
-            onClick={open}
+            onClick={() => open()}
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
@@ -325,22 +402,25 @@ export function Header() {
           <div className="menu-advisor-area">
             <Link to="/advisor" onClick={close} className="menu-advisor">
               <span>
-                <strong>Find your product</strong>
-                <small>A little guidance. The right choice.</small>
+                <strong>Find My Product</strong>
               </span>
             </Link>
           </div>
         </div>
         <div className="menu-bottom">
+          <Link to="/about" onClick={close}>
+            About TruBuild
+          </Link>
+          <Link to="/contact" onClick={close}>
+            Contact Us
+          </Link>
+          <Link to="/contact?type=Technical+assistance" onClick={close}>
+            Technical Support
+          </Link>
           <a href="mailto:customercare@astraladhesives.com">
             customercare@astraladhesives.com
           </a>
-          <a href="tel:18003099393">
-            1800 309 9393
-          </a>
-          <Link to="/contact" onClick={close}>
-            Start an enquiry
-          </Link>
+          <a href="tel:18003099393">1800 309 9393</a>
         </div>
       </dialog>
     </>
@@ -397,12 +477,15 @@ export function Footer() {
           <Link to="/products">Product catalogue</Link>
           <Link to="/advisor">Product advisor</Link>
           <Link to="/visualizer">Tile & grout studio</Link>
-          <Link to="/calculator">Project calculator</Link>
+          <Link to="/calculator/project">Project calculator</Link>
           <Link to="/blogs">Guides & advice</Link>
         </div>
         <div>
           <h3>TruBuild</h3>
           <Link to="/about">About us</Link>
+          <Link to="/dealer">Become a Dealer</Link>
+          <Link to="/applicator">Become an Applicator</Link>
+          <Link to="/b2b">B2B & Project Sales</Link>
           <Link to="/resources">Technical resources</Link>
           <Link to="/contact">Contact & enquiries</Link>
         </div>

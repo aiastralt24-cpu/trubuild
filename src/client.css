@@ -1,4 +1,3 @@
-.client-nav,
 .range-tabs,
 .surface-links article > a h3,
 .surface-links article > div a,
@@ -8,13 +7,6 @@
   align-items: center;
   gap: 12px;
 }
-.client-nav {
-  gap: 1.35vw;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.client-nav a:hover,
 .discover p a,
 .preset a {
   text-decoration: underline;
@@ -269,11 +261,6 @@
 .product-card .product-media img {
   mix-blend-mode: normal;
 }
-@media (max-width: 1199px) {
-  .client-nav {
-    display: none;
-  }
-}
 @media (max-width: 850px) {
   .surface-links,
   .partner-intro,
@@ -307,9 +294,6 @@
   .product-hero .product-hero-description {
     font-size: 16px;
   }
-}
-.header.compact .client-nav {
-  display: none;
 }
 .wall-view > a svg,
 .wall-view .button svg {
@@ -355,12 +339,6 @@
   padding: 14px;
   display: inline-flex;
   gap: 8px;
-}
-@media (min-width: 1200px) and (max-width: 1350px) {
-  .client-nav {
-    font-size: 12px;
-    gap: 10px;
-  }
 }
 
 /* Text navigation and disclosure controls */

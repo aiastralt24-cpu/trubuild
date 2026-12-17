@@ -1,4 +1,5 @@
 import React from "react";
+import { solutionContent } from "./solutionContent.mjs";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search, FileText, BookOpen, Video, X } from "lucide-react";
 import { products, resources, enquiryUrl } from "./data";
@@ -37,7 +38,17 @@ const types = {
   brochure: "Brochures",
   video: "Videos",
   guide: "Guides",
+  faq: "FAQs",
 };
+const questions = Object.entries(solutionContent).flatMap(([id, guide]) =>
+  guide.faqs.map(([title, answer], index) => ({
+    title,
+    answer,
+    kind: "faq",
+    url: "/solutions/" + id,
+    key: id + index,
+  })),
+);
 const items = [
   ...resources
     .slice()
@@ -130,7 +141,13 @@ export function Resources() {
     kind = Object.hasOwn(types, params.get("kind"))
       ? params.get("kind")
       : "all";
-  const filtered = items.filter((r) => {
+  const library =
+    kind === "faq"
+      ? questions
+      : kind === "all" && q.trim()
+        ? [...items, ...questions]
+        : items;
+  const filtered = library.filter((r) => {
     if (kind !== "all" && kind !== r.kind) return false;
     const product = products.find(
       (p) => p.id === (r.productId || r.relatedProductId),
@@ -139,6 +156,7 @@ export function Resources() {
       [
         r.title,
         r.sourceTitle,
+        r.answer,
         product?.name,
         r.kind,
         types[r.kind],
@@ -233,9 +251,19 @@ export function Resources() {
                 " results"
               : "No matching resources"}
           </p>
-          {filtered.slice((page - 1) * limit, page * limit).map((r) => (
-            <Resource key={r.url} item={r} />
-          ))}
+          {filtered.slice((page - 1) * limit, page * limit).map((r) =>
+            r.kind === "faq" ? (
+              <details className="library-faq" key={r.key}>
+                <summary>{r.title}</summary>
+                <p>{r.answer}</p>
+                <Link className="tb-link" to={r.url}>
+                  Read the full guide
+                </Link>
+              </details>
+            ) : (
+              <Resource key={r.url} item={r} />
+            ),
+          )}
           {!filtered.length && (
             <button className="tb-link" onClick={() => change("all", "")}>
               Clear search and filters
