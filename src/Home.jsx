@@ -13,16 +13,25 @@ const scenes = [
   {
     id: "exterior",
     label: "Exterior Waterproofing",
+    headline: ["Advanced", "waterproofing", "for walls."],
+    description:
+      "Protect exterior walls from rain and seepage with TruBuild by Astral, specialists in waterproofing and tiling.",
     image: "/images/hero-exterior-home-v3.webp",
   },
   {
     id: "roof",
     label: "Roof Waterproofing",
+    headline: ["Protect", "your roof", "from leaks."],
+    description:
+      "Explore TruBuild waterproofing solutions for exposed terraces, roof cracks and joints where rainwater can seep in.",
     image: "/images/hero-roof-coating.webp",
   },
   {
     id: "tiling",
     label: "Interior Flooring",
+    headline: ["A firm bond", "beneath", "every tile."],
+    description:
+      "Choose TruBuild tile adhesives for your floor and find a grout colour that complements your tiles.",
     image: "/images/hero-interior-floor.webp",
   },
 ];
@@ -126,15 +135,14 @@ export default function Home() {
             aria-atomic="true"
           >
             <h1>
-              Advanced
+              {active.headline[0]}
               <br />
-              waterproofing
+              {active.headline[1]}
               <br />
-              <span>&amp; tiling solutions.</span>
+              <span>{active.headline[2]}</span>
             </h1>
             <p className="product-hero-description">
-              TruBuild by Astral. Construction chemicals to protect your home,
-              from the foundation to the roof.
+              {active.description}
             </p>
             <div className="product-hero-actions">
               <Link className="product-hero-cta" to="/advisor">
