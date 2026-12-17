@@ -2,6 +2,7 @@ import { QuickView } from "./QuickView";
 import { searchIndex } from "./searchData";
 import { search } from "./searchEngine.mjs";
 import "./navigation.css";
+import "./footer.css";
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -426,98 +427,140 @@ export function Header() {
     </>
   );
 }
+const footerGroups = menuSections.map(({ id, label, groups }) => {
+  const links = groups.flatMap(([, items]) => items);
+  const selected = {
+    solutions: [...groups[0][1].map(([, to]) => to), "/solutions"],
+    resources: [
+      "/calculator",
+      "/visualizer",
+      "/walltect",
+      "/compare",
+      "/resources?kind=tds",
+      "/resources?kind=brochure",
+      "/resources?kind=video",
+      "/blogs",
+    ],
+  }[id];
+  return {
+    id,
+    label,
+    links: selected
+      ? selected
+          .map((to) => links.find(([, path]) => path === to))
+          .filter(Boolean)
+      : links,
+  };
+});
+
 export function Footer() {
+  const [expanded, setExpanded] = useState(null);
+  const location = useLocation();
+  useEffect(() => setExpanded(null), [location]);
+  useEffect(() => {
+    if (!expanded) return;
+    const trigger = document.getElementById("foot-trigger-" + expanded);
+    if (
+      trigger?.getClientRects().length &&
+      trigger.getBoundingClientRect().top < 80
+    ) {
+      trigger.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [expanded]);
   return (
-    <footer>
-      <div className="footer-top">
-        <h2>
-          Let’s build something
-          <br />
-          that <em>lasts.</em>
-        </h2>
-        <Button to="/contact" variant="light">
-          Talk to our team
-        </Button>
-      </div>
-      <div className="footer-grid">
-        <div>
-          <div className="logo">
+    <footer className="site-footer">
+      <div className="foot-inner">
+        <h2>Need help choosing the right product?</h2>
+        <div className="foot-actions">
+          <Link to="/advisor">Find My Product</Link>
+          <Link to="/contact">Contact Us</Link>
+        </div>
+        <nav aria-label="Footer" className="foot-nav">
+          {footerGroups.map(({ id, label, links }) => (
+            <section key={id}>
+              <h3>
+                <span>{label}</span>
+                <button
+                  id={"foot-trigger-" + id}
+                  type="button"
+                  aria-expanded={expanded === id}
+                  aria-controls={"foot-" + id}
+                  onClick={() => setExpanded(expanded === id ? null : id)}
+                >
+                  {label}
+                  {expanded === id ? <Minus size={18} /> : <Plus size={18} />}
+                </button>
+              </h3>
+              <div id={"foot-" + id} data-open={expanded === id}>
+                {links.map(([name, to]) => (
+                  <Link key={to} to={to} onClick={() => setExpanded(null)}>
+                    {name}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+        </nav>
+        <div className="foot-brand">
+          <Link to="/" aria-label="TruBuild home">
             <img src="/images/wordmark-clean.webp" alt="TruBuild" />
-          </div>
-          <p>
-            Advanced waterproofing.
-            <br />
-            Tiling & grouting. Built to perform.
-          </p>
-          <nav className="footer-social" aria-label="Follow TruBuild">
-            {[
-              ["Facebook", "https://www.facebook.com/astraltrubuild", Facebook],
-              [
-                "Instagram",
-                "https://www.instagram.com/astral_trubuild/",
-                Instagram,
-              ],
-              ["YouTube", "https://www.youtube.com/@AstralTrubuild", Youtube],
-            ].map(([name, href, Icon]) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`TruBuild on ${name}`}
-              >
-                <Icon size={20} />
-              </a>
-            ))}
-          </nav>
+          </Link>
+          <p>Advanced waterproofing &amp; tiling solutions by Astral.</p>
         </div>
-        <div>
-          <h3>Explore</h3>
-          <Link to="/solutions">Our solutions</Link>
-          <Link to="/products">Product catalogue</Link>
-          <Link to="/advisor">Product advisor</Link>
-          <Link to="/visualizer">Tile & grout studio</Link>
-          <Link to="/calculator/project">Project calculator</Link>
-          <Link to="/blogs">Guides & advice</Link>
-        </div>
-        <div>
-          <h3>TruBuild</h3>
-          <Link to="/about">About us</Link>
-          <Link to="/dealer">Become a Dealer</Link>
-          <Link to="/applicator">Become an Applicator</Link>
-          <Link to="/b2b">B2B & Project Sales</Link>
-          <Link to="/resources">Technical resources</Link>
-          <Link to="/contact">Contact & enquiries</Link>
-        </div>
-        <div>
-          <h3>Here to help</h3>
+        <div className="foot-contact">
           <a href="tel:18003099393">1800 309 9393</a>
           <a href="mailto:customercare@astraladhesives.com">
             customercare@astraladhesives.com
           </a>
-          <p>
-            ‘Astral House’, 207/1, Behind Rajpath Club,
-            <br />
-            Off S.G. Highway, Ahmedabad 380059.
-          </p>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© 2026 Astral TruBuild. A brand of Astral Limited.</span>
-        <span>
-          <a
-            href="https://www.trubuild.in/privacy-policy/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Privacy policy
-          </a>
-          <Link to="/sources">Content & image credits</Link>
-        </span>
+        <nav className="footer-social" aria-label="Follow TruBuild">
+          {[
+            ["Facebook", "https://www.facebook.com/astraltrubuild", Facebook],
+            [
+              "Instagram",
+              "https://www.instagram.com/astral_trubuild/",
+              Instagram,
+            ],
+            ["YouTube", "https://www.youtube.com/@AstralTrubuild", Youtube],
+          ].map(([name, href, Icon]) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`TruBuild on ${name}`}
+            >
+              <Icon size={20} />
+            </a>
+          ))}
+        </nav>
+        <div className="foot-legal">
+          <span>© {new Date().getFullYear()} Astral Limited</span>
+          <nav aria-label="Company and legal">
+            <Link to="/about">About Us</Link>
+            <Link to="/contact">Contact Us</Link>
+            <a
+              href="https://www.trubuild.in/privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="https://www.trubuild.in/terms-conditions/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Terms of Use
+            </a>
+            <Link to="/sources">Content &amp; Image Credits</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
 }
+
 export function Breadcrumb({ items = [] }) {
   return (
     <nav className="breadcrumbs" aria-label="Breadcrumb">
