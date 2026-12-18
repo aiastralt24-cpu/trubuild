@@ -1,0 +1,74 @@
+/* Shared corner sizes for contained surfaces. Full-bleed imagery, circular
+   controls, pack artwork and the visualizer's tile geometry keep their shapes. */
+:root {
+  --radius-panel: clamp(18px, 1.6vw, 24px);
+  --radius-card: clamp(14px, 1.2vw, 18px);
+  --radius-control: 12px;
+  --radius-small: 8px;
+}
+
+/* Keep edge-to-edge photos and animated overlays inside their cards. */
+#root :is(
+  .home-more a, .home-pack, .about-banners section, .pj-cards a,
+  .home-visualizer-image, .guide-card, .catalogue-item, .calc-options > a,
+  .product-media, .application-tile, .solution-card, .guide-card-image,
+  .tv-room-photo
+) {
+  overflow: clip;
+}
+
+#root :is(
+  .home-visualizer, .tour-panel, .about-history img, .about-banners section,
+  .pj-result, .tb-paper, .pack-stage, .calc-layout form, .calc-layout aside,
+  .full-menu, .quick-product, .tds-modal, .partner-intro img, .pp-panel,
+  .pp-summary, .tv-controls, .tv-preview
+) {
+  border-radius: var(--radius-panel);
+}
+
+#root :is(
+  .home-more a, .home-pack, .home-visualizer-image, .tour-photo > img,
+  .pj-result > img, .pj-cards a, .solution-card, .surface-links article,
+  .application-tile, .choice, .catalogue-item, .product-media, .calc-options > a,
+  .pc-rail, .nav-dropdown, .menu-advisor, .menu-search-suggestions,
+  .guide-card, .guide-answer, .guide-checklist, .guide-products > a,
+  .guide-side-pack, .featured-reads a, .spec-chart, .tb-roles button,
+  .tb-trade-guide img, .ss-answer, .cp-starters button, .tv-room-photo,
+  .tv-product, .pp-metrics > div, .pp-quote-card, .compare-bar
+) {
+  border-radius: var(--radius-card);
+}
+
+#root :is(
+  .button, .header-cta, .menu-shortcuts a, .foot-actions a, .home-visualizer-cta,
+  .product-hero-cta, .product-hero-solution, .tour-controls button,
+  .about-banners a, .pj-support a, .calc-submit, .tds-action, .tds-submit,
+  .document-link, .tb-action, .guide-enquiry, .catalogue-view-product,
+  .quick-trigger, .compare-toggle, .pack-sizes button, .pack-colours a,
+  .range-tabs a, .calc-basis, .active-filter button, .catalogue-categories button, .ss-submit,
+  .search-box, .ss-form > div, .guides-search, .catalogue-searchbar, .tb-search,
+  .tb-select, .tv-enquire, .tv-room-search, .pp button:not(.pp-steps button),
+  input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),
+  select, textarea
+) {
+  border-radius: var(--radius-control);
+}
+
+#root :is(
+  .tour-house small, .tour-photo a span, .home-visualizer-label, .pj-list img,
+  .pack-thumbnails button, .pack-enlarge > span, .catalogue-view-switch, .catalogue-view-switch button, .catalogue-item-image img, .tb-row strong, .calc-card-number,
+  .calc-pack-image, .tb-row img, .tb-file, .tb-paging button,
+  .tv-rooms > button > div, .tv-layout button, .tv-categories button
+) {
+  border-radius: var(--radius-small);
+}
+
+@media (min-width: 701px) {
+  #root .product-enquiry-dock {
+    border-radius: var(--radius-card);
+  }
+}
+
+.calc-options .calc-card-icon {
+  border-top-left-radius: var(--radius-card);
+}
