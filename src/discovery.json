@@ -732,7 +732,6 @@
         "trubuild-aquapoxy",
         "trubuild-sealmaster-flexi",
         "trufix-110",
-        "trufix-220-grey",
         "trufix-220-plus-grey",
         "trufix-220-plus-white",
         "trufix-330-grey",
@@ -753,7 +752,6 @@
             "trubuild-waterproofing-membrane-tru-pu",
             "trubuild-sealmaster-flexi",
             "trufix-110",
-            "trufix-220-grey",
             "trufix-220-plus-grey",
             "trufix-220-plus-white",
             "trufix-330-grey",
@@ -770,7 +768,6 @@
             "trubuild-aquapoxy",
             "trubuild-sealmaster-flexi",
             "trufix-110",
-            "trufix-220-grey",
             "trufix-220-plus-grey",
             "trufix-330-grey",
             "trubuild-stylo-duo"
@@ -808,7 +805,6 @@
           ],
           "Tile Debonding": [
             "trufix-110",
-            "trufix-220-grey",
             "trufix-220-plus-grey",
             "trufix-220-plus-white",
             "trufix-330-grey"
@@ -1628,7 +1624,6 @@
             "trubuild-marbo-fill"
           ],
           "Floors/ Walls - Wet": [
-            "trufix-220-grey",
             "trufix-220-plus-grey",
             "trufix-220-plus-white",
             "trufix-330-grey",
@@ -1838,7 +1833,6 @@
             "trufix-110"
           ],
           "Type 2": [
-            "trufix-220-grey",
             "trufix-220-plus-grey",
             "trufix-220-plus-white"
           ],

@@ -17,7 +17,7 @@ const areas = [
   {
     id: "tanks",
     point: [28, 8],
-    title: "Water tanks",
+    title: "Concrete water tanks",
     product: "trubuild-aqualock-flexi",
     text: "Our coatings line concrete tanks and reservoirs. Check suitability for the intended water use.",
   },
@@ -78,7 +78,7 @@ export function HouseMap({ selected, select }) {
         loading="lazy"
         width="1536"
         height="1024"
-        alt="Cutaway of a two-storey home with a roof terrace and basement"
+        alt="Cutaway of a two-storey home with a concrete rooftop water tank, terrace and basement"
       />
       {areas.map(({ id, title, point: [x, y] }, i) => {
         const place = housePlaces[id];

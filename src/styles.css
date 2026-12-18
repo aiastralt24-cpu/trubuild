@@ -4160,11 +4160,11 @@ td {
 .catalogue-v3 .is-list .catalogue-item-actions .catalogue-view-product { margin:0; }
 @media(max-width:700px) {
  .catalogue-v3 .catalogue-item-actions { gap:3px; }
- .catalogue-v3 .catalogue-item-actions .action-word,.catalogue-v3 .catalogue-item-actions .compare-action-label { display:none; }
+ .catalogue-v3 .catalogue-item-actions .action-word { display:none; }
  .catalogue-v3 .catalogue-item-actions button { min-width:44px; justify-content:center; }
  .catalogue-v3 .catalogue-item-actions a { font-size:11px; }
  .catalogue-v3 .is-list .catalogue-item { grid-template-columns:85px minmax(0,1fr); }
- .catalogue-v3 .is-list .catalogue-item-actions .compare-action-label,.catalogue-v3 .is-list .catalogue-item-actions .action-word { display:inline; }
+ .catalogue-v3 .is-list .catalogue-item-actions .action-word { display:inline; }
 }
 
 /* Feedback: consistent card summaries and an accessible national office directory. */

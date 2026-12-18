@@ -57,3 +57,19 @@
 .catalogue-refined.catalogue-v3 .is-list .catalogue-item-actions{margin:0 12px;padding:5px 0}
 }
 @media(prefers-reduced-motion:reduce){.catalogue-refined .catalogue-categories button,.catalogue-refined .category-family-toggle svg,.catalogue-refined.catalogue-v3 .catalogue-item-image img{transition:none}.catalogue-refined .catalogue-item:hover .catalogue-item-image img{transform:none}}
+
+/* Keep both actions readable even when two cards share a phone screen. */
+.catalogue-refined.catalogue-v3 .catalogue-item-actions {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (max-width: 480px) {
+  .catalogue-refined.catalogue-v3 .catalogue-item-actions {
+    justify-content: flex-start;
+  }
+  .catalogue-refined.catalogue-v3 .catalogue-item-actions button {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding-inline: 0;
+  }
+}

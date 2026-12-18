@@ -22,7 +22,7 @@ function adhesive(id, surface, external, wet, vibration) {
   return column(
     id,
     [
-      id === "trufix-220-grey" ? "Type 1 (sheet) / Type 2T (pack)" : type,
+      id === "trufix-220-grey" ? "Awaiting confirmation" : type,
       surface,
       fit("Interior"),
       external,
@@ -159,7 +159,7 @@ export const productGroups = [
       adhesive("trufix-110", "Floor & wall (TDS)", false, false, null),
       adhesive(
         "trufix-220-grey",
-        "Floor & small wall tiles",
+        "Dry interior floors & small wall tiles",
         false,
         false,
         limited,
@@ -245,7 +245,7 @@ export const productGroups = [
   },
   {
     labels: [...coat, "Surface temperature reduction", cost],
-    note: "*Warranty periods are printed on packs. Confirm eligibility and terms. Rooftect Prime figures are from the catalogue pending a replacement sheet. Advanced figures follow the technical sheet. Temperature reduction depends on site conditions.",
+    note: "*Warranty periods are printed on packs. Confirm eligibility and terms. Rooftect Prime figures are from the catalogue pending a replacement sheet. Rooftect Advanced performance values are awaiting technical confirmation. Temperature reduction depends on site conditions.",
     columns: [
       column("trubuild-rooftect-prime", [
         "Fibre-reinforced acrylic roof coating",
@@ -258,10 +258,10 @@ export const productGroups = [
       column("trubuild-rooftect-advanced", [
         "PU-acrylate roof coating",
         "12 years*",
-        "Up to 380%",
-        "3.5 ± 0.35 mm",
-        "450–460 µm",
-        "Up to 10°C",
+        "Awaiting confirmation",
+        "Awaiting confirmation",
+        "Awaiting confirmation",
+        "Awaiting confirmation",
       ]),
       column("trubuild-rooftect-silicoshield", ["Silicone roof coating"], 54),
     ],

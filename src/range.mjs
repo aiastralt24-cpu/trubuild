@@ -45,6 +45,10 @@ export const additions = families
 export function matchSurface(surface, params) {
   const { ids, groups } = surfaces[surface];
   return ids.filter((id) => {
+    // A wet constraint takes precedence even when a dry option is also checked.
+    if (surface === "tiling" && id === "trufix-220-grey" &&
+        params.getAll("Area of Application").includes("Floors/ Walls - Wet"))
+      return false;
     const f = familyOf(id);
     if (params.get("range") === "coatings" && f.segment !== "coatings")
       return false;

@@ -4,7 +4,7 @@ import { search } from "./searchEngine.mjs";
 import "./navigation.css";
 import "./footer.css";
 import React, { useEffect, useRef, useState, useMemo } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
   Plus,
@@ -180,6 +180,9 @@ function PrimaryNavigation() {
   }, [active]);
   return (
     <nav ref={nav} aria-label="Primary" className="primary-nav">
+      <div className="nav-item" onPointerEnter={close} onFocus={close}>
+        <NavLink to="/about">About Us</NavLink>
+      </div>
       {menuSections.map((section) => {
         const expanded = active === section.id;
         return (
@@ -399,6 +402,9 @@ export function Header() {
         </div>
         <div className="menu-body">
           <nav className="menu-primary" aria-label="Main navigation">
+            <NavLink className="menu-section-trigger" to="/about" onClick={close}>
+              About Us
+            </NavLink>
             {menuSections.map((section) => (
               <div className="menu-section" key={section.id}>
                 <button
@@ -440,9 +446,6 @@ export function Header() {
           </div>
         </div>
         <div className="menu-bottom">
-          <Link to="/about" onClick={close}>
-            About TruBuild
-          </Link>
           <Link to="/contact" onClick={close}>
             Contact Us
           </Link>

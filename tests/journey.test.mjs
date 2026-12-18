@@ -145,3 +145,18 @@ test("Kitchen and balcony products stay specific to the selected use", () => {
     ["trubuild-sealmaster-flexi"],
   );
 });
+
+test("TruFix 220 Grey stays out of wet and unconfirmed classification results", () => {
+  const id = "trufix-220-grey";
+  const wet = "Floors/ Walls - Wet";
+  const dry = "Floors/ Walls - Dry";
+  assert.ok(recommendation("tiling", "New", null, dry).ids.includes(id));
+  assert.ok(!recommendation("tiling", "New", null, wet).ids.includes(id));
+  assert.ok(!recommendation("bathroom", "Repair", null, "Tile Debonding").ids.includes(id));
+  const params = new URLSearchParams({ "Area of Application": wet });
+  params.append("Area of Application", dry);
+  assert.ok(!matchSurface("tiling", params).includes(id));
+  const type = new URLSearchParams({ "Indian Standard - IS 15477:2019": "Type 2" });
+  assert.ok(!matchSurface("tiling", type).includes(id));
+  assert.ok(matchSurface("tiling", type).includes("trufix-220-plus-grey"));
+});

@@ -1984,8 +1984,7 @@
       "Doesn't require any additional protection",
       "Excellent adhesion to the substrate",
       "Water based hence eco friendly",
-      "Excellent elongation & good crack bridging capacity",
-      "Reduces surface temperature by 10°C"
+      "Excellent elongation & good crack bridging capacity"
     ],
     "packaging": "1 L, 4 L, 10 L, 20 L",
     "fields": [
@@ -2011,7 +2010,7 @@
       [
         "Elongation (%)",
         "ASTM D 412:2016",
-        "≥220"
+        "Awaiting confirmation"
       ],
       [
         "Tensile Strength (mPa)",
@@ -2021,7 +2020,7 @@
       [
         "Crack Bridging (mm)",
         "EN 1062-7:2004",
-        "Upto 2"
+        "Awaiting confirmation"
       ],
       [
         "Pull of Adhesion (mPa)",
@@ -2041,7 +2040,12 @@
       [
         "DFT, microns",
         "",
-        "450 – 500"
+        "Awaiting confirmation"
+      ],
+      [
+        "Surface temperature reduction (°C)",
+        "",
+        "Awaiting confirmation"
       ],
       [
         "SRI",

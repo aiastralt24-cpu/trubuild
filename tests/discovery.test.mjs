@@ -35,7 +35,7 @@ test("Client range and comparison links resolve to unique product pages", () => 
       if (id && id !== "paint") assert.ok(ids.has(id));
   }
 });
-test("All 756 workbook selections resolve within the correct surface", () => {
+test("All active workbook selections resolve within the correct surface", () => {
   let count = 0;
   for (const [key, s] of Object.entries(surfaces)) {
     for (const id of s.ids) assert.ok(all.some((p) => p.id === id));
@@ -48,7 +48,8 @@ test("All 756 workbook selections resolve within the correct surface", () => {
         );
       }
   }
-  assert.equal(count, 756);
+  // TruFix 220 Grey is withheld from three bathroom mappings, wet tiling and Type 2.
+  assert.equal(count, 756 - 5);
 });
 test("The advisor combines alternatives within groups and narrows across groups", () => {
   const q = new URLSearchParams({ Problems: "Tile Joint Leakage" });

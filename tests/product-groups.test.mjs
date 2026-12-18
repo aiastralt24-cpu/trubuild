@@ -75,3 +75,15 @@ test("Both Walltect Pro components share a system column", () => {
   for (const id of ids)
     assert.deepEqual(selectedIds(comparisonGroup(id).columns.at(-1), id), ids);
 });
+
+test("Disputed properties stay pending in specifications and comparisons", () => {
+  const id = "trubuild-rooftect-advanced";
+  const { specs, benefits } = catalogue.find((p) => p.id === id);
+  const values = comparisonGroup(id).columns.find((c) => c.ids.includes(id)).values;
+  const held = specs.filter(([name]) => /^(Elongation|Crack Bridging|DFT|Surface temperature reduction)/.test(name));
+  assert.equal(held.length, 4);
+  assert.deepEqual(held.map(row => row[2]), Array(4).fill("Awaiting confirmation"));
+  assert.deepEqual(values.slice(2, 6), held.map(row => row[2]));
+  assert.ok(!benefits.some(text => text.includes("10°C")));
+  assert.equal(comparisonGroup("trufix-220-grey").columns[2].values[0], "Awaiting confirmation");
+});
