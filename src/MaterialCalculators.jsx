@@ -42,14 +42,6 @@ export default function MaterialCalculators() {
   const { kind } = useParams();
   return (
     <div className="material-calcs">
-      <header>
-        <Link to="/" aria-label="TruBuild home">
-          <img src="/images/wordmark-clean.webp" alt="TruBuild" />
-        </Link>
-        <span className="calc-header-caption">
-          PROJECT PLANNING / MATERIAL CALCULATORS
-        </span>
-      </header>
       <nav className="calc-breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li>

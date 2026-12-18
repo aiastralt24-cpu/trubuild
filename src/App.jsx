@@ -47,12 +47,12 @@ export default function App() {
     [notice, setNotice] = useState("");
   const loc = useLocation();
   const navigate = useNavigate();
-  const isExperience = loc.pathname.replace(/\/+$/, "") === "/experience";
-  const isStudio =
-    loc.pathname.replace(/\/+$/, "") === "/visualizer" ||
-    ["/calculator", "/workspace"].includes(loc.pathname.replace(/\/+$/, "")) ||
-    loc.pathname.startsWith("/quotation/") ||
-    loc.pathname.startsWith("/calculator/");
+  const path = loc.pathname.replace(/\/+$/, "");
+  const hasCustomHeader =
+    ["/experience", "/visualizer", "/workspace", "/calculator/project"].includes(path) ||
+    path.startsWith("/quotation/");
+  const hideFooterAndCompare =
+    hasCustomHeader || path === "/calculator" || path.startsWith("/calculator/");
   useEffect(() => {
     if (!loc.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     applyMetadata(loc.pathname);
@@ -82,7 +82,7 @@ export default function App() {
   const shared = { compare, toggle };
   return (
     <>
-      {!isExperience && !isStudio && <Header />}
+      {!hasCustomHeader && <Header />}
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -134,11 +134,10 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      {!isExperience && !isStudio && <Footer />}
+      {!hideFooterAndCompare && <Footer />}
       {compare.length > 0 &&
         loc.pathname !== "/compare" &&
-        !isExperience &&
-        !isStudio && (
+        !hideFooterAndCompare && (
           <div className="compare-bar">
             <div>
               <strong>{compare.length} / 3 products selected</strong>

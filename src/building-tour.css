@@ -1,0 +1,299 @@
+.tour-heading {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 0 26px;
+}
+.tour-heading p {
+  margin: 0;
+  border-left: 1px solid #c7cbc4;
+  padding-left: 24px;
+  font-size: 15px;
+}
+.tour-stage {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: center;
+  gap: 2vw;
+}
+.tour-house {
+  position: relative;
+}
+.tour-house > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.tour-house :is(button, a) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: #0e291f;
+}
+.tour-house :is(button, a) span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 2px 8px #171c144d;
+}
+.tour-house :is(button, a)[aria-pressed="true"] span {
+  background: var(--forest);
+  color: white;
+  outline: 3px solid var(--yellow);
+}
+.tour-house :is(button, a) small {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  white-space: nowrap;
+  background: var(--forest);
+  color: white;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.tour-house :is(button, a):is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.tour-house :is(button, a):focus-visible small {
+  display: block;
+}
+@media (hover: hover) {
+  .tour-house :is(button, a):hover small {
+    display: block;
+  }
+}
+.tour-panel {
+  background: var(--forest);
+  color: white;
+  padding: clamp(16px, 1.65vw, 24px);
+  min-width: 0;
+}
+.tour-photo {
+  position: relative;
+  height: clamp(155px, 15vw, 212px);
+}
+.tour-photo > img {
+  width: 84%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tour-photo a {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 8px 6px #06161060);
+}
+.tour-photo a img {
+  position: absolute;
+  right: -1%;
+  bottom: -6%;
+  width: 34%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.tour-photo a span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  max-width: 60%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  line-height: 1.2;
+}
+.tour-photo a svg {
+  flex: none;
+}
+.tour-caption h3 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  margin: 19px 0 8px;
+  line-height: 1.12;
+  color: white;
+}
+.tour-caption p {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.45;
+  min-height: 4.35em;
+  color: #e9f0ed;
+}
+.tour-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 44px;
+  color: var(--yellow);
+}
+.tour-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tour-controls button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff9c;
+  color: white;
+  background: none;
+  width: 54px;
+  height: 42px;
+}
+.tour-controls button:is(:hover, :focus-visible) {
+  background: var(--yellow);
+  color: var(--forest);
+  border-color: var(--yellow);
+}
+@media (max-width: 1050px) {
+  .tour-stage {
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .tour-caption p {
+    min-height: 5.8em;
+  }
+}
+@media (max-width: 800px) {
+  .tour-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 20px;
+  }
+  .tour-heading p {
+    border: 0;
+    padding: 0;
+  }
+  .tour-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .tour-house {
+    width: 100%;
+    max-width: 590px;
+    margin: auto;
+  }
+  .tour-photo {
+    height: clamp(120px, 34vw, 200px);
+  }
+  .tour-caption p {
+    min-height: 4.35em;
+  }
+}
+@media (max-width: 540px) {
+  .tour-house :is(button, a) span {
+    width: 23px;
+    height: 23px;
+  }
+  .tour-house :is(button, a) small {
+    white-space: normal;
+    width: 120px;
+  }
+  .tour-house :is(button, a):last-child small {
+    left: -16px;
+  }
+  .tour-caption p {
+    min-height: 5.8em;
+  }
+}
+@media (max-width: 365px) {
+  .tour-caption h3 {
+    font-size: 20px;
+  }
+  .tour-caption p {
+    font-size: 14px;
+  }
+  .tour-photo a span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-house :is(button, a) span,
+  .tour-caption a svg,
+  .tour-photo a img {
+    transition: transform 0.45s var(--ease);
+  }
+  .building-tour[data-motion-seen]
+    .tour-house
+    button[aria-pressed="true"]
+    span {
+    animation: tour-pulse 1.9s ease-out 2;
+  }
+  .tour-house :is(button, a):hover span,
+  .tour-photo a:hover img {
+    transform: scale(1.06);
+  }
+  .tour-caption a:hover svg {
+    transform: translateX(4px);
+  }
+  .tour-photo > img,
+  .tour-caption {
+    animation: tour-enter 0.42s var(--ease) both;
+  }
+  .tour-photo a {
+    animation: tour-enter 0.52s 0.07s var(--ease) both;
+  }
+  @keyframes tour-pulse {
+    from {
+      box-shadow: 0 0 0 2px #ffca05bb;
+    }
+    to {
+      box-shadow: 0 0 0 16px #ffca0500;
+    }
+  }
+  @keyframes tour-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+.building-tour {
+  --forest: #10372c;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--forest);
+  min-width: 0;
+}
+.building-tour .tour-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.building-tour .tour-heading h2:before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 1.1em;
+  height: 0.2em;
+  background: var(--yellow);
+}
+@media (max-width: 540px) {
+  .building-tour .tour-heading h2 {
+    font-size: clamp(21px, 6.2vw, 28px);
+    gap: 9px;
+  }
+}

@@ -1,3 +1,4 @@
+import { comparisonGroup } from "./productGroups.mjs";
 import {QuickView} from "./QuickView";
 import { buildIndex, search } from "./searchEngine.mjs";
 import {online} from "./enquiries.mjs";
@@ -461,7 +462,7 @@ function ProductDetailContent({ compare, toggle }) {
 <Link className="tb-link" to={enquiryUrl(p.name,"Please share available safety and warranty documents.")}>Request supporting documents</Link></section>
  </div>
         </section>
-        <Preset p={p}/>{related.length > 0 && !familyOf(p.id)?.compare && (
+        <Preset p={p}/>{related.length > 0 && !comparisonGroup(p.id) && (
           <section className="section">
             <div className="section-heading">
               <h2>Explore the range.</h2>

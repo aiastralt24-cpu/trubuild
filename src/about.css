@@ -1,0 +1,294 @@
+.about-trubuild {
+  --forest: #10372c;
+  --space: clamp(36px, 4vw, 60px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--forest);
+  background: #fcfbf8;
+}
+.about-trubuild .wrap {
+  max-width: 1380px;
+}
+.about-trubuild .story-hero {
+  padding-block: clamp(44px, 4.5vw, 76px);
+  overflow: hidden;
+}
+.about-trubuild .story-hero > img {
+  object-position: 50% 56%;
+}
+.about-trubuild .story-hero:after {
+  background: linear-gradient(90deg, #061e18fa, #061e18d9 24%, #061e1800 72%);
+}
+.about-trubuild .story-hero h1 {
+  font-size: clamp(44px, 4.5vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin-bottom: 16px;
+}
+.about-trubuild .story-hero p {
+  font-size: clamp(16px, 1.36vw, 19px);
+  max-width: 39ch;
+  line-height: 1.45;
+  color: white;
+}
+.about-trubuild .story-hero h1:before,
+.about-trubuild h2:before {
+  content: "";
+  display: block;
+  height: 7px;
+  width: 43px;
+  background: var(--yellow);
+  flex: none;
+  margin-bottom: 14px;
+}
+.about-trubuild .story-stats {
+  padding-block: clamp(22px, 2.3vw, 34px);
+  gap: 0;
+  border: 0;
+}
+.about-trubuild .story-stats a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+  padding-inline: 12%;
+  font-size: clamp(14px, 1.28vw, 18px);
+}
+.about-trubuild .story-stats a + a,
+.about-links a + a {
+  border-left: 1px solid #cdd2cd;
+}
+.about-trubuild .story-stats strong {
+  font-size: clamp(36px, 4.3vw, 62px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.about-trubuild h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.about-trubuild h2:before {
+  margin: 0;
+  width: 1.1em;
+  height: 0.2em;
+}
+.about-banners p,
+.about-history p {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.45;
+}
+.about-banners a,
+.about-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 44px;
+}
+.about-history {
+  padding-block: var(--space);
+}
+.about-history > div {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5%;
+  margin-top: 24px;
+}
+.about-history img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  object-position: 50% 74%;
+}
+.about-history ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-content: center;
+}
+.about-history li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 12px;
+  padding: 0 0 24px 26px;
+  border-left: 1px solid #ccd2cc;
+}
+.about-history li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.about-history li:before {
+  position: absolute;
+  content: "";
+  left: -7px;
+  top: 5px;
+  width: 13px;
+  height: 13px;
+  background: var(--yellow);
+}
+.about-history strong {
+  font-size: clamp(21px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.about-history p {
+  color: #36443f;
+}
+.about-banners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.about-banners section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  padding: clamp(22px, 2.6vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.about-banners img,
+.about-banners section:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.about-banners section:before {
+  content: "";
+  background: linear-gradient(95deg, #071b16f7, #071b16c9 52%, #071b161a);
+  z-index: -1;
+}
+.about-banners h2 {
+  font-size: clamp(25px, 2.45vw, 34px);
+  color: white;
+}
+.about-banners h2:before {
+  display: none;
+}
+.about-banners p {
+  max-width: 36ch;
+  margin: 12px 0 22px;
+}
+.about-banners a {
+  padding: 0 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  margin-top: auto;
+}
+.about-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 28px;
+}
+.about-links a {
+  justify-content: center;
+}
+@media (max-width: 1050px) {
+  .about-trubuild .story-stats a {
+    padding-inline: 7%;
+  }
+  .about-history li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-bottom: 18px;
+  }
+  .about-history img {
+    max-height: 400px;
+  }
+}
+@media (max-width: 800px) {
+  .about-trubuild .story-hero:after {
+    background: linear-gradient(90deg, #061e18ee, #061e1880);
+  }
+  .about-trubuild .story-stats a {
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .about-history > div,
+  .about-banners {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-history img {
+    height: auto;
+    aspect-ratio: 2.1;
+  }
+  .about-history ol {
+    margin-left: 7px;
+  }
+  .about-history li {
+    grid-template-columns: 25% 1fr;
+  }
+  .about-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 0;
+    padding-block: 18px;
+  }
+  .about-links a:nth-child(3) {
+    border: 0;
+  }
+}
+@media (max-width: 540px) {
+  .about-trubuild .story-hero {
+    padding-block: 36px;
+  }
+  .about-trubuild .story-hero p {
+    max-width: 32ch;
+  }
+  .about-trubuild h2 {
+    font-size: clamp(21px, 6.2vw, 28px);
+    gap: 9px;
+  }
+  .about-history li {
+    grid-template-columns: 1fr;
+    padding-left: 20px;
+  }
+  .about-links a {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-trubuild .story-hero > img {
+    animation: about-settle 1.6s var(--ease);
+  }
+  .about-banners img,
+  .about-links svg {
+    transition: transform 0.45s var(--ease);
+  }
+  .about-banners section:hover img {
+    transform: scale(1.06);
+  }
+  .about-links a:hover svg {
+    transform: translateX(4px);
+  }
+  @keyframes about-settle {
+    from {
+      transform: scale(1.055);
+    }
+  }
+}

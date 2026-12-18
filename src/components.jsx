@@ -18,6 +18,7 @@ import {
   Youtube,
   FileText,
 } from "lucide-react";
+import { places, placeUrl } from "./journey.mjs";
 import { solutions } from "./data";
 export { Check, FileText };
 export function Button({ to, children, variant = "", ...props }) {
@@ -52,21 +53,16 @@ const menuSections = [
     label: "Solutions",
     groups: [
       [
-        "By surface",
+        "By place",
         [
-          ["Basement", "/surface/basement"],
-          ["Podium", "/surface/podium"],
-          ["Terrace & Roof", "/surface/terrace"],
-          ["Bathroom", "/surface/bathroom"],
-          ["Exterior Walls", "/surface/exterior"],
-          ["Tiling & Grouting", "/surface/tiling"],
+          ["Explore the interactive house", "/solutions"],
+          ...Object.entries(places).map(([key, place]) => [place.name, placeUrl(key)]),
         ],
       ],
       [
         "Application guides",
         [
           ...solutions.map((item) => [item.name, "/solutions/" + item.id]),
-          ["View all solutions", "/solutions"],
         ],
       ],
     ],
@@ -465,7 +461,7 @@ export function Header() {
 const footerGroups = menuSections.map(({ id, label, groups }) => {
   const links = groups.flatMap(([, items]) => items);
   const selected = {
-    solutions: [...groups[0][1].map(([, to]) => to), "/solutions"],
+    solutions: ["/solutions", ...["terrace","bathroom","exterior","basement","podium","tiling"].map(key=>placeUrl(key))],
     resources: [
       "/calculator",
       "/visualizer",
@@ -660,7 +656,7 @@ export function AdvisorBanner() {
     </section>
   );
 }
-export function ProductCard({ product: p, compare, toggle }) {
+export function ProductCard({ product: p, compare, toggle, children }) {
   return (
     <article className="product-card">
       <Link className="product-media" aria-label={"View "+p.name} to={"/products/" + p.id}>
@@ -681,6 +677,7 @@ export function ProductCard({ product: p, compare, toggle }) {
         <Link to={"/products/" + p.id}>
           <h3>{p.name}</h3>
         </Link>
+        {children}
         <div className="product-card-actions">
           <QuickView product={p} className="product-card-view"/>
           {toggle && (
@@ -703,7 +700,7 @@ export function ProductCard({ product: p, compare, toggle }) {
     </article>
   );
 }
-export function ProductGrid({ items, compare = [], toggle }) {
+export function ProductGrid({ items, compare = [], toggle, renderNote }) {
   return (
     <div className="product-grid">
       {items.map((p) => (
@@ -712,7 +709,9 @@ export function ProductGrid({ items, compare = [], toggle }) {
           product={p}
           compare={compare.includes(p.id)}
           toggle={toggle}
-        />
+        >
+          {renderNote?.(p)}
+        </ProductCard>
       ))}
     </div>
   );

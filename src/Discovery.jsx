@@ -1,3 +1,12 @@
+import {
+  needs,
+  places,
+  recommendation,
+  placeUrl,
+  projects,
+  detailLabel,
+} from "./journey.mjs";
+import { photo } from "./journeyPhoto";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
@@ -305,33 +314,21 @@ export function Surface(props) {
     </div>
   );
 }
-const photos={
- 'Waterproof a Surface':'roof','Protect Exterior Walls & Roofs':'wall-finish','Fix Tiles':'tiling','Fill Tile Joints':'grout',
- Bathroom:'bathroom',Podium:'roof-junction','Terrace & Roof':'roof','Exterior Wall':'wall-finish',Basement:'basement'
-}
-function photo(label){
- const choices=[[/pipe|outlet/i,'pipe'],[/drain/i,'drainage'],[/paint/i,'wall-finish'],[/efflo|salts/i,'wall-salts'],[/damp|seepage/i,'wall-damp'],[/joint crack|tile joint/i,'grout'],[/crack/i,'crack'],[/plaster/i,'plaster'],[/repair|porosity/i,'repair'],[/junction|parapet/i,'roof-junction'],[/retaining|foundation|groundwater|basement/i,'basement'],[/tile stain/i,'tile-grout-cleaning-and-handover-v2'],[/marble/i,'stone-brick'],[/tile bending|uneven/i,'large-format-tile-adhesive-planning-v2'],[/tile/i,'tiling'],[/leakage/i,'sealant']]
- return '/images/guides/'+(photos[label]||choices.find(([re])=>re.test(label))?.[1]||'roof')+'-thumb.webp'
-}
-const needs = {
-  "Waterproof a Surface": ["bathroom", "podium", "terrace", "basement"],
-  "Protect Exterior Walls & Roofs": ["exterior", "terrace"],
-  "Fix Tiles": ["tiling"],
-  "Fill Tile Joints": ["tiling"],
-};
 export function Advisor() {
   const [params] = useSearchParams(),
     need = params.get("need"),
-    choices = Object.hasOwn(needs, need) ? needs[need] : null;
+    choices = Object.hasOwn(needs, need) ? needs[need].places : null;
   const surface =
     choices?.length === 1
       ? choices[0]
       : choices?.find((s) => s === params.get("surface"));
   const query = new URLSearchParams({ need });
-  const target = new URLSearchParams();
-  if (need === "Fill Tile Joints") target.set("use", "joints");
-  if (need === "Fix Tiles") target.set("use", "tiles");
-  if (need === "Protect Exterior Walls & Roofs" && surface) target.set("range","coatings");
+  const scope = choices && needs[need].scope;
+  const project = Object.hasOwn(projects, params.get("project"))
+    ? params.get("project")
+    : null;
+  const selection = surface && recommendation(surface, project, scope);
+  const target = selection?.filter;
   const path = "/surface/" + surface + "?";
   const options = !choices
     ? Object.keys(needs).map((n) => [
@@ -343,21 +340,37 @@ export function Advisor() {
           surfaces[s].name,
           "/advisor?" + query + "&surface=" + s,
         ])
-      : Object.keys(surfaces[surface].groups.Problems)
+      : selection.options
           .map((o) => {
-            const next = new URLSearchParams(target);
-            next.set("Problems", o);
-            return [o, path + next, matchSurface(surface, next).length];
+            const { filter, ids } = recommendation(surface, project, scope, o);
+            return [o, path + filter, ids.length];
           })
           .filter((a) => a[2]);
-  const otherProblems = target.has("range") ? Object.keys(surfaces[surface].groups.Problems).filter(problem=>!options.some(([label])=>label===problem)) : [];
-  const heading=useRef(null)
- const step=!choices?1:!surface?2:choices.length===1?2:3
- const total=choices?.length===1?2:3
- useEffect(()=>{if(choices){heading.current.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}},[need,surface])
- return (
+  const otherProblems =
+    scope && surface
+      ? selection.options.filter(
+          (problem) =>
+            !options.some(([label]) => label === problem) &&
+            recommendation(surface, project, null, problem).ids.length,
+        )
+      : [];
+  const heading = useRef(null);
+  const step = !choices ? 1 : !surface ? 2 : choices.length === 1 ? 2 : 3;
+  const total = choices?.length === 1 ? 2 : 3;
+  useEffect(() => {
+    if (choices) {
+      heading.current.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [need, surface]);
+  return (
     <div className="wrap discover advisor-flow">
-    <div className="journey-progress"><progress max={total} value={step} aria-label="Advisor progress"/><span>Step {step} of {total}</span></div>
+      <div className="journey-progress">
+        <progress max={total} value={step} aria-label="Advisor progress" />
+        <span>
+          Step {step} of {total}
+        </span>
+      </div>
       <p className="eyebrow">
         PRODUCT ADVISOR{" "}
         {surface ? " / " + surfaces[surface].name : choices ? " / " + need : ""}
@@ -367,11 +380,55 @@ export function Advisor() {
           ? "What do you need help with?"
           : !surface
             ? "Which surface needs protection?"
-            : "What problem are you facing?"}
+            : project === "New"
+              ? "Which area are you working on?"
+              : "What problem are you facing?"}
       </h1>
-      <div className="visual-options" key={need+surface}>
-      {options.map(([label,to])=><Link key={label} to={to}><img src={photo(label)} alt=""/><strong>{label}</strong></Link>)}
-      {!surface && choices?.includes("bathroom")&&<Link to="/solutions/tanks"><img src="/images/guides/pool-thumb.webp" alt=""/><strong>Water tanks & swimming pools</strong></Link>}
+      {surface && (
+        <nav aria-label="Project type" className="pj-scope">
+          {[[null, "Any project"], ...Object.entries(projects)].map(
+            ([key, label]) => {
+              const next = new URLSearchParams(params);
+              if (key) next.set("project", key);
+              else next.delete("project");
+              return (
+                <Link
+                  key={label}
+                  to={"/advisor?" + next}
+                  aria-current={project === key ? "true" : undefined}
+                >
+                  {label}
+                </Link>
+              );
+            },
+          )}
+        </nav>
+      )}
+      <div className="visual-options" key={need + surface + project}>
+        {options.map(([label, to]) => (
+          <Link key={label} to={to}>
+            <img src={photo(label)} alt="" />
+            <strong>{detailLabel(label)}</strong>
+          </Link>
+        ))}
+        {!choices &&
+          [
+            ["repair", "Repair concrete"],
+            ["sealants", "Seal joints and gaps"],
+          ].map(([id, label]) => (
+            <Link key={id} to={placeUrl(id)}>
+              <img src={photo(label)} alt="" />
+              <strong>{detailLabel(label)}</strong>
+            </Link>
+          ))}
+        {!surface &&
+          choices?.includes("bathroom") &&
+          ["kitchen", "balcony", "tanks"].map((id) => (
+            <Link key={id} to={placeUrl(id)}>
+              <img src={"/images/" + places[id].image + ".webp"} alt="" />
+              <strong>{places[id].name}</strong>
+            </Link>
+          ))}
       </div>
       <Link
         className="choice"
@@ -382,13 +439,25 @@ export function Advisor() {
         }
       >
         {surface
-          ? target.has("range") ? "Show all suitable coatings" : "Show all suitable products"
+          ? target.has("range")
+            ? "Show all suitable coatings"
+            : "Show all suitable products"
           : "Something else / I’m not sure"}
       </Link>
-      {otherProblems.length>0 && <details className="more-guide">
-        <summary>Other problems that may need repair products</summary>
-        {otherProblems.map(problem=><Link className="choice" key={problem} to={path+new URLSearchParams({Problems:problem})}>{problem}</Link>)}
-      </details>}
+      {otherProblems.length > 0 && (
+        <details className="more-guide">
+          <summary>Other options outside this product type</summary>
+          {otherProblems.map((problem) => (
+            <Link
+              className="choice"
+              key={problem}
+              to={path + recommendation(surface, project, null, problem).filter}
+            >
+              {detailLabel(problem)}
+            </Link>
+          ))}
+        </details>
+      )}
       {choices && (
         <Link
           className="back-choice"

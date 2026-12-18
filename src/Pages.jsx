@@ -1,6 +1,6 @@
-import offices from "./offices.json";
-import { families, segments, familyOf } from "./range.mjs";
-import { SolutionHero, SurfaceTabs } from "./Discovery";
+export { About } from "./About";
+export { Solutions } from "./Solutions";
+import { SolutionHero } from "./Discovery";
 export { Contact } from "./Enquiry";
 export { Resources } from "./Library";
 
@@ -21,15 +21,13 @@ import { NotFound } from "./Catalogue";
 import { SolutionGuideNav } from "./SolutionGuideNav";
 function SolutionProducts({
   items,
-  overview = false,
   compare,
   toggle,
   application,
 }) {
   const [category, setCategory] = React.useState("");
   const [all, showAll] = React.useState(false);
-  const productType = (p) =>
-    overview ? segments[familyOf(p.id).segment][0] : p.category;
+  const productType = (p) => p.category;
   const choices = [...new Set(items.map(productType))];
   const filtered = category
     ? items.filter((p) => productType(p) === category)
@@ -91,74 +89,6 @@ function SolutionProducts({
         </Link>
       )}
     </section>
-  );
-}
-export function Solutions(props) {
-  const items = families.map((f) => products.find((p) => p.id === f.ids[0]));
-  return (
-    <div className="solutions-page">
-      <SolutionHero
-        heading="Solutions for"
-        accent="every space."
-        image="/images/hero-exterior-home-v3.webp"
-      />
-      <div className="range-inner" id="applications">
-        <div className="solution-lead">
-          <p>
-            Choose a surface to find products for your project, or browse the
-            full range by type.
-          </p>
-          <Link to="/advisor">Find My Product</Link>
-        </div>
-        <SurfaceTabs />
-      </div>
-      <SolutionProducts overview items={items} {...props} />
-      <section
-        className="solutions-collection wrap"
-        aria-labelledby="applications-heading"
-      >
-        <h2 id="applications-heading" className="guide-title">
-          Application guides
-        </h2>
-        <div className="application-gallery">
-          {solutions.map((s) => (
-            <Link
-              key={s.id}
-              to={"/solutions/" + s.id}
-              className={"application-gallery-card gallery-" + s.id}
-            >
-              <div className="application-gallery-photo">
-                <img src={s.image} alt={s.imageAlt} loading="lazy" />
-              </div>
-              <div className="application-gallery-copy">
-                <h3>{s.name}</h3>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <p className="image-note">Architectural imagery is illustrative.</p>
-      </section>
-      <section className="solutions-guidance wrap">
-        <div>
-          <span className="eyebrow">LET’S FIND THE RIGHT FIT</span>
-          <h2>
-            Not sure where
-            <br />
-            to <em>start?</em>
-          </h2>
-        </div>
-        <div>
-          <p>
-            Tell us about your surface and application. Our Product Advisor will
-            help you explore the options for your project.
-          </p>
-          <Button to="/advisor">Find my product</Button>
-          <Link className="solutions-support" to="/contact">
-            Or speak to our team
-          </Link>
-        </div>
-      </section>
-    </div>
   );
 }
 export function SolutionDetail({ compare, toggle }) {
@@ -333,45 +263,6 @@ export function SolutionDetail({ compare, toggle }) {
     </article>
   );
 }
-export function About() {
-  return (
-    <>
-      <div className="story-hero">
-      <img src="/images/about.avif" alt="Scaffolding at a construction site"/>
-      <div className="wrap"><h1>About TruBuild</h1><p>Astral Adhesives’ range of waterproofing, coating and tiling solutions.</p></div></div>
-      <div className="story-stats wrap">{[["25+","Years of Astral experience","/about#story"],[families.length,"Product families","/products"],[offices.length,"Office locations","/contact"]].map(([v,label,url])=><Link key={label} to={url}><strong>{v}</strong>{label}</Link>)}</div>
-      <section id="story" className="story-line wrap"><h2>Our story</h2><div>{[
-      ["Astral’s beginnings","Astral brings more than 25 years of experience in building materials to TruBuild."],
-      ["Introducing TruBuild","Astral introduced TruBuild to tackle water seepage and failing tile installations. The range extends to concrete repair and professional sealants."],
-      ["From research to site","Astral’s R&D and manufacturing teams develop and test the products. Dealers supply local projects, and the project team helps builders review specifications and reference sites."]].map(([heading,text])=><article key={heading}><h3>{heading}</h3><p>{text}</p></article>)}</div></section>
-      <section className="company-pillars wrap">
-        {[
-          [
-            "Protect",
-            "Waterproofing systems for roofs, walls, wet areas and substructures.",
-          ],
-          [
-            "Connect",
-            "Tile adhesives and grouts that support the complete installation journey.",
-          ],
-          [
-            "Restore",
-            "Concrete and mortar modifiers, repair products and joint sealants.",
-          ],
-        ].map(([h, p]) => (
-          <article key={h}>
-            <h2>{h}.</h2>
-            <p>{p}</p>
-            <Link to="/solutions" className="text-link">
-              Explore solutions
-            </Link>
-          </article>
-        ))}
-      </section>
-      <AdvisorBanner />
-    </>
-  );
-}
 export function Sources() {
   return (
     <>
@@ -395,6 +286,20 @@ export function Sources() {
           </li>
           <li>
             <a href="https://www.trubuild.in/about-us/">Company overview</a>
+          </li>
+          <li>
+            <a href="https://www.astralltd.com/our-story/">Astral’s history</a>
+          </li>
+          <li>
+            <a href="https://www.astralltd.com/wp-content/uploads/2023/01/1627889388_astral_annural_report_2020-21.pdf#page=60">
+              Astral annual report 2020–21 (PDF)
+            </a>
+          </li>
+          <li>
+            <a href="https://www.astralltd.com/astral-adhesives/">Astral Adhesives manufacturing</a>
+          </li>
+          <li>
+            <a href="https://www.astralltd.com/construction-chemicals/">Astral construction chemicals</a>
           </li>
           <li>
             <a href="https://www.trubuild.in/downloads/">

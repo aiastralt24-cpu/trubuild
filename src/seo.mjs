@@ -25,7 +25,7 @@ const defaults = {
   '/products': ['Product Catalogue: Waterproofing & Construction | TruBuild', 'Browse TruBuild waterproofing, tiling, grouting and repair products. Filter by application, compare products and download technical data sheets.'],
   '/blogs': ['Waterproofing, Tiling & Repair Guides | TruBuild', 'Explore 50 practical guides to roof waterproofing, exterior walls, tile adhesives, grout, bathroom leaks, concrete repair, basements and joint sealing.'],
   '/resources': ['Technical Data Sheets & Product Guides | TruBuild', 'Download TruBuild technical data sheets and brochures for waterproofing, tile adhesives, grouts, joint sealants and concrete repair products.'],
-  '/about': ['About Astral TruBuild | Construction Solutions', 'Learn about Astral TruBuild and its waterproofing, tiling, grouting and concrete repair product range.'],
+  '/about': ['About Astral TruBuild | Construction Solutions', 'Explore TruBuild’s roots in Astral Adhesives, our manufacturing practices and how we help protect buildings with waterproofing, tile adhesives and repair products.'],
   '/contact': ['Contact TruBuild | Product & Technical Enquiries', 'Contact TruBuild for product enquiries and technical assistance. Share your surface, application and project requirements with the team.'],
   '/advisor': ['Find a Product for Your Project | TruBuild', 'Explore TruBuild products by project area, substrate and application requirements with the Product Advisor.'],
   '/compare': ['Compare Products | TruBuild', 'Compare selected TruBuild products, applications and technical specifications.'],

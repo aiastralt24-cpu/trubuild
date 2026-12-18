@@ -1,0 +1,245 @@
+.pc-group {
+  --label: clamp(155px, 16vw, 225px);
+  --column: clamp(198px, 17vw, 250px);
+  --line: #dde3dc;
+  color: #182920;
+  padding: clamp(28px, 4vw, 64px) 0 72px;
+  min-width: 0;
+}
+.pc-heading,
+.pc-heading > div,
+.pc-actions,
+.pc-actions a,
+.pc-packs,
+.pc-yes,
+.pc-no,
+.pc-heading button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.pc-heading {
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+}
+.pc-group .pc-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.55vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.pc-heading button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #bac4bc;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+.pc-heading button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.pc-heading button:enabled:hover {
+  background: #ffcb05;
+  border-color: #ffcb05;
+}
+.pc-rail {
+  container-type: inline-size;
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  scroll-padding-left: var(--label);
+  scrollbar-color: #8f9d91 #f6f7f4;
+  scrollbar-width: thin;
+}
+.pc-rail table {
+  width: 100%;
+  min-width: calc(var(--label) + var(--count) * var(--column));
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+}
+.pc-rail :is(td, th) {
+  padding: 15px 14px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.pc-rail tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.pc-rail tr > :last-child {
+  border-right: 0;
+}
+.pc-rail tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--label);
+  background: #f3f5ef;
+  text-align: left;
+  font-weight: 600;
+}
+.pc-rail thead th {
+  vertical-align: top;
+  padding: 22px 12px 20px;
+}
+.pc-rail thead tr > th:first-child {
+  vertical-align: bottom;
+}
+.pc-rail .pc-current,
+.pc-rail th[aria-current] {
+  background: #fff9e4;
+}
+.pc-rail th[aria-current] {
+  box-shadow: inset 0 5px #ffc800;
+}
+.pc-packs {
+  height: 124px;
+  margin-bottom: 16px;
+  color: #667368;
+}
+.pc-packs a {
+  height: 100%;
+  min-width: 0;
+}
+.pc-packs img {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s;
+}
+.pc-packs span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.pc-actions {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.25;
+  color: #526053;
+}
+.pc-actions a,
+.pc-notes a,
+.comparison-cost a {
+  color: #244b39;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pc-actions a {
+  min-height: 30px;
+}
+.pc-here {
+  background: #ffce18;
+  color: #17271f;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+.pc-yes,
+.pc-no {
+  font-weight: 600;
+  color: #126239;
+}
+.pc-no,
+.pc-unknown {
+  color: #67736a;
+}
+.pc-notes {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 94ch;
+  color: #566257;
+}
+.pc-rail .comparison-cost {
+  min-width: 0;
+  font-size: 14px;
+}
+.pc-rail .comparison-cost input {
+  min-width: 0;
+  justify-self: center;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pc-packs a:hover img {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+@media (max-width: 700px) {
+  .pc-group {
+    --label: clamp(95px, 26vw, 135px);
+    --column: clamp(125px, 32vw, 182px);
+  }
+  .pc-heading button {
+    height: 35px;
+    width: 35px;
+  }
+  .pc-rail :is(td, th),
+  .pc-rail thead th {
+    padding: 12px 7px;
+    font-size: 13px;
+  }
+  .pc-packs {
+    height: 87px;
+    gap: 0;
+    margin: 6px 0 12px;
+  }
+  .pc-actions,
+  .pc-rail .comparison-cost {
+    font-size: 12px;
+  }
+  .pc-here {
+    padding: 6px;
+  }
+  .pc-rail {
+    border-radius: 10px;
+  }
+}
+
+/* Keep whole columns visible between arrow clicks. */
+@supports (width: 1cqw) {
+  .pc-rail table {
+    --visible: 2;
+    --column: calc((100cqw - var(--label)) / var(--visible));
+  }
+  @container (width < 328px) {
+    .pc-rail table {
+      --visible: 1;
+    }
+  }
+  @container (width >= 740px) {
+    .pc-rail table {
+      --visible: 3;
+    }
+  }
+  @container (width >= 970px) {
+    .pc-rail table {
+      --visible: 4;
+    }
+  }
+  @container (width >= 1200px) {
+    .pc-rail table {
+      --visible: 5;
+    }
+  }
+  @container (width >= 1470px) {
+    .pc-rail table {
+      --visible: 6;
+    }
+  }
+}

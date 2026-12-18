@@ -1,13 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Pause, Play, Calculator,Columns2,BookOpen,FileText } from "lucide-react";
+import {
+  ArrowRight,
+  Pause,
+  Play,
+  Calculator,
+  Columns2,
+  BookOpen,
+  FileText,
+} from "lucide-react";
 import { featured } from "./data";
 import { segments, familyOf } from "./range.mjs";
 import { useHomeMotion } from "./useHomeMotion";
-import { SurfaceLinks } from "./Discovery";
+import { BuildingTour } from "./BuildingTour";
 import HomeVisualizer from "./HomeVisualizer";
 import "./home-motion.css";
-import "./home-products.css";
+import "./home.css";
 
 const scenes = [
   {
@@ -141,9 +149,7 @@ export default function Home() {
               <br />
               <span>{active.headline[2]}</span>
             </h1>
-            <p className="product-hero-description">
-              {active.description}
-            </p>
+            <p className="product-hero-description">{active.description}</p>
             <div className="product-hero-actions">
               <Link className="product-hero-cta" to="/advisor">
                 Find the right product
@@ -199,90 +205,72 @@ export default function Home() {
           </button>
         </div>
       </section>
-      <section className="build-index" id="solutions">
-        <div className="index-intro" data-motion><h2>Choose your surface</h2></div>
-        <SurfaceLinks />
-      </section>
-      <HomeVisualizer />
-      <section className="product-edit">
-        <div className="edit-heading" data-motion>
-          <div>
+      <div className="home-content">
+        <BuildingTour id="solutions" />
+        <HomeVisualizer />
+        <section>
+          <header data-motion>
             <h2>Browse by category</h2>
+            <Link to="/products">
+              All products <ArrowRight size={18} />
+            </Link>
+          </header>
+          <div className="home-grid">
+            {featured.map((product, index) => {
+              const { segment } = familyOf(product.id);
+              return (
+                <article key={segment} data-motion data-motion-order={index}>
+                  <Link className="home-pack" to={"/range/" + segment}>
+                    <h3>{segments[segment][0]}</h3>
+                    <ArrowRight />
+                    <img src={product.image} loading="lazy" alt="" />
+                  </Link>
+                  <div className="surface-options">
+                    {Object.entries(segments[segment][2]).map(
+                      ([label, path]) => (
+                        <Link key={label} to={"/surface/" + path}>
+                          {label}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <Link className="text-link" to="/products">
-            All products
-          </Link>
-        </div>
-        <div className="product-lineup">
-          {featured.map((p, index) => (
-            <Link
-              data-motion
-              data-motion-order={index}
-              className={`specimen${p.id === "trubuild-aqualock-flexi" ? " specimen-kit" : ""}`}
-              to={"/range/" + familyOf(p.id).segment}
-              key={p.id}
-            >
-              <div className="specimen-image">
-                <img
-                  src={p.image}
-                  alt={p.name + " official packaging"}
-                  loading="lazy"
-                />
-              </div>
-              <div className="specimen-bottom">
-                <h3>{segments[familyOf(p.id).segment][0]}</h3>
+          <nav className="home-tools" aria-label="Project tools">
+            {[
+              [Calculator, "Calculate quantity", "/calculator"],
+              [Columns2, "Compare products", "/compare"],
+              [BookOpen, "Application guides", "/blogs"],
+              [FileText, "Technical sheets", "/resources?kind=tds"],
+            ].map(([Icon, label, to]) => (
+              <Link key={to} to={to}>
+                <Icon />
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="home-more">
+            <Link to="/resources" data-motion>
+              <h2>Resource library</h2>
+              <span>
+                Browse all resources <ArrowRight size={18} />
+              </span>
+              <div className="home-sheets">
+                <img src="/images/aqualock-sheet.webp" loading="lazy" alt="" />
               </div>
             </Link>
-          ))}
-        </div>
-      </section>
-      <nav className="tool-ribbon" aria-label="Project tools">
-{[[Calculator,"Calculate quantity","/calculator"],[Columns2,"Compare products","/compare"],[BookOpen,"Application guides","/blogs"],[FileText,"Technical sheets","/resources?kind=tds"]].map(([Icon,label,to])=><Link key={to} to={to}><Icon/>{label}</Link>)}
-</nav>
-      <section
-        className="discovery-panels"
-        aria-label="Resources and our story"
-      >
-        <Link
-          to="/resources"
-          className="discovery-panel discovery-resources"
-          data-motion
-        >
-          <div className="discovery-copy"><h2>Resource library</h2><span className="discovery-action">Browse all resources</span></div>
-          <div className="document-art" aria-hidden="true">
-            <div className="document-sheet sheet-back" />
-            <div className="document-sheet sheet-front">
-              <span className="document-brand">TRUBUILD</span>
-              <span className="document-title">
-                The technical
-                <br />
-                collection.
+            <Link to="/about" data-motion data-motion-order="1">
+              <img src="/images/architecture.webp" alt="" loading="lazy" />
+              <h2>About TruBuild</h2>
+              <span>
+                Our story <ArrowRight size={18} />
               </span>
-              <div className="document-lines">
-                <i />
-                <i />
-                <i />
-              </div>
-              <span className="document-format">
-                DATA SHEETS & GUIDES
-              </span>
-            </div>
+            </Link>
           </div>
-        </Link>
-        <Link
-          to="/about"
-          className="discovery-panel discovery-brand"
-          data-motion
-          data-motion-order="1"
-        >
-          <div className="discovery-copy">
-            <h2>About TruBuild</h2>
-            <span className="discovery-action">
-              Our story
-            </span>
-          </div>
-        </Link>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
