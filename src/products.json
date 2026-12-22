@@ -4024,7 +4024,7 @@
   {
     "id": "trubuild-trubond-ds-tape",
     "category": "Membrane Accessories",
-    "image": "/images/tds-trubuild-trubond-ds-tape.webp",
+    "image": "/images/packaging/101.webp",
     "imageSource": null,
     "name": "Trubond DS Tape",
     "tds": "/documents/tds/trubuild-trubond-ds-tape.pdf",
@@ -4075,7 +4075,7 @@
     "specPages": [
       1
     ],
-    "imageKind": "document",
+    "imageKind": "packaging",
     "storage": "8–35°C; protect from moisture, sunlight, acids, alkalis, oils and organic solvents.",
     "tdsStatus": "final-approved"
   },

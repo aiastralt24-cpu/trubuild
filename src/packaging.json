@@ -1,4 +1,13 @@
 {
+  "trubuild-trubond-ds-tape": {
+    "images": [
+      {
+        "src": "/images/packaging/101.webp",
+        "thumbnail": "/images/packaging/101-thumb.webp",
+        "label": "Tape roll"
+      }
+    ]
+  },
   "trubuild-buildcrete": {
     "images": [
       {

@@ -14,3 +14,8 @@ Validation: production build and prerender, 16 unit/data tests and SEO checks. B
 
 ## Naming confirmation
 User confirmed IW+ 111 is renamed CPS 111. The existing product record now displays CPS 111, retains IW+ 111 and IW Plus 111 aliases, and uses supplied 20 L/1 L images 37/38. The existing URL and approved IW+ 111 PDF remain intact. Trubond DS Tape mockup is not yet available, as confirmed by the user. Total existing products with supplied packaging: 39.
+
+
+## Website_02 update
+
+DS TAPE_02.png supplies the previously missing Trubond DS Tape roll (101). The other 18 files match the Mockup 2 uploads by SHA-256. The approved technical sheet remains available.
