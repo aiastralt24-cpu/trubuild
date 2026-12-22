@@ -20,12 +20,12 @@ test("Client range and comparison links resolve to unique product pages", () => 
     ["waterproofing", "coatings", "tiling"].map(
       (s) => families.filter((f) => f.segment === s).length,
     ),
-    [37, 12, 18],
+    [37, 11, 18],
   );
   const ids = new Set(all.map((p) => p.id));
-  assert.equal(ids.size, 71);
+  assert.equal(ids.size, 70);
   assert.equal(families.filter((f) => f.compare).length, 27);
-  assert.equal(families.filter((f) => f.calculator).length, 42);
+  assert.equal(families.filter((f) => f.calculator).length, 41);
   for (const f of families) {
     for (const id of f.ids) {
       assert.ok(ids.has(id));

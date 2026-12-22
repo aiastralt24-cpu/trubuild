@@ -482,15 +482,6 @@
       "calculator": true
     },
     {
-      "name": "Primesure Putty Primer",
-      "segment": "coatings",
-      "ids": [
-        "trubuild-primesure-putty-primer"
-      ],
-      "pending": true,
-      "calculator": true
-    },
-    {
       "name": "Primesure Premium",
       "segment": "coatings",
       "ids": [

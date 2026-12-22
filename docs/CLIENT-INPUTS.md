@@ -6,7 +6,7 @@ Please prioritise the lead destinations, approved product sheets and pack prices
 
 ## Product data
 
-- **Full record** means we need an approved description, packshots by size and colour, benefits, application areas and steps, pack sizes, coverage, storage, technical specifications and current TDS. The 24 enquiry pages use illustrative surface photos while these details are unavailable.
+- **Full record** means we need an approved description, packshots by size and colour, benefits, application areas and steps, pack sizes, coverage, storage, technical specifications and current TDS. The 23 enquiry pages use illustrative surface photos while these details are unavailable.
 - **Replacement TDS** means the existing site already flagged the document for replacement. Please include application steps and specifications for Trubond, Walltect Prime and Advanced, Rooftect Prime, Primesure Plus, TRUFIX 330+ and STYLO Duo. Both TRUFIX 330+ colours need review. Rooftect Prime already has application notes.
 - **Rate + MRP** means a confirmed consumption rule is needed, including units, coat count, thickness, applicable surface, pack sizes and allowances. Supply grout factors in kg/L and Sealmaster Flexi coverage by joint dimensions. Confirm WTS 888 coverage in litres because the source uses kg and the pack uses litres.
 - **MRP** means the site has a published calculation basis. Please verify it and supply current prices by pack, effective date and regional variations. The calculator currently takes the visitor’s MRP and rounds up to whole packs.
@@ -60,7 +60,6 @@ Please prioritise the lead destinations, approved product sheets and pack prices
 | Rooftect Advanced | Review existing | Rate + MRP | Yes |
 | Rooftect Silicoshield | Full record | Rate + MRP | — |
 | Primesure Plus | Replacement TDS | Rate + MRP | — |
-| Primesure Putty Primer | Full record | Rate + MRP | — |
 | Primesure Premium | Review existing | Rate + MRP | — |
 | WTS-888 | Review existing | Rate + MRP | — |
 | WRP-777 | Review existing | MRP | — |
