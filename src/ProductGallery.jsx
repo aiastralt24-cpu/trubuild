@@ -11,7 +11,7 @@ export function ProductGallery({ product, variant = 0 }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
   const touch = useRef(null);
-  const images = data?.variants?.[variant]?.images || data?.images || [{src:product.image,label:product.imageKind === 'document' ? 'Technical data sheet preview' : 'Packaging'}];
+  const images = data?.variants?.[variant]?.images || data?.images || [{src:product.image,label:product.imageKind === 'document' ? 'Technical data sheet preview' : product.packLabel || 'Packaging'}];
   const current = images[active] || images[0];
   const step = (n) => setActive(i => (i + n + images.length) % images.length);
   useEffect(() => {
@@ -29,7 +29,7 @@ export function ProductGallery({ product, variant = 0 }) {
     <div className="pack-stage" {...swipe}>
       <button ref={trigger} className="pack-enlarge" onClick={() => setZoom(true)} aria-label={`Enlarge ${product.name}: ${current.label}`}>
         <img src={current.src} alt={`${product.name} — ${current.label}`} />
-        <span><ZoomIn size={16}/> View larger</span>
+        <span><ZoomIn size={16}/> {product.packLabel && product.packLabel + " · "}View larger</span>
       </button>
       {images.length > 1 && <div className="pack-navigation"><button onClick={() => step(-1)} aria-label="Previous product image">Prev</button><span aria-live="polite">{current.label}</span><button onClick={() => step(1)} aria-label="Next product image">Next</button></div>}
     </div>

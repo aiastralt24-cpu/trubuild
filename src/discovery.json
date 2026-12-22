@@ -99,6 +99,8 @@
         "trubuild-aqualock-flexi-plus"
       ],
       "pending": true,
+      "packshot": 98,
+      "packLabel": "Part B · Cementitious powder",
       "calculator": true,
       "compare": [
         "trubuild-aqualock-flexi",
@@ -125,6 +127,7 @@
         "trubuild-tru-pu-plus"
       ],
       "pending": true,
+      "packshot": 96,
       "calculator": true,
       "compare": [
         "trubuild-waterproofing-membrane-tru-pu",
@@ -156,6 +159,8 @@
         "trubuild-tru-pu-pura-2000"
       ],
       "pending": true,
+      "packshot": 36,
+      "packLabel": "Part A · Base",
       "calculator": true,
       "compare": [
         "tru-pu-pura-1k",
@@ -169,6 +174,8 @@
         "trubuild-tru-pu-pura-2100"
       ],
       "pending": true,
+      "packshot": 99,
+      "packLabel": "Part B · Hardener",
       "calculator": true,
       "compare": [
         "trubuild-tru-pu-pura-2000",
@@ -182,6 +189,7 @@
         "trubuild-tru-pu-inject-1k"
       ],
       "pending": true,
+      "packshot": 93,
       "calculator": false
     },
     {
@@ -222,6 +230,7 @@
         "trubuild-trubond-pro"
       ],
       "pending": true,
+      "packshot": 81,
       "calculator": false,
       "compare": [
         null,
@@ -235,6 +244,7 @@
         "trubuild-trubond-pro-w"
       ],
       "pending": true,
+      "packshot": 82,
       "calculator": false,
       "compare": [
         "trubuild-trubond-pro",
@@ -266,6 +276,7 @@
         "trubuild-trushield-primer-sb"
       ],
       "pending": true,
+      "packshot": 84,
       "calculator": false
     },
     {
@@ -275,6 +286,7 @@
         "trubuild-trushield-primer-wb"
       ],
       "pending": true,
+      "packshot": 85,
       "calculator": false
     },
     {
@@ -356,6 +368,7 @@
         "trubuild-repair-mortar"
       ],
       "pending": true,
+      "packshot": 94,
       "calculator": false
     },
     {
@@ -470,6 +483,7 @@
         "trubuild-rooftect-silicoshield"
       ],
       "pending": true,
+      "packshot": 54,
       "calculator": true
     },
     {
@@ -515,6 +529,8 @@
         "trubuild-trufix-105"
       ],
       "pending": true,
+      "packshot": 72,
+      "packLabel": "Grey",
       "calculator": true,
       "compare": [
         null,
@@ -615,6 +631,7 @@
         "trubuild-trufix-block-joint-mortar"
       ],
       "pending": true,
+      "packshot": 60,
       "calculator": true
     },
     {
@@ -624,6 +641,7 @@
         "trubuild-trufix-cleanmax"
       ],
       "pending": true,
+      "packshot": 97,
       "calculator": false
     },
     {
@@ -633,6 +651,7 @@
         "trubuild-trufix-floor-screed"
       ],
       "pending": true,
+      "packshot": 73,
       "calculator": false
     },
     {
@@ -664,6 +683,7 @@
         "trubuild-stylo-sparkle"
       ],
       "pending": true,
+      "packshot": 58,
       "calculator": false
     },
     {
@@ -686,6 +706,7 @@
         "trubuild-stylo-cem-additive"
       ],
       "pending": true,
+      "packshot": 95,
       "calculator": false
     },
     {
@@ -704,6 +725,8 @@
         "trubuild-marbo-fill"
       ],
       "pending": true,
+      "packshot": 100,
+      "packLabel": "Part A · Resin",
       "calculator": false
     }
   ],

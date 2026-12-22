@@ -170,7 +170,7 @@ export function CompareProducts({ compare, onSelectionChange }) {
                       <div className="cp-pack">
                         <img
                           src={p.image}
-                          alt={p.pending ? "" : p.name + " packaging"}
+                          alt={p.imageKind === "application" ? "" : p.name + " packaging"}
                         />
                       </div>
                       <span className="cp-category">{p.category}</span>

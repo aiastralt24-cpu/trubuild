@@ -35,16 +35,8 @@ test("Every comparison page resolves its own pack and full set of rows", () => {
         assert(selectedIds(c, id).includes(id));
         const product = [...catalogue, ...additions].find((p) => p.id === id);
         assert.ok(product, id);
-        if (!product.pending || c.pack)
-          assert(
-            existsSync(
-              "public" +
-                (c.pack
-                  ? "/images/packaging/" + c.pack + ".webp"
-                  : product.image),
-            ),
-            id,
-          );
+        assert.equal(product.imageKind, "packaging", id);
+        assert(existsSync("public" + product.image), id);
       }
     }
   }

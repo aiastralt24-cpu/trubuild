@@ -120,9 +120,7 @@ function ProductHeading({ column, current }) {
     <th scope="col" aria-current={active ? "true" : undefined}>
       <div className="pc-packs">
         {items.map((item) => {
-          const src = column.pack
-            ? "/images/packaging/" + column.pack + ".webp"
-            : !item.pending && item.image;
+          const src = item.imageKind !== "application" && item.image;
           const content = src ? (
             <img src={src} alt={item.name} loading="lazy" />
           ) : item === paint ? (

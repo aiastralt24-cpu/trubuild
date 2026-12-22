@@ -666,7 +666,7 @@ export function ProductCard({ product: p, compare, toggle, children }) {
         <img
           loading="lazy"
           src={p.image}
-          alt={p.pending?"":
+          alt={p.imageKind === "application"?"":
             "TruBuild " +
             p.name +
             (p.imageKind === "document"

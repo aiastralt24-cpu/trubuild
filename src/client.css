@@ -189,7 +189,7 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
 }
-.partner-intro img {
+.partner-intro > img {
   width: 100%;
   height: clamp(320px, 36vw, 600px);
   object-fit: cover;

@@ -20,3 +20,17 @@ test('printed labels correct reversed filenames and kit components are not size 
  assert.deepEqual(data['trubuild-iw-plus-111'].variants.map(v=>v.label), ['20 L', '1 L']);
  assert.ok(products.find(p=>p.name==='CPS 111').aliases.includes('IW+ 111'));
 });
+
+test('Mockup 2 pack shots remain independent of technical sheet availability', async () => {
+  const { additions } = await import('../src/range.mjs');
+  const packs = additions.filter(p => p.imageKind === 'packaging');
+  assert.equal(new Set(packs.map(p => p.image)).size, 18);
+  for (const p of packs) {
+    assert.ok(fs.existsSync('public' + p.image), p.id);
+    assert.ok(p.pending);
+  }
+  assert.match(packs.find(p => p.id === 'trubuild-aqualock-flexi-plus').packLabel, /Part B/);
+  assert.match(packs.find(p => p.id === 'trubuild-tru-pu-pura-2000').packLabel, /Part A/);
+  assert.match(packs.find(p => p.id === 'trubuild-tru-pu-pura-2100').packLabel, /Part B/);
+  assert.match(packs.find(p => p.id === 'trubuild-marbo-fill').packLabel, /Part A/);
+});

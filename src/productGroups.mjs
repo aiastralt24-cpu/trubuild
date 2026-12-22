@@ -10,7 +10,7 @@ const category = "Product category",
   pressure = "Hydrostatic pressure resistance",
   compression = "Compressive strength (MPa)",
   coat = [category, "Warranty", elongation, "Crack bridging", "Film thickness"];
-const column = (id, values, pack) => ({ ids: familyOf(id).ids, values, pack });
+const column = (id, values) => ({ ids: familyOf(id).ids, values });
 const pending = (id) => column(id, []);
 const tileGroups = surfaces.tiling.groups;
 function adhesive(id, surface, external, wet, vibration) {
@@ -30,7 +30,6 @@ function adhesive(id, surface, external, wet, vibration) {
       wet,
       vibration,
     ],
-    id === "trubuild-trufix-105" ? 72 : undefined,
   );
 }
 const both = "Floor & wall",
@@ -128,7 +127,6 @@ export const productGroups = [
           "≥1,000 N",
           "≥70 m head (ASTM D5385)",
         ],
-        81,
       ),
       column(
         "trubuild-trubond-pro-w",
@@ -139,7 +137,6 @@ export const productGroups = [
           "≥1,100 N",
           "≥60 m head (modified ASTM D5385)",
         ],
-        82,
       ),
     ],
   },
@@ -263,7 +260,7 @@ export const productGroups = [
         "Awaiting confirmation",
         "Awaiting confirmation",
       ]),
-      column("trubuild-rooftect-silicoshield", ["Silicone roof coating"], 54),
+      column("trubuild-rooftect-silicoshield", ["Silicone roof coating"]),
     ],
   },
 ];

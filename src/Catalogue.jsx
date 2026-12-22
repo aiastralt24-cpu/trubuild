@@ -266,7 +266,7 @@ export function Catalogue({ compare, toggle }) {
                   >
                     <img
                       src={p.image}
-                      alt={p.pending?"":p.name + (p.imageKind === "document" ? " technical data sheet preview" : " official packaging")}
+                      alt={p.imageKind === "application"?"":p.name + (p.imageKind === "document" ? " technical data sheet preview" : " official packaging")}
                       loading="lazy"
                     />
                     {p.imageKind === "document" && <span className="catalogue-document-label">TDS preview</span>}
@@ -341,7 +341,7 @@ function ProductDetailContent({ compare, toggle }) {
   const { id } = useParams();
   const p = products.find((p) => p.id === id);
   if (!p) return <NotFound />;
-  if(p.pending)return <div className="wrap discover"><Breadcrumb items={[{label:p.category,to:'/range/'+familyOf(id).segment},{label:p.name}]}/><div className="partner-intro"><div><p className="eyebrow">{p.category}</p><h1>{p.name}</h1><p>{p.description}</p><Button to={enquiryUrl(p.name)}>Enquire about this product</Button><button className="tds-action" onClick={()=>setTdsOpen(true)}>Request TDS <FileText size={18}/></button>{tdsOpen&&<TdsDownload product={p} document={documentFor(p)} onClose={()=>setTdsOpen(false)}/>}<ProductTools p={p}/></div><img src={p.image} alt=""/></div><Preset p={p}/></div>
+  if(p.pending)return <div className="wrap discover"><Breadcrumb items={[{label:p.category,to:'/range/'+familyOf(id).segment},{label:p.name}]}/><div className="partner-intro"><div><p className="eyebrow">{p.category}</p><h1>{p.name}</h1><p>{p.description}</p><Button to={enquiryUrl(p.name)}>Enquire about this product</Button><button className="tds-action" onClick={()=>setTdsOpen(true)}>Request TDS <FileText size={18}/></button>{tdsOpen&&<TdsDownload product={p} document={documentFor(p)} onClose={()=>setTdsOpen(false)}/>}<ProductTools p={p}/></div>{p.imageKind === "packaging" ? <ProductGallery key={p.id} product={p}/> : <img src={p.image} alt=""/>}</div><Preset p={p}/></div>
   const selectedPack = p.packSizes?.[variant] || packaging[p.id]?.variants?.[variant]?.label || "";
   const d = documentFor(p),
     related = products
