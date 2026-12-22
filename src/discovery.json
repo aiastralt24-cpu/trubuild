@@ -193,24 +193,6 @@
       "calculator": false
     },
     {
-      "name": "Hydroflex Tape",
-      "segment": "waterproofing",
-      "ids": [
-        "trubuild-hydroflex-tape"
-      ],
-      "pending": true,
-      "calculator": false
-    },
-    {
-      "name": "Hydroflex Adhesive",
-      "segment": "waterproofing",
-      "ids": [
-        "trubuild-hydroflex-adhesive"
-      ],
-      "pending": true,
-      "calculator": false
-    },
-    {
       "name": "Trubond",
       "segment": "waterproofing",
       "ids": [
@@ -369,33 +351,6 @@
       ],
       "pending": true,
       "packshot": 94,
-      "calculator": false
-    },
-    {
-      "name": "Puraseal 500",
-      "segment": "waterproofing",
-      "ids": [
-        "trubuild-puraseal-500"
-      ],
-      "pending": true,
-      "calculator": true
-    },
-    {
-      "name": "Puraseal 700",
-      "segment": "waterproofing",
-      "ids": [
-        "trubuild-puraseal-700"
-      ],
-      "pending": true,
-      "calculator": true
-    },
-    {
-      "name": "Puraseal Primer",
-      "segment": "waterproofing",
-      "ids": [
-        "trubuild-puraseal-primer"
-      ],
-      "pending": true,
       "calculator": false
     },
     {
@@ -935,10 +890,6 @@
         "trubuild-tru-pu-pura-2000",
         "trubuild-tru-pu-pura-2100",
         "trubuild-sealmaster-flexi",
-        "trubuild-puraseal-500",
-        "trubuild-puraseal-700",
-        "trubuild-hydroflex-tape",
-        "trubuild-hydroflex-adhesive",
         "trubuild-tru-pu-inject-1k",
         "trubuild-repair-mortar"
       ],
@@ -955,11 +906,7 @@
             "tru-pu-pura-1k",
             "trubuild-tru-pu-pura-2000",
             "trubuild-tru-pu-pura-2100",
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700",
-            "trubuild-hydroflex-tape",
-            "trubuild-hydroflex-adhesive"
+            "trubuild-sealmaster-flexi"
           ],
           "Repair": [
             "trubuild-iw-plus-111",
@@ -1026,17 +973,11 @@
             "trubuild-tru-pu-pura-2000",
             "trubuild-tru-pu-pura-2100"
           ],
-          "Expansion Joints": [
-            "trubuild-hydroflex-tape",
-            "trubuild-hydroflex-adhesive"
-          ],
           "Drain & Pipe Penetration": [
             "trubuild-boretite"
           ],
           "Joint & Gap Filling": [
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700"
+            "trubuild-sealmaster-flexi"
           ],
           "Slab-to-wall Junction": [
             "trubuild-sbr-333",
@@ -1055,10 +996,7 @@
           "Elongation > 500% ≤ 700%": [
             "tru-pu-pura-1k",
             "trubuild-tru-pu-pura-2100",
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700",
-            "trubuild-hydroflex-tape"
+            "trubuild-sealmaster-flexi"
           ],
           "Crack bridging ability ≥ 2 mm": [
             "trubuild-waterproofing-membrane-tru-pu",
@@ -1109,10 +1047,6 @@
         "trubuild-rooftect-advanced",
         "trubuild-rooftect-silicoshield",
         "trubuild-sealmaster-flexi",
-        "trubuild-puraseal-500",
-        "trubuild-puraseal-700",
-        "trubuild-hydroflex-tape",
-        "trubuild-hydroflex-adhesive",
         "trubuild-tru-pu-inject-1k",
         "trubuild-repair-mortar",
         "trubuild-stylo-cem"
@@ -1137,10 +1071,6 @@
             "trubuild-rooftect-advanced",
             "trubuild-rooftect-silicoshield",
             "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700",
-            "trubuild-hydroflex-tape",
-            "trubuild-hydroflex-adhesive",
             "trubuild-stylo-cem"
           ],
           "Repair": [
@@ -1174,8 +1104,7 @@
             "trubuild-rooftect-silicoshield"
           ],
           "Joint Leakage": [
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500"
+            "trubuild-sealmaster-flexi"
           ],
           "Drainage/Pipe Leakage": [
             "trubuild-boretite",
@@ -1222,17 +1151,11 @@
             "trubuild-tru-pu-pura-2000",
             "trubuild-tru-pu-pura-2100"
           ],
-          "Expansion Joints": [
-            "trubuild-hydroflex-tape",
-            "trubuild-hydroflex-adhesive"
-          ],
           "Drain & Pipe Penetration": [
             "trubuild-boretite"
           ],
           "Joint & Gap Filling": [
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700"
+            "trubuild-sealmaster-flexi"
           ],
           "Slab-to-wall Junction": [
             "trubuild-sbr-333",
@@ -1265,10 +1188,7 @@
             "trubuild-waterproofing-membrane-tru-pu",
             "tru-pu-pura-1k",
             "trubuild-tru-pu-pura-2100",
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
-            "trubuild-puraseal-700",
-            "trubuild-hydroflex-tape"
+            "trubuild-sealmaster-flexi"
           ],
           "Crack bridging ability ≥ 1 mm": [
             "trubuild-rooftect-prime"
@@ -1285,8 +1205,7 @@
           "Hydrostatic Pressure ≥ 5 bar": [
             "trubuild-aqualock-flexi",
             "trubuild-waterproofing-membrane-tru-pu",
-            "trubuild-rooftect-prime",
-            "trubuild-hydroflex-tape"
+            "trubuild-rooftect-prime"
           ],
           "Bond Strength ≥ 1 MPa": [
             "trubuild-aqualock-flexi",
@@ -1333,7 +1252,6 @@
         "trubuild-walltect-basecoat",
         "trubuild-walltect-top-coat",
         "trubuild-sealmaster-flexi",
-        "trubuild-puraseal-500",
         "trubuild-repair-mortar"
       ],
       "groups": {
@@ -1350,8 +1268,7 @@
             "trubuild-walltect-advanced",
             "trubuild-walltect-basecoat",
             "trubuild-walltect-top-coat",
-            "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500"
+            "trubuild-sealmaster-flexi"
           ],
           "Repair": [
             "trubuild-iw-plus-111",
@@ -1366,7 +1283,6 @@
             "trubuild-walltect-basecoat",
             "trubuild-walltect-top-coat",
             "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
             "trubuild-repair-mortar"
           ]
         },
@@ -1395,7 +1311,6 @@
           ],
           "Vertical Outlets Leakages": [
             "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
             "trubuild-repair-mortar"
           ],
           "Plaster Repair": [
@@ -1449,7 +1364,6 @@
           ],
           "Pipe Outlets/Gap Filling": [
             "trubuild-sealmaster-flexi",
-            "trubuild-puraseal-500",
             "trubuild-repair-mortar"
           ]
         },

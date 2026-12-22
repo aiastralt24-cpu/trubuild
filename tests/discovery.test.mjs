@@ -20,12 +20,12 @@ test("Client range and comparison links resolve to unique product pages", () => 
     ["waterproofing", "coatings", "tiling"].map(
       (s) => families.filter((f) => f.segment === s).length,
     ),
-    [37, 11, 18],
+    [32, 11, 18],
   );
   const ids = new Set(all.map((p) => p.id));
-  assert.equal(ids.size, 70);
+  assert.equal(ids.size, 65);
   assert.equal(families.filter((f) => f.compare).length, 27);
-  assert.equal(families.filter((f) => f.calculator).length, 41);
+  assert.equal(families.filter((f) => f.calculator).length, 39);
   for (const f of families) {
     for (const id of f.ids) {
       assert.ok(ids.has(id));
@@ -49,7 +49,14 @@ test("All active workbook selections resolve within the correct surface", () => 
       }
   }
   // TruFix 220 Grey is withheld from three bathroom mappings, wet tiling and Type 2.
-  assert.equal(count, 756 - 5);
+  // The five hidden products accounted for another 28 selections.
+  assert.equal(count, 756 - 5 - 28);
+});
+test("Hidden products stay out of discovery and recommendations", () => {
+  assert.doesNotMatch(JSON.stringify([all, families, surfaces]), /hydroflex|puraseal/i);
+  for (const place of ["podium", "terrace"]) {
+    assert.ok(!Object.hasOwn(surfaces[place].groups["Area of Application"], "Expansion Joints"));
+  }
 });
 test("The advisor combines alternatives within groups and narrows across groups", () => {
   const q = new URLSearchParams({ Problems: "Tile Joint Leakage" });

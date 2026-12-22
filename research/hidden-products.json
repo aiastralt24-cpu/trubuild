@@ -1,0 +1,154 @@
+{
+  "families": [
+    {
+      "name": "Hydroflex Tape",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-hydroflex-tape"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Hydroflex Adhesive",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-hydroflex-adhesive"
+      ],
+      "pending": true,
+      "calculator": false
+    },
+    {
+      "name": "Puraseal 500",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-500"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Puraseal 700",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-700"
+      ],
+      "pending": true,
+      "calculator": true
+    },
+    {
+      "name": "Puraseal Primer",
+      "segment": "waterproofing",
+      "ids": [
+        "trubuild-puraseal-primer"
+      ],
+      "pending": true,
+      "calculator": false
+    }
+  ],
+  "surfaces": {
+    "podium": {
+      "ids": [
+        "trubuild-puraseal-500",
+        "trubuild-puraseal-700",
+        "trubuild-hydroflex-tape",
+        "trubuild-hydroflex-adhesive"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ]
+        },
+        "Area of Application": {
+          "Expansion Joints": [
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ],
+          "Joint & Gap Filling": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700"
+          ]
+        },
+        "Features": {
+          "Elongation > 500% ≤ 700%": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape"
+          ]
+        }
+      }
+    },
+    "terrace": {
+      "ids": [
+        "trubuild-puraseal-500",
+        "trubuild-puraseal-700",
+        "trubuild-hydroflex-tape",
+        "trubuild-hydroflex-adhesive"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ]
+        },
+        "Problems": {
+          "Joint Leakage": [
+            "trubuild-puraseal-500"
+          ]
+        },
+        "Area of Application": {
+          "Expansion Joints": [
+            "trubuild-hydroflex-tape",
+            "trubuild-hydroflex-adhesive"
+          ],
+          "Joint & Gap Filling": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700"
+          ]
+        },
+        "Features": {
+          "Elongation > 400% ≤ 800%": [
+            "trubuild-puraseal-500",
+            "trubuild-puraseal-700",
+            "trubuild-hydroflex-tape"
+          ],
+          "Hydrostatic Pressure ≥ 5 bar": [
+            "trubuild-hydroflex-tape"
+          ]
+        }
+      }
+    },
+    "exterior": {
+      "ids": [
+        "trubuild-puraseal-500"
+      ],
+      "groups": {
+        "Type of Construction": {
+          "New": [
+            "trubuild-puraseal-500"
+          ],
+          "Repair": [
+            "trubuild-puraseal-500"
+          ]
+        },
+        "Problems": {
+          "Vertical Outlets Leakages": [
+            "trubuild-puraseal-500"
+          ]
+        },
+        "Area of Application": {
+          "Pipe Outlets/Gap Filling": [
+            "trubuild-puraseal-500"
+          ]
+        }
+      }
+    }
+  }
+}
